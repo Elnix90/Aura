@@ -11,6 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
+import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.base.utils.LifecycleUtils
@@ -18,11 +22,6 @@ import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.AllStores
 import org.elnix.aura.settings.stores.map.DebugSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
-import org.elnix.aura.theme.AppObjectsColors
-import org.elnix.aura.ui.dragon.components.DragonButton
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
-import org.elnix.aura.ui.dragon.expandable.ExpandableSection
-import org.elnix.aura.ui.dragon.expandable.rememberExpandableSection
 import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.RouteItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
@@ -32,7 +31,7 @@ fun DebugTab() {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val storeResetSectionState = rememberExpandableSection(stringResource(R.string.store_reset))
+    val storeResetSectionState = rememberExpandableSection(title = R.string.store_reset, description = null, icon = R.drawable.reset)
 
     SettingsScaffold(
         title = stringResource(R.string.debug),
@@ -104,7 +103,7 @@ fun DebugTab() {
                 AllStores.forEach { store ->
                     DragonButton(
                         onClick = { scope.launch { store.resetAll(ctx) } },
-                        colors = AppObjectsColors.cancelButtonColors(),
+                        isCancel = true,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 4.dp)

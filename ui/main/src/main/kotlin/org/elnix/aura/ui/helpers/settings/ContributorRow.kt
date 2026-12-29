@@ -20,9 +20,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import org.elnix.aura.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.dragon.text.TextWithDescription
 
 @Composable
 fun ContributorItem(

@@ -27,11 +27,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.components.ValidateCancelButtons
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.asState
-import org.elnix.aura.ui.dragon.components.ValidateCancelButtons
 
 @OptIn(
     ExperimentalMaterial3ExpressiveApi::class,
@@ -83,7 +83,7 @@ fun SignatureWarningDialog(
 
                 ValidateCancelButtons(
                     cancelText = stringResource(R.string.use_anyways),
-                    validateText = "${stringResource(R.string.uninstall)} ☠\uFE0F",
+                    confirmText = "${stringResource(R.string.uninstall)} ☠\uFE0F",
                     onCancel = {
                         securityViewModel.useAnyways.value = true
                     },

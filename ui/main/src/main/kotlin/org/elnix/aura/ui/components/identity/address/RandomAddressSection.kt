@@ -15,22 +15,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.UiSettingsStore
-import org.elnix.aura.ui.dragon.components.DragonButton
 import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.warning.BetaVersionType
 import org.elnix.aura.ui.warning.BetaVersionWarning
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun RandomAddressSection(
+internal fun DragonGroupScope.RandomAddressSection(
     onGenerate: () -> Unit,
     isLoading: Boolean,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         BetaVersionWarning(BetaVersionType.Feature, Modifier.padding(10.dp))
-        Setting(UiSettingsStore.radiusKm)
+        this@RandomAddressSection.Setting(UiSettingsStore.radiusKm)
 
         DragonButton(
             onClick = onGenerate,

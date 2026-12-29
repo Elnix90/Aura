@@ -19,14 +19,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.loader.loadChangelogs
 import org.elnix.aura.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.aura.base.utils.VersionsUtils.getVersionCode
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
-import org.elnix.aura.ui.base.components.Spacer
-import org.elnix.aura.ui.dragon.components.DragonModalBottomSheet
 
 // I hate the behavior of this shitty modal sheet that force showing the system bars, even in fullscreen
 @OptIn(ExperimentalMaterial3Api::class)

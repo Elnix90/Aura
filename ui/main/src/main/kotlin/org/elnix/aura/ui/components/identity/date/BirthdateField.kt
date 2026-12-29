@@ -11,8 +11,8 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.SplitButton
 import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
@@ -39,11 +39,11 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.animation.bouncySpec
+import io.github.elnix90.shared.ui.base.animation.barsContentTransform
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.base.animation.barsContentTransform
-import org.elnix.aura.ui.base.animation.bouncySpec
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
@@ -67,7 +67,7 @@ internal fun BirthdateField(
 
     val rotation = remember { Animatable(0f) }
 
-    SplitButton(
+    SplitButtonLayout(
         leadingButton = {
             SplitButtonDefaults.LeadingButton(
                 onClick = { showPicker = true }

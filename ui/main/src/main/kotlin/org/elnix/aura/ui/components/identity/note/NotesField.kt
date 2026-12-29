@@ -9,9 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.i18n.R
-import org.elnix.aura.theme.AppObjectsColors
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 
 @Composable
 internal fun NotesField(

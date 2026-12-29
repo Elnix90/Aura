@@ -12,10 +12,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.base.animation.Icon
+import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
 import org.elnix.aura.i18n.R
-import org.elnix.aura.theme.AppObjectsColors
-import org.elnix.aura.ui.base.animation.Icon
-import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
 @Composable
 internal fun IdentityTextField(

@@ -7,58 +7,19 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import org.elnix.aura.ui.dragon.components.DragonColumn
-import org.elnix.aura.ui.dragon.components.DragonColumnGroup
 import org.junit.Rule
 import org.junit.Test
 
 /**
- * Compose UI tests for [DragonColumnGroup] and [DragonColumn].
+ * Compose UI tests for [DragonColumn].
  *
- * Both composables are vertically stacked layout wrappers that provide
- * consistent spacing, alignment, and theming for settings UI groups:
- * - [DragonColumnGroup]: applies a `settingsGroup` modifier for rounded card styling
- * - [DragonColumn]: simpler column with full width and consistent spacing
- *
- * Both set [androidx.compose.material3.LocalContentColor] to `onSurface` from the theme.
- *
- * KEY TESTING PATTERN: Testing layout composables. We verify that child
- * content is rendered correctly within the group, regardless of the
- * container's visual styling.
+ * [DragonColumn] is a vertically stacked layout wrapper that provides
+ * consistent spacing and alignment for settings UI groups.
  */
 class DragonColumnGroupTest {
 
     @get:Rule
     val composeTestRule = createAndroidComposeRule<ComponentActivity>()
-
-    @Test
-    fun dragonColumnGroup_displaysChildren() {
-        composeTestRule.setContent {
-            MaterialTheme {
-                DragonColumnGroup {
-                    Text("Item 1")
-                    Text("Item 2")
-                    Text("Item 3")
-                }
-            }
-        }
-
-        composeTestRule.onNodeWithText("Item 1").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Item 2").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Item 3").assertIsDisplayed()
-    }
-
-    @Test
-    fun dragonColumnGroup_withSingleChild() {
-        composeTestRule.setContent {
-            MaterialTheme {
-                DragonColumnGroup {
-                    Text("Only child")
-                }
-            }
-        }
-
-        composeTestRule.onNodeWithText("Only child").assertIsDisplayed()
-    }
 
     @Test
     fun dragonColumn_displaysChildren() {

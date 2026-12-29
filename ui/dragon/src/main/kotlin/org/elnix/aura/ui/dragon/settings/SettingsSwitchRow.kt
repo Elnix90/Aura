@@ -10,14 +10,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.core.objects.BooleanSettingObject
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
+import io.github.elnix90.shared.ui.dragon.components.SwitchRow
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.base.compositionlocals.LocalSettingsPlacementChecker
-import org.elnix.aura.ui.dragon.components.SwitchRow
-import org.elnix.aura.ui.dragon.dialogs.UserValidation
 
 @Composable
-fun Setting(
+fun DragonGroupScope.Setting(
     setting: BooleanSettingObject,
     enabled: Boolean = true,
     needValidationToEnable: Boolean = false,
@@ -25,9 +25,6 @@ fun Setting(
     confirmText: Int = R.string.are_you_sure,
     onCheck: ((Boolean) -> Unit)? = null
 ) {
-    // Craches if this setting isn't placed inside a DragonSettingsGroup
-    LocalSettingsPlacementChecker.current
-
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -44,8 +41,8 @@ fun Setting(
 
     SwitchRow(
         state = state,
-        title = stringResource(setting.title!!),
-        description = stringResource(setting.description!!),
+        title = setting.title!!,
+        description = setting.description,
         enabled = enabled
     ) { clicked ->
         when {

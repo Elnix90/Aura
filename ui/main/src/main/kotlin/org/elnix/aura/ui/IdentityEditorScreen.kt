@@ -44,7 +44,15 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import org.elnix.aura.base.model.ExpandableSectionMode
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.base.components.AnimatedFab
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.components.ResetIcon
+import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
+import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
 import org.elnix.aura.database.models.AddressData
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.database.remote.NearbyAddressResult
@@ -54,12 +62,8 @@ import org.elnix.aura.ktx.showToast
 import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ktx.toHexWithAlpha
 import org.elnix.aura.models.IdentitiesViewModel
-import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.base.components.AnimatedFab
-import org.elnix.aura.ui.base.components.Spacer
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
-import org.elnix.aura.ui.base.modifiers.conditional
 import org.elnix.aura.ui.components.burger.MoreOptions
 import org.elnix.aura.ui.components.identity.address.RandomAddressSection
 import org.elnix.aura.ui.components.identity.common.IdentityTextField
@@ -68,11 +72,6 @@ import org.elnix.aura.ui.components.identity.email.EmailField
 import org.elnix.aura.ui.components.identity.note.NotesField
 import org.elnix.aura.ui.components.identity.phone.PhoneField
 import org.elnix.aura.ui.dialogs.ColorPickerDialog
-import org.elnix.aura.ui.dragon.components.DragonButton
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
-import org.elnix.aura.ui.dragon.components.ResetIcon
-import org.elnix.aura.ui.dragon.expandable.ExpandableSection
-import org.elnix.aura.ui.dragon.expandable.rememberExpandableSection
 import org.elnix.aura.ui.helpers.settings.BaseSettingsTitle
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
@@ -104,8 +103,9 @@ fun IdentityEditorScreen(
     var showColorPicker by remember { mutableStateOf(false) }
 
     val addressSection = rememberExpandableSection(
-        title = stringResource(R.string.identity_address),
-        mode = ExpandableSectionMode.Expandable,
+        title = R.string.identity_address,
+        description = null,
+        icon = R.drawable.home,
     )
 
     @SuppressLint("LocalContextGetResourceValueCall")
@@ -255,7 +255,6 @@ fun IdentityEditorScreen(
                         onValueChange = { editIdentity = editIdentity.copy(name = it) },
                         onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName()) },
                         label = stringResource(R.string.identity_name),
-                        modifier = Modifier.weight(1f),
                     )
 
                     IdentityTextField(
@@ -263,7 +262,6 @@ fun IdentityEditorScreen(
                         onValueChange = { editIdentity = editIdentity.copy(surname = it) },
                         onShuffle = { editIdentity = editIdentity.copy(surname = randomIdentityProvider.randomSurname()) },
                         label = stringResource(R.string.identity_surname),
-                        modifier = Modifier.weight(1f),
                     )
                 }
 
@@ -363,7 +361,6 @@ fun IdentityEditorScreen(
                         onValueChange = { editIdentity = editIdentity.copy(name = it) },
                         onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName()) },
                         label = stringResource(R.string.identity_address_street),
-                        modifier = Modifier.weight(1f),
                     )
 
                     IdentityTextField(
@@ -372,7 +369,6 @@ fun IdentityEditorScreen(
                         onShuffle = { editAddress { old -> old.copy(houseNumber = randomIdentityProvider.randomHouseNumber()) } },
                         label = stringResource(R.string.identity_address_house_number),
                         keyboardType = KeyboardType.Number,
-                        modifier = Modifier.weight(1f),
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -381,7 +377,6 @@ fun IdentityEditorScreen(
                             onValueChange = { editAddress { old -> old.copy(postalCode = it) } },
                             onShuffle = { editAddress { old -> old.copy(postalCode = randomIdentityProvider.randomPostalCode()) } },
                             label = stringResource(R.string.identity_address_postal_code),
-                            modifier = Modifier.weight(1f),
                         )
 
                         IdentityTextField(
@@ -389,7 +384,6 @@ fun IdentityEditorScreen(
                             onValueChange = { editAddress { old -> old.copy(city = it) } },
                             onShuffle = { editAddress { old -> old.copy(city = randomIdentityProvider.randomCity()) } },
                             label = stringResource(R.string.identity_address_city),
-                            modifier = Modifier.weight(1f),
                         )
                     }
 
@@ -399,7 +393,6 @@ fun IdentityEditorScreen(
                             onValueChange = { editAddress { old -> old.copy(state = it) } },
                             onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomCountry()) } },
                             label = stringResource(R.string.identity_address_state),
-                            modifier = Modifier.weight(1f),
                         )
 
                         IdentityTextField(
@@ -407,7 +400,6 @@ fun IdentityEditorScreen(
                             onValueChange = { editAddress { old -> old.copy(country = it) } },
                             onShuffle = { editAddress { old -> old.copy(country = randomIdentityProvider.randomCountry()) } },
                             label = stringResource(R.string.identity_address_country),
-                            modifier = Modifier.weight(1f),
                         )
                     }
 
@@ -416,7 +408,6 @@ fun IdentityEditorScreen(
                         onValueChange = { editAddress { old -> old.copy(additionalInfo = it) } },
                         onShuffle = null,
                         label = stringResource(R.string.identity_address_additional_info),
-                        modifier = Modifier.weight(1f),
                     )
                 }
             }

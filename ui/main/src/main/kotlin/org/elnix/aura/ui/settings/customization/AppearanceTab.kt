@@ -32,6 +32,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asMutableStateNull
+import io.github.elnix90.shared.ui.animation.bouncySpec
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.enumsui.toggle.Theme
 import org.elnix.aura.i18n.R
@@ -39,11 +43,7 @@ import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.settings.stores.map.ColorModesSettingsStore
 import org.elnix.aura.settings.stores.map.UiSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.base.animation.bouncySpec
-import org.elnix.aura.ui.base.components.Spacer
-import org.elnix.aura.ui.base.modifiers.conditional
 import org.elnix.aura.ui.components.identity.card.IdentityCard
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 

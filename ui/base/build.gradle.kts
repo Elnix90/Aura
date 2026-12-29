@@ -45,6 +45,7 @@ dependencies {
     api(libs.androidx.graphics.shapes)
     api(libs.androidx.activity.compose)
     api(libs.androidx.compose.animation)
+    implementation(libs.shared.ui)
 
     api(project(":core:base"))
     api(project(":core:models"))

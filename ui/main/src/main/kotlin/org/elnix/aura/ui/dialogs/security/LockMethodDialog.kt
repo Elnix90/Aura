@@ -17,6 +17,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonRow
+import io.github.elnix90.shared.ui.dragon.dialogs.CustomAlertDialog
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import org.elnix.aura.enumsui.toggle.LockMethod
 import org.elnix.aura.enumsui.toggle.LockMethod.Device
 import org.elnix.aura.enumsui.toggle.LockMethod.None
@@ -27,12 +32,7 @@ import org.elnix.aura.ktx.findFragmentActivity
 import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
-import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.base.components.Spacer
-import org.elnix.aura.ui.dragon.components.DragonRow
-import org.elnix.aura.ui.dragon.dialogs.CustomAlertDialog
-import org.elnix.aura.ui.dragon.text.TextWithDescription
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
