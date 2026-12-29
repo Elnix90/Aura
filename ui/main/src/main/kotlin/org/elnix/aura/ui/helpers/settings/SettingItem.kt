@@ -50,7 +50,6 @@ fun SettingsItem(
             tint = MaterialTheme.colorScheme.primary.semiTransparentIfDisabled(enabled)
         )
 
-
         TextWithDescription(
             text = title,
             description = description,

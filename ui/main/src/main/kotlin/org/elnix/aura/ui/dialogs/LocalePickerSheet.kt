@@ -35,7 +35,10 @@ import org.elnix.aura.ui.dragon.components.DragonModalBottomSheet
 import org.elnix.aura.ui.dragon.components.rememberBottomSheetState
 import java.util.Locale
 
-private data class AppLocale(val locale: Locale, val name: String)
+private data class AppLocale(
+    val locale: Locale,
+    val name: String
+)
 
 // yeeted from nsh04/Tomato
 
@@ -49,7 +52,9 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
     val currentLocales = remember {
         if (Build.VERSION.SDK_INT >= 33) {
             ctx.getSystemService(LocaleManager::class.java).applicationLocales
-        } else LocaleList.getEmptyLocaleList()
+        } else {
+            LocaleList.getEmptyLocaleList()
+        }
     }
 
     val supportedLocaleList: List<AppLocale>? = remember {
@@ -57,21 +62,25 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
             val supportedLocales = LocaleConfig(ctx).supportedLocales
             if (supportedLocales != null) {
                 buildList {
-                        for (i in 0 until supportedLocales.size()) {
-                            val locale = supportedLocales.get(i)
-                            add(
-                                AppLocale(
-                                    locale,
-                                    locale.getDisplayName(locale).replaceFirstChar {
-                                        it.uppercase()
-                                    },
-                                )
+                    for (i in 0 until supportedLocales.size()) {
+                        val locale = supportedLocales.get(i)
+                        add(
+                            AppLocale(
+                                locale,
+                                locale.getDisplayName(locale).replaceFirstChar {
+                                    it.uppercase()
+                                },
                             )
-                        }
+                        )
                     }
+                }
                     .sortedBy { it.name }
-            } else null
-        } else null
+            } else {
+                null
+            }
+        } else {
+            null
+        }
     }
 
     val supportedLocalesSize = supportedLocaleList?.size ?: 0
@@ -101,7 +110,7 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
                                 .invokeOnCompletion { onDismissRequest() }
                         },
                         selected = currentLocales.isEmpty,
-                        colors =  listItemColors(),
+                        colors = listItemColors(),
                         shapes = segmentedListItemShapes(0, 1),
                         content = { Text(stringResource(R.string.system_default)) },
                         trailingContent = {
@@ -158,7 +167,6 @@ fun listItemColors(): ListItemColors {
     return ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
 }
 
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun segmentedListItemShapes(
@@ -178,4 +186,3 @@ fun segmentedListItemShapes(
             draggedShape = shapes.extraLargeIncreased,
         ),
     )
-

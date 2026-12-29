@@ -10,7 +10,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import org.elnix.aura.theme.AppObjectsColors
 
-
 @Composable
 fun DragonIconButton(
     icon: Int,
@@ -36,4 +35,3 @@ fun DragonIconButton(
         }
     }
 }
-

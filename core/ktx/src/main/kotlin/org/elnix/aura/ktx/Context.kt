@@ -33,7 +33,6 @@ import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logE
 import java.security.MessageDigest
 
-
 /**
  * Show a toast message with flexible input types
  * @param message Can be a String, StringRes Int, or null
@@ -68,7 +67,6 @@ public fun Context.showToast(
     }
 }
 
-
 @Deprecated("Use Uri Handler instead")
 public fun Context.openUrl(url: String) {
     if (url.isEmpty()) return
@@ -76,7 +74,6 @@ public fun Context.openUrl(url: String) {
     intent.data = url.toUri()
     startActivity(intent)
 }
-
 
 public fun Context.openSearch(query: String) {
     val intent = Intent(Intent.ACTION_WEB_SEARCH)
@@ -109,7 +106,6 @@ public fun Context.expandQuickActionsDrawer() {
     }
 }
 
-
 public fun Context.getFilePathFromUri(uri: Uri): String {
     // 1. Try SAF document path reconstruction
     if (DocumentsContract.isDocumentUri(this, uri)) {
@@ -140,13 +136,14 @@ private fun Context.getUriDisplayName(uri: Uri): String? {
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             if (nameIndex != -1 && cursor.moveToFirst()) {
                 cursor.getString(nameIndex)
-            } else null
+            } else {
+                null
+            }
         }
     } catch (_: Exception) {
         null
     }
 }
-
 
 public fun Context.hasUriReadPermission(uri: Uri): Boolean {
     val perms = contentResolver.persistedUriPermissions
@@ -157,12 +154,12 @@ public fun Context.hasUriReadWritePermission(uri: Uri): Boolean {
     val perms = contentResolver.persistedUriPermissions
     return perms.any { perm ->
         perm.uri == uri &&
-                perm.isReadPermission &&
-                perm.isWritePermission
+            perm.isReadPermission &&
+            perm.isWritePermission
     }
 }
 
-//fun Context.hasUsageStatsPermission(): Boolean {
+// fun Context.hasUsageStatsPermission(): Boolean {
 //    val appOps = getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
 //    val uid = Process.myUid()
 //    val pkg = this.packageName
@@ -183,16 +180,14 @@ public fun Context.hasUriReadWritePermission(uri: Uri): Boolean {
 //    }
 //
 //    return mode == AppOpsManager.MODE_ALLOWED
-//}
+// }
 
 public val Context.dp: Float
     get() = resources.displayMetrics.density
 
-
 public fun Context.checkPermission(permission: String): Boolean {
     return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 }
-
 
 public fun Context.tryStartActivity(intent: Intent, bundle: Bundle? = null): Boolean {
     return try {
@@ -204,7 +199,6 @@ public fun Context.tryStartActivity(intent: Intent, bundle: Bundle? = null): Boo
         false
     }
 }
-
 
 public fun Context.getInstallSource(
     packageName: String
@@ -242,7 +236,10 @@ public fun Context.findFragmentActivity(): FragmentActivity? {
                 return ctx
             }
 
-            is ContextWrapper -> ctx = ctx.baseContext
+            is ContextWrapper -> {
+                ctx = ctx.baseContext
+            }
+
             else -> {
                 logD(SECURITY_SERVICE) { "Context is not ContextWrapper, cannot unwrap further" }
                 return null
@@ -263,7 +260,6 @@ public data class InstallSourceInfoCompat(
     val initiatingPackageName: String?,
     val installingPackageName: String?
 )
-
 
 /**
  * Hides the soft keyboard from the screen.
@@ -313,8 +309,6 @@ public fun Context.vibrate(milliseconds: Long) {
     vibrator.vibrate(VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE))
 }
 
-
-
 public fun Context.checkSignature(expectedHash: String): Boolean {
     return try {
         val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -347,7 +341,6 @@ public fun Context.checkSignature(expectedHash: String): Boolean {
         false
     }
 }
-
 
 private fun hashSignature(signatureBytes: ByteArray): String {
     val digest = MessageDigest.getInstance("SHA-256")

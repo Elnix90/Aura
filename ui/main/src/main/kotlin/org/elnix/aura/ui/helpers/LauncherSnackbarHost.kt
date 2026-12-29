@@ -8,8 +8,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import kotlinx.coroutines.launch
 import io.github.elnix90.logging.logLevelChar
+import kotlinx.coroutines.launch
 import org.elnix.aura.models.DragonLogViewModel
 import org.elnix.aura.ui.base.activityViewModel
 

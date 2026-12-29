@@ -56,7 +56,7 @@ object PrivateSettingsStore : MapSettingsStore(backupable = false) {
     )
 
     @SettingKey
-    val lockMethod= enum(LockMethod.None)
+    val lockMethod = enum(LockMethod.None)
 
     @SettingKey
     val lastCrashStackTrace = string("")

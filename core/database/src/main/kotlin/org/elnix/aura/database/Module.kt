@@ -15,13 +15,14 @@ import org.elnix.aura.database.daos.PhoneDao
 import org.elnix.aura.database.daos.SurnameDao
 import javax.inject.Singleton
 
-
 @Module
 @InstallIn(SingletonComponent::class)
 internal object DatabaseModule {
     @Provides
     @Singleton
-    fun provideAppDatabase(@ApplicationContext ctx: Context): AppDatabase =
+    fun provideAppDatabase(
+        @ApplicationContext ctx: Context
+    ): AppDatabase =
         AppDatabase.getInstance(ctx)
 
     @Provides

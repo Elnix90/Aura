@@ -173,4 +173,3 @@ internal fun AddressEntity.summary(): String? =
     ).filter { it.isNotBlank() }
         .joinToString(separator = ", ")
         .takeIf { it.isNotEmpty() }
-

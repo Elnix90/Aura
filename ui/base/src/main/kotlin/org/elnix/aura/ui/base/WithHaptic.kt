@@ -7,7 +7,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import org.elnix.aura.settings.stores.map.BehaviorSettingsStore
 
-
 /**
  * Returns a stable `() -> Unit` lambda that performs haptic feedback before invoking [block].
  *
@@ -34,7 +33,6 @@ fun withHaptic(
         }
     }
 }
-
 
 /**
  * Returns a stable `(T) -> Unit` lambda that performs haptic feedback before invoking [block],

@@ -1,13 +1,11 @@
 package org.elnix.aura.ktx
 
-
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-
 
 /**
  * Verifies the behavior of color manipulation, conversion, and utility functions
@@ -309,7 +307,6 @@ class ColorKtxTest {
         assertTrue(color.luminance() <= 0.2f)
     }
 
-
 //    // Doesn't pass but I don't care I don't use the min and max lumi after all
 //    /**
 //     * Verifies that random color generation does not crash with edge parameters.
@@ -323,7 +320,6 @@ class ColorKtxTest {
 //        val luminance = (0.299f * color2.red + 0.587f * color2.green + 0.114f * color2.blue)
 //        assertTrue(luminance >= 0.9f)
 //    }
-
 
     /**
      * Verifies that fully opaque red is parsed correctly.
@@ -517,7 +513,6 @@ class ColorKtxTest {
         assertEquals(1f, color.red, EPSILON)
     }
 
-
     /**
      * Verifies that 4-digit hex throws exception.
      */
@@ -565,7 +560,6 @@ class ColorKtxTest {
     fun nonHexCharactersThrowException() {
         "#GGGGGG".toColor()
     }
-
 
     /**
      * Verifies that color to hex and back preserves the color with alpha.

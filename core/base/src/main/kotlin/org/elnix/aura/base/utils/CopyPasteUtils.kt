@@ -7,12 +7,12 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.core.content.FileProvider
-import org.elnix.aura.i18n.R
-import org.elnix.aura.ktx.showToast
 import io.github.elnix90.logging.CONTEXT_TAG
 import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logE
 import io.github.elnix90.logging.logW
+import org.elnix.aura.i18n.R
+import org.elnix.aura.ktx.showToast
 import java.io.File
 
 public object CopyPasteUtils {
@@ -49,14 +49,11 @@ public object CopyPasteUtils {
             }
 
             startActivity(Intent.createChooser(shareIntent, chooserTitle))
-
         } catch (e: Exception) {
             logE(CONTEXT_TAG, e) { "Failed to share content" }
             Toast.makeText(this, "Failed to share", Toast.LENGTH_SHORT).show()
         }
     }
-
-
 
     /**
      * Creates a shareable file from the given text, using the app's cache directory.
@@ -75,7 +72,7 @@ public object CopyPasteUtils {
 
             val uri = FileProvider.getUriForFile(
                 this,
-                "${packageName}.fileprovider",
+                "$packageName.fileprovider",
                 shareFile
             )
 
@@ -100,7 +97,7 @@ public object CopyPasteUtils {
 
             val uri = FileProvider.getUriForFile(
                 this,
-                "${packageName}.fileprovider",
+                "$packageName.fileprovider",
                 shareFile
             )
 
@@ -142,7 +139,6 @@ public object CopyPasteUtils {
             showToast("Failed to copy to clipboard")
         }
     }
-
 
     public fun Context.pasteClipboard(): String? {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager

@@ -52,7 +52,6 @@ import org.elnix.aura.ui.dialogs.security.PinUnlock
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
 
-
     @SuppressLint("SourceLockedOrientationActivity", "LocalContextGetResourceValueCall")
     override fun onCreate(savedInstanceState: Bundle?) {
         val startTime = System.currentTimeMillis()

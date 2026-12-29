@@ -43,8 +43,7 @@ inline fun Modifier.conditional(
     fallback: Modifier.() -> Modifier,
     block: Modifier.() -> Modifier
 ): Modifier =
-   if (condition) this.block() else this.fallback()
-
+    if (condition) this.block() else this.fallback()
 
 /**
  * Conditionally transforms this [Modifier] if [value] is not null.

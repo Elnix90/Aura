@@ -17,7 +17,6 @@ import org.elnix.aura.ui.base.compositionlocals.LocalSettingsPlacementChecker
 import org.elnix.aura.ui.dragon.components.SliderWithLabel
 
 @Composable
-
 fun Setting(
     setting: IntSettingObject,
     modifier: Modifier = Modifier,

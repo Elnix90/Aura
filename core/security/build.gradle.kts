@@ -6,7 +6,6 @@ plugins {
 
 android {
     namespace = "org.elnix.aura.services.security"
-
 }
 
 dependencies {

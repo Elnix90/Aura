@@ -32,10 +32,11 @@ import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.components.Spacer
 import org.elnix.aura.ui.dragon.components.DragonIconButton
 
-
 sealed class BetaVersionType {
     data object App : BetaVersionType()
+
     data object Feature : BetaVersionType()
+
     data class Custom(
         @StringRes
         val customText: Int
@@ -46,7 +47,7 @@ sealed class BetaVersionType {
 @Composable
 fun BetaVersionWarning(
     betaVersionType: BetaVersionType,
-    modifier : Modifier = Modifier
+    modifier: Modifier = Modifier
 ) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -104,7 +105,6 @@ fun BetaVersionWarning(
                     )
                 }
             }
-
 
             val warningText = stringResource(
                 when (betaVersionType) {

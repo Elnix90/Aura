@@ -79,7 +79,6 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
     val navigator = LocalNavigator.current
     val scope = rememberCoroutineScope()
 
-
     val enableLogging by DebugSettingsStore.enableLogging.asState()
     val filterTag by DebugSettingsStore.filterTag.asState()
 
@@ -98,8 +97,6 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
     am.getMemoryInfo(memInfo)
     val versionName = ctx.getVersionName()
     val versionCode = ctx.getVersionCode()
-
-
 
     val deviceDetails = remember {
         buildString {
@@ -132,7 +129,8 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
                 MoreOptions(
                     text = { stringResource(R.string.refresh) },
                     onClick = {
-                        refreshTrigger++; ctx.showToast("Refreshing...")
+                        refreshTrigger++
+                        ctx.showToast("Refreshing...")
                         dismiss()
                     },
                     icon = R.drawable.refresh,
@@ -333,7 +331,6 @@ private fun exportLogFile(
         )
 
         logD(LOGS_TAG) { "Share opened: ${shareFile.name}" }
-
     } catch (e: SecurityException) {
         logE(LOGS_TAG, e) { "FileProvider not configured, falling back to text share" }
 

@@ -31,7 +31,6 @@ import org.elnix.aura.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ui.helpers.MonospaceScrollableText
 
-
 @Composable
 fun CrashScreen(
     stackTrace: String,
@@ -88,7 +87,6 @@ fun CrashScreen(
             Box(Modifier.weight(1f)) {
                 MonospaceScrollableText(lines)
             }
-
 
 //            Button(
 //                modifier = Modifier.fillMaxWidth(),

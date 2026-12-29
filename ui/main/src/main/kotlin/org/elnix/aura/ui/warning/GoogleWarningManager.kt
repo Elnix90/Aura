@@ -12,7 +12,6 @@ import kotlin.time.Clock
 object GoogleWarningManager {
     fun showWarning(): Boolean = (getDaysLeft() >= 0)
 
-
     val showWarningDialog: SettingFlow<Boolean> = SettingFlow(showWarning())
 
     fun updateWarningDialog(newValue: Boolean) {

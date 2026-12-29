@@ -30,7 +30,6 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
 
-
     implementation(project(":core:i18n"))
     implementation(project(":core:ktx"))
     implementation(project(":core:settings"))

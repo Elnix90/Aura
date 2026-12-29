@@ -29,4 +29,3 @@ dependencies {
     implementation(project(":core:ktx"))
     implementation(project(":core:i18n"))
 }
-

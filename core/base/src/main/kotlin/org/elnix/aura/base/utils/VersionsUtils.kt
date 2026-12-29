@@ -20,7 +20,6 @@ public object VersionsUtils {
             _versionCode!!
         }
 
-
     private var _versionName: String? = null
 
     /**

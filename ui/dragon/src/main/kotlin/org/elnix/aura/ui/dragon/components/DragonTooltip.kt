@@ -16,7 +16,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DragonTooltipInternal(
@@ -73,7 +72,6 @@ fun DragonTooltip(
         content = content
     )
 }
-
 
 @Composable
 fun DragonTooltip(

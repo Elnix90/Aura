@@ -20,8 +20,7 @@ public inline infix fun Offset.distanceTo(b: Offset): Float =
  * Use this to avoid computing the square root when you only need to compare offsets lengths together
  */
 public inline infix fun Offset.distanceSquaredTo(other: Offset): Float =
-    (other.x - x).pow(2) +  (other.y - y).pow(2)
-
+    (other.x - x).pow(2) + (other.y - y).pow(2)
 
 public fun angle360FromOffset(center: Offset, offset: Offset): Float {
     if (center == offset) return 0f
@@ -78,7 +77,6 @@ public inline fun Offset.applyTransformations(
     angle: Float
 ): Offset = div(zoom).plus(offset).rotateBy(-angle)
 
-
 /**
  * Redo all three previous transformations at once
  *
@@ -90,7 +88,6 @@ public inline fun Offset.undoTransformations(
     zoom: Float,
     offset: Offset
 ): Offset = rotateBy(angle).minus(offset).times(zoom)
-
 
 /**
  * Snaps both x and y of the Offset to integers if they cross the threshold.
@@ -137,11 +134,9 @@ public fun Offset.isInsideActiveZone(
     top: Int,
     bottom: Int
 ): Boolean = x >= left &&
-        x <= size.width - right &&
-        y >= top &&
-        y <= size.height - bottom
-
-
+    x <= size.width - right &&
+    y >= top &&
+    y <= size.height - bottom
 
 public fun Offset.cleanString(): String =
     "${x.fastRoundToInt()} ; ${y.fastRoundToInt()}"

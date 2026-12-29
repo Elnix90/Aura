@@ -24,7 +24,6 @@ import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.SettingsItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
-
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun BehaviorTab() {
@@ -33,7 +32,6 @@ fun BehaviorTab() {
 
     val lockMethod by PrivateSettingsStore.lockMethod.asState()
     var showLockMethodPicker by remember { mutableStateOf(false) }
-
 
     SettingsScaffold(
         title = stringResource(R.string.behavior),

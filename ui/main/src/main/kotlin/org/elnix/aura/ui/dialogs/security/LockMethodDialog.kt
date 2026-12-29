@@ -62,7 +62,6 @@ fun LockMethodDialog(
             None -> {
                 securityViewModel.removeLock()
                 onDismiss()
-
             }
 
             Device -> {
@@ -111,10 +110,9 @@ fun LockMethodDialog(
 
                         val unavailableText = if (method == Device && !securityViewModel.isDeviceUnlockAvailable()) {
                             stringResource(R.string.device_credentials_not_available)
-                        } else null
-
-
-
+                        } else {
+                            null
+                        }
 
                         DragonRow(
                             onClick = {
@@ -142,7 +140,6 @@ fun LockMethodDialog(
             }
         )
     }
-
 
     if (showPatternSetupDialog) {
         PatternSetup(

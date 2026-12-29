@@ -12,14 +12,12 @@ import io.github.elnix90.logging.logD
 import org.elnix.aura.i18n.R
 import java.security.MessageDigest
 
-
 public interface SecurityService {
 
     /**
      * Hashes a PIN using SHA-256.
      */
     public fun hash(pin: String): String
-
 
     /**
      * Verifies a PIN against a stored hash.
@@ -30,7 +28,6 @@ public interface SecurityService {
      * Checks if device unlock (biometric or device credentials) is available.
      */
     public fun isDeviceUnlockAvailable(ctx: Context): Boolean
-
 
     /**
      * Shows a device unlock prompt that supports biometric (fingerprint/face)
@@ -68,7 +65,7 @@ internal class SecurityServiceImpl : SecurityService {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val canAuth = biometricManager.canAuthenticate(
                 BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                    BiometricManager.Authenticators.DEVICE_CREDENTIAL
             )
             logD(SECURITY_SERVICE) { "API 30+: canAuthenticate(STRONG|DEVICE_CREDENTIAL) = $canAuth" }
             if (canAuth == BiometricManager.BIOMETRIC_SUCCESS) return true
@@ -78,7 +75,7 @@ internal class SecurityServiceImpl : SecurityService {
         // Use BIOMETRIC_WEAK | DEVICE_CREDENTIAL instead.
         val canAuthWeak = biometricManager.canAuthenticate(
             BiometricManager.Authenticators.BIOMETRIC_WEAK or
-                    BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                BiometricManager.Authenticators.DEVICE_CREDENTIAL
         )
         logD(SECURITY_SERVICE) { "canAuthenticate(WEAK|DEVICE_CREDENTIAL) = $canAuthWeak" }
         if (canAuthWeak == BiometricManager.BIOMETRIC_SUCCESS) return true
@@ -130,10 +127,10 @@ internal class SecurityServiceImpl : SecurityService {
             .setAllowedAuthenticators(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
                 } else {
                     BiometricManager.Authenticators.BIOMETRIC_WEAK or
-                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
                 }
             )
             .build()

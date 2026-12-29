@@ -21,7 +21,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 
-
 @Composable
 fun CustomAlertDialog(
     onDismissRequest: () -> Unit,
@@ -38,7 +37,6 @@ fun CustomAlertDialog(
 
     @SuppressLint("ConfigurationScreenWidthHeight")
     val maxDialogHeight = LocalConfiguration.current.screenHeightDp.dp * 0.9f
-
 
     CompositionLocalProvider(
         LocalContentColor provides MaterialTheme.colorScheme.onSurface
@@ -76,7 +74,9 @@ fun CustomAlertDialog(
                         .then(
                             if (scroll) {
                                 Modifier.verticalScroll(rememberScrollState())
-                            } else Modifier
+                            } else {
+                                Modifier
+                            }
                         )
                 ) {
                     text?.invoke()

@@ -96,7 +96,9 @@ public object DateUtils {
                 if (mins > 0) "${hours}h ${mins}m" else "${hours}h"
             }
 
-            else -> "$this min"
+            else -> {
+                "$this min"
+            }
         }
     }
 
@@ -120,9 +122,7 @@ public object DateUtils {
         false
     }
 
-
-
-//fun Long.timeAgo(): String {
+// fun Long.timeAgo(): String {
 //    val seconds = (System.currentTimeMillis() - this) / 1000
 //    return when {
 //        seconds < 60 -> "${seconds}s ago"
@@ -131,6 +131,5 @@ public object DateUtils {
 //        seconds < 2592000 -> "${seconds / 86400}d ago"
 //        else -> "${seconds / 2592000}mo ago"
 //    }
-//}
-
+// }
 }

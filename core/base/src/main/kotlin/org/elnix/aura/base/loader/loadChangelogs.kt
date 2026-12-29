@@ -10,7 +10,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-
 // TODO Move to changelogs service
 public suspend fun loadChangelogs(
     ctx: Context,
@@ -55,11 +54,26 @@ public suspend fun loadChangelogs(
 
             lines.drop(2).forEach { line ->
                 when (line) {
-                    "[NOTE]" -> currentSection = note
-                    "[NEW]" -> currentSection = whatsNew
-                    "[IMPROVED]" -> currentSection = improved
-                    "[FIXED]" -> currentSection = fixed
-                    "[ISSUES]" -> currentSection = knownIssues
+                    "[NOTE]" -> {
+                        currentSection = note
+                    }
+
+                    "[NEW]" -> {
+                        currentSection = whatsNew
+                    }
+
+                    "[IMPROVED]" -> {
+                        currentSection = improved
+                    }
+
+                    "[FIXED]" -> {
+                        currentSection = fixed
+                    }
+
+                    "[ISSUES]" -> {
+                        currentSection = knownIssues
+                    }
+
                     else -> {
                         if (line.startsWith("* ")) {
                             currentSection?.add(
@@ -80,7 +94,6 @@ public suspend fun loadChangelogs(
                 fixed = fixed.takeIf { it.isNotEmpty() },
                 knownIssues = knownIssues.takeIf { it.isNotEmpty() }
             )
-
         } catch (e: Exception) {
             logE(TAG, e) { "Failed to parse $filename" }
             null

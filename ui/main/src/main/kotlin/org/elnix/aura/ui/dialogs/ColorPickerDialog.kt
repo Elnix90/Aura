@@ -41,7 +41,6 @@ import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ui.base.animation.Icon
 import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
-
 @Composable
 fun ColorPickerDialog(
     initialColor: Color? = null,
@@ -57,7 +56,6 @@ fun ColorPickerDialog(
     val pastingIconStatus = rememberAnimatedIcon()
     val copyIconStatus = rememberAnimatedIcon()
     val randomColorStatus = rememberAnimatedIcon()
-
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
