@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -33,6 +34,7 @@ import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.animation.Icon
 import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import org.elnix.aura.database.random.formatNationalNumber
 import org.elnix.aura.database.random.parsePhoneCountry
 import org.elnix.aura.database.random.phoneDigits
@@ -143,7 +145,7 @@ private class PhoneOffsetMapping(
  * a searchable country picker dialog.
  */
 @Composable
-internal fun PhoneField(
+internal fun DragonGroupScope.PhoneField(
     value: String,
     onValueChange: (String) -> Unit,
     onShuffle: () -> Unit,
@@ -181,10 +183,15 @@ internal fun PhoneField(
                 onShuffle()
             }
         },
-        colors = AppObjectsColors.outlinedTextFieldColors(),
+        colors = AppObjectsColors.outlinedTextFieldColors(
+            backgroundColor = Color.Transparent,
+            onBackgroundColor = MaterialTheme.colorScheme.onSurface,
+            removeBorder = true
+        ),
         shape = CircleShape,
         modifier = Modifier
             .fillMaxSize(1f)
+            .dragonSettingGroup(padding = false)
             .padding(10.dp)
     )
 

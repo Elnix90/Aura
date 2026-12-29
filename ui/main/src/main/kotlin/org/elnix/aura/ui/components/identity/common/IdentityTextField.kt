@@ -9,16 +9,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.animation.Icon
 import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import org.elnix.aura.i18n.R
 
 @Composable
-internal fun IdentityTextField(
+internal fun DragonGroupScope.IdentityTextField(
     value: String,
     onValueChange: (String) -> Unit,
     onShuffle: (() -> Unit)?,
@@ -65,9 +67,14 @@ internal fun IdentityTextField(
         } else {
             null
         },
-        colors = AppObjectsColors.outlinedTextFieldColors(),
+        colors = AppObjectsColors.outlinedTextFieldColors(
+            backgroundColor = Color.Transparent,
+            onBackgroundColor = MaterialTheme.colorScheme.onSurface,
+            removeBorder = true
+        ),
         modifier = modifier
             .fillMaxWidth()
+            .dragonSettingGroup(padding = false)
             .padding(horizontal = 10.dp, vertical = 2.dp)
             .then(focusModifier),
     )

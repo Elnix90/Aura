@@ -98,7 +98,15 @@ fun IdentityEditorScreen(
         GeneratorPreferences(gender = gender, ageRange = ageRange, country = country)
     }
 
-    var editIdentity by retain(initialValues) { mutableStateOf(initialValues) }
+    var editIdentity by retain(initialValues) {
+        mutableStateOf(
+            if (isCreatingNew) {
+                with(randomIdentityProvider) { initialValues.randomizeAll(generatorPreferences) }
+            } else {
+                initialValues
+            }
+        )
+    }
 
     val editColor = retain(editIdentity.color) {
         try {
@@ -126,7 +134,7 @@ fun IdentityEditorScreen(
             isLoadingNearby = false
             when (result) {
                 is NearbyAddressResult.Success -> {
-                    val newAddress = editIdentity.address?.copy(
+                    val newAddress = (editIdentity.address ?: AddressData()).copy(
                         street = result.address.street,
                         houseNumber = result.address.houseNumber,
                         city = result.address.city,
@@ -258,16 +266,16 @@ fun IdentityEditorScreen(
                     .focusRequester(focusRequester)
             )
 
-            DragonSettingsGroup(R.string.basic_infos) {
+            DragonSettingsGroup(R.string.basic_infos) basicGroup@{
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    IdentityTextField(
+                    this@basicGroup.IdentityTextField(
                         value = editIdentity.name.orEmpty(),
                         onValueChange = { editIdentity = editIdentity.copy(name = it) },
                         onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName(generatorPreferences)) },
                         label = stringResource(R.string.identity_name),
                     )
 
-                    IdentityTextField(
+                    this@basicGroup.IdentityTextField(
                         value = editIdentity.surname.orEmpty(),
                         onValueChange = { editIdentity = editIdentity.copy(surname = it) },
                         onShuffle = { editIdentity = editIdentity.copy(surname = randomIdentityProvider.randomSurname()) },
@@ -298,7 +306,7 @@ fun IdentityEditorScreen(
 
             DragonSettingsGroup(R.string.color) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.dragonSettingGroup(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -352,7 +360,7 @@ fun IdentityEditorScreen(
             }
 
             DragonSettingsGroup(R.string.identity_address) {
-                ExpandableSection(addressSection) {
+                ExpandableSection(addressSection) addressGroup@{
 
                     val address by rememberUpdatedState(editIdentity.address)
 
@@ -382,14 +390,14 @@ fun IdentityEditorScreen(
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        IdentityTextField(
+                        this@addressGroup.IdentityTextField(
                             value = address?.postalCode.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(postalCode = it) } },
                             onShuffle = { editAddress { old -> old.copy(postalCode = randomIdentityProvider.randomPostalCode()) } },
                             label = stringResource(R.string.identity_address_postal_code),
                         )
 
-                        IdentityTextField(
+                        this@addressGroup.IdentityTextField(
                             value = address?.city.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(city = it) } },
                             onShuffle = { editAddress { old -> old.copy(city = randomIdentityProvider.randomCity()) } },
@@ -398,14 +406,14 @@ fun IdentityEditorScreen(
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        IdentityTextField(
+                        this@addressGroup.IdentityTextField(
                             value = address?.state.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(state = it) } },
                             onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomState()) } },
                             label = stringResource(R.string.identity_address_state),
                         )
 
-                        IdentityTextField(
+                        this@addressGroup.IdentityTextField(
                             value = address?.country.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(country = it) } },
                             onShuffle = { editAddress { old -> old.copy(country = generatorPreferences.country.displayName) } },

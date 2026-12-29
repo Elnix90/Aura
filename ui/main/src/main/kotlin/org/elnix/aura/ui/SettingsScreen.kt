@@ -170,7 +170,7 @@ fun SettingsScreen(
         DragonSettingsGroup(R.string.about) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth(),
+                    .dragonSettingGroup(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
 
@@ -257,9 +257,9 @@ fun SettingsScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { uriHandler.openUri(ELNIX90_BUY_ME_A_COFFEE) }
-                    .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .dragonSettingGroup {
+                        clickable { uriHandler.openUri(ELNIX90_BUY_ME_A_COFFEE) }
+                    }
             ) {
                 Icon(
                     painter = painterResource(R.drawable.buy_me_a_coffee),

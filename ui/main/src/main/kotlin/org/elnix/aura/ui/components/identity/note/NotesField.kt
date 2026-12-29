@@ -7,6 +7,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.theme.AppObjectsColors
@@ -24,12 +25,13 @@ internal fun NotesField(
             onValueChange = onValueChange,
             placeholder = { Text(stringResource(R.string.note_placeholder)) },
             colors = AppObjectsColors.outlinedTextFieldColors(
-                backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                backgroundColor = Color.Transparent,
                 onBackgroundColor = MaterialTheme.colorScheme.onSurface,
                 removeBorder = true
             ),
             modifier = Modifier
                 .fillMaxWidth()
+                .dragonSettingGroup(padding = false)
                 .padding(horizontal = 10.dp, vertical = 2.dp)
         )
     }
