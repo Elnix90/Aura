@@ -6,7 +6,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -20,12 +19,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import org.elnix.aura.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.aura.i18n.R
 
 @Composable
-fun ContributorItem(
+fun DragonGroupScope.ContributorItem(
     name: String,
     @DrawableRes imageRes: Int,
     description: String? = null,
@@ -35,12 +35,12 @@ fun ContributorItem(
     val uriHandler = LocalUriHandler.current
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .combinedClickable(
-                onLongClick = { ctx.copyToClipboard(githubUrl) },
-                onClick = { uriHandler.openUri(githubUrl) }
-            )
-            .padding(16.dp),
+            .dragonSettingGroup {
+                combinedClickable(
+                    onLongClick = { ctx.copyToClipboard(githubUrl) },
+                    onClick = { uriHandler.openUri(githubUrl) }
+                )
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {

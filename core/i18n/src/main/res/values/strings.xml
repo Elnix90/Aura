@@ -193,6 +193,8 @@
     <string name="welcome_age_description">Generated birthdates will fall inside this range.</string>
     <string name="welcome_country_title">Choose a country</string>
     <string name="welcome_country_description">Generated phone numbers and addresses will use this country.</string>
+    <string name="welcome_radius_title">Choose a search radius</string>
+    <string name="welcome_radius_description">How far around your location to look when generating a nearby address.</string>
     <string name="welcome_back">Back</string>
     <string name="welcome_next">Next</string>
     <string name="welcome_finish">Start</string>

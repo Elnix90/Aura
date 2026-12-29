@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -15,13 +14,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.ktx.semiTransparentIfDisabled
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 
 @Composable
-fun SettingsItem(
+fun DragonGroupScope.SettingsItem(
     title: String,
     modifier: Modifier = Modifier,
     description: String? = null,
@@ -35,12 +35,13 @@ fun SettingsItem(
 
     Row(
         modifier = modifier
-            .combinedClickable(
-                enabled = enabled,
-                onLongClick = onLongClick,
-                onClick = onClick
-            )
-            .padding(16.dp),
+            .dragonSettingGroup(enabled = enabled) {
+                combinedClickable(
+                    enabled = enabled,
+                    onLongClick = onLongClick,
+                    onClick = onClick
+                )
+            },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -73,7 +74,7 @@ fun SettingsItem(
 }
 
 @Composable
-fun RouteItem(
+fun DragonGroupScope.RouteItem(
     route: NavigationRoute,
     enabled: Boolean = true,
     onExternalClick: (() -> Unit)? = null

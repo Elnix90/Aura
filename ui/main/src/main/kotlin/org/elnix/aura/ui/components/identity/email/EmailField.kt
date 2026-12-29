@@ -5,11 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ui.components.identity.common.IdentityTextField
 
 @Composable
-internal fun EmailField(
+internal fun DragonGroupScope.EmailField(
     value: String,
     onValueChange: (String) -> Unit,
     onShuffle: () -> Unit,
