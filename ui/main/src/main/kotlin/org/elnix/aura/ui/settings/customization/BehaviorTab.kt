@@ -48,6 +48,8 @@ fun BehaviorTab() {
             Setting(BehaviorSettingsStore.keepScreenOn)
         }
 
+        GeneratorSettingsGroup()
+
         DragonSettingsGroup(R.string.security) {
             SettingsItem(
                 title = stringResource(R.string.lock_method),
