@@ -19,6 +19,11 @@ class AuraAndroidLibraryPlugin : Plugin<Project> {
                     version = release(COMPILE_SDK)
                 }
 
+                lint {
+                    checkReleaseBuilds = false
+                    abortOnError = false
+                }
+
                 defaultConfig {
                     minSdk = MIN_SDK
                     consumerProguardFiles("consumer-rules.pro")

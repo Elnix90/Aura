@@ -3,12 +3,12 @@
 Tracking file for the current batch of tasks. Check items off as they land.
 
 ## 0. Project setup (chore PR)
-- [ ] `mise.toml` with JDK 21 / Android SDK env and tasks (build, test, lint, format, check, build-health)
-- [ ] ktlint config (`.editorconfig`) + codebase formatted
-- [ ] CI workflow copied from Dragon-Launcher: ktlint, build, unit tests, Android Lint
-- [ ] `.pre-commit-config.yaml` (generic hooks, ktlint, gitleaks, conventional commits)
-- [ ] `.env` for local secrets (git-ignored, not committed)
-- [ ] `AGENTS.md` and this `TODO.md`
+- [x] `mise.toml` with JDK 21 / Android SDK env and tasks (build, test, lint, format, check, build-health)
+- [x] ktlint config (`.editorconfig`) + codebase formatted
+- [x] CI workflow copied from Dragon-Launcher: ktlint, build, unit tests, Android Lint
+- [x] `.pre-commit-config.yaml` (generic hooks, ktlint, gitleaks, conventional commits)
+- [x] `.env` for local secrets (git-ignored, not committed)
+- [x] `AGENTS.md` and this `TODO.md`
 
 ## 1. Migrate to shared-ui components (PR)
 - [ ] Add `io.github.elnix90.shared:shared-ui` to the version catalog and `:ui:dragon`/`:ui:main` deps
