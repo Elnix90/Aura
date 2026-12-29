@@ -37,24 +37,31 @@ import org.elnix.aura.database.entities.SurnameEntity
 )
 public abstract class AppDatabase : RoomDatabase() {
     public abstract fun emailDao(): EmailDao
+
     public abstract fun nameDao(): NameDao
+
     public abstract fun surnameDao(): SurnameDao
+
     public abstract fun birthdateDao(): BirthdateDao
+
     public abstract fun addressDao(): AddressDao
+
     public abstract fun phoneDao(): PhoneDao
+
     public abstract fun customNoteDetailDao(): CustomNoteDetailDao
+
     public abstract fun identityDao(): IdentityDao
 
     public companion object {
         @Volatile
-        private var _instance: AppDatabase? = null
+        private var sharedInstance: AppDatabase? = null
 
         public fun getInstance(context: Context): AppDatabase {
-            val instance = _instance
+            val instance = sharedInstance
                 ?: Room
                     .databaseBuilder(context.applicationContext, AppDatabase::class.java, "room")
                     .build()
-            if (_instance == null) _instance = instance
+            if (sharedInstance == null) sharedInstance = instance
             return instance
         }
     }

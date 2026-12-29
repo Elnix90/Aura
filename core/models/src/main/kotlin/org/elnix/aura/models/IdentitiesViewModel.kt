@@ -28,82 +28,85 @@ import org.elnix.aura.settings.stores.map.UiSettingsStore
 import javax.inject.Inject
 
 @HiltViewModel
-public class IdentitiesViewModel @Inject constructor(
-    application: Application,
-    public val randomIdentityProvider: RandomIdentityProvider,
-    private val repository: IdentityRepository,
-    private val nearbyAddressProvider: NearbyAddressProvider,
-) : AndroidViewModel(application) {
+public class IdentitiesViewModel
+    @Inject
+    constructor(
+        application: Application,
+        public val randomIdentityProvider: RandomIdentityProvider,
+        private val repository: IdentityRepository,
+        private val nearbyAddressProvider: NearbyAddressProvider,
+    ) : AndroidViewModel(application) {
 
-    public val identities: StateFlow<List<Identity>> = repository.observeAllIdentities()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val identities: StateFlow<List<Identity>> = repository.observeAllIdentities()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val identitiesCount: StateFlow<Int> = repository.observeIdentitiesCount()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+        public val identitiesCount: StateFlow<Int> = repository.observeIdentitiesCount()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
-    public val emails: StateFlow<List<EmailEntity>> = repository.observeAllEmails()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val emails: StateFlow<List<EmailEntity>> = repository.observeAllEmails()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val names: StateFlow<List<NameEntity>> = repository.observeAllNames()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val names: StateFlow<List<NameEntity>> = repository.observeAllNames()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val surnames: StateFlow<List<SurnameEntity>> = repository.observeAllSurnames()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val surnames: StateFlow<List<SurnameEntity>> = repository.observeAllSurnames()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val birthdates: StateFlow<List<BirthdateEntity>> = repository.observeAllBirthdates()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val birthdates: StateFlow<List<BirthdateEntity>> = repository.observeAllBirthdates()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val addresses: StateFlow<List<AddressEntity>> = repository.observeAllAddresses()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val addresses: StateFlow<List<AddressEntity>> = repository.observeAllAddresses()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val phones: StateFlow<List<PhoneEntity>> = repository.observeAllPhones()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val phones: StateFlow<List<PhoneEntity>> = repository.observeAllPhones()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    public val customNoteDetails: StateFlow<List<CustomNoteDetailEntity>> = repository.observeAllCustomNoteDetails()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val customNoteDetails: StateFlow<List<CustomNoteDetailEntity>> = repository.observeAllCustomNoteDetails()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    init {
-        viewModelInitialized()
-    }
+        init {
+            viewModelInitialized()
+        }
 
-    public fun observeIdentity(id: Long): Flow<Identity?> = repository.observeIdentity(id)
+        public fun observeIdentity(id: Long): Flow<Identity?> = repository.observeIdentity(id)
 
-    private val radiusKm = UiSettingsStore.radiusKm.flow(application)
-    public fun randomNearbyAddress(
-        onResult: (NearbyAddressResult) -> Unit,
-    ) {
-        viewModelScope.launch {
-            val radiusMeters = radiusKm.first() * 1000
-            onResult(nearbyAddressProvider.randomNearbyAddress(radiusMeters))
+        private val radiusKm = UiSettingsStore.radiusKm.flow(application)
+
+        public fun randomNearbyAddress(
+            onResult: (NearbyAddressResult) -> Unit,
+        ) {
+            viewModelScope.launch {
+                val radiusMeters = radiusKm.first() * 1000
+                onResult(nearbyAddressProvider.randomNearbyAddress(radiusMeters))
+            }
+        }
+
+        public fun createIdentity(
+            values: IdentityValues,
+            onResult: (Boolean) -> Unit = {},
+        ) {
+            viewModelScope.launch {
+                onResult(repository.createIdentity(values))
+            }
+        }
+
+        public fun updateIdentity(
+            id: Long,
+            values: IdentityValues,
+            onResult: (Boolean) -> Unit = {},
+        ) {
+            viewModelScope.launch {
+                onResult(repository.updateIdentity(id, values))
+            }
+        }
+
+        public fun deleteIdentity(
+            id: Long,
+            onResult: () -> Unit = {},
+        ) {
+            viewModelScope.launch {
+                repository.deleteIdentity(id)
+                onResult()
+            }
         }
     }
-
-    public fun createIdentity(
-        values: IdentityValues,
-        onResult: (Boolean) -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            onResult(repository.createIdentity(values))
-        }
-    }
-
-    public fun updateIdentity(
-        id: Long,
-        values: IdentityValues,
-        onResult: (Boolean) -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            onResult(repository.updateIdentity(id, values))
-        }
-    }
-
-    public fun deleteIdentity(
-        id: Long,
-        onResult: () -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            repository.deleteIdentity(id)
-            onResult()
-        }
-    }
-}

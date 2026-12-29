@@ -56,7 +56,6 @@ public object DateTimeFormats {
         year()
     }
 
-
     public val time12Hour: DateTimeFormat<LocalTime> = LocalTime.Format {
         amPmHour()
         chars(":")

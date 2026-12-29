@@ -73,7 +73,6 @@ fun SettingsScaffold(
         content ?: lazyContent
     ) { "Must provide exactly one of content or lazyContent, not both or neither" }
 
-
     val navigator = LocalNavigator.current
     val handleBack = onBack ?: {
         navigator.onBack()
@@ -107,10 +106,14 @@ fun SettingsScaffold(
                         moreOptions = moreOptions,
                         helpIcon = if (helpText != null) {
                             { showHelpDialog = true }
-                        } else null,
+                        } else {
+                            null
+                        },
                         resetIcon = if (onReset != null) {
                             { showResetDialog = true }
-                        } else null,
+                        } else {
+                            null
+                        },
                     ) { handleBack() }
                 }
             }
@@ -137,7 +140,6 @@ fun SettingsScaffold(
                         modifier = Modifier.fillMaxSize(),
                         state = lasyListState ?: rememberLazyListState()
                     ) { lazyContent() }
-
                 } else {
                     Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp),

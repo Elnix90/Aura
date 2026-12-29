@@ -11,7 +11,7 @@ interface Navigator {
      */
     fun navigate(screen: NavigationRoute)
 
-
     fun onBack()
+
     fun popBackMainScreen()
 }

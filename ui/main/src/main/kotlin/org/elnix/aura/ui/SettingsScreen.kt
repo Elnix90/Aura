@@ -1,6 +1,5 @@
 package org.elnix.aura.ui
 
-
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -70,17 +69,16 @@ import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.asState
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
-import org.elnix.aura.ui.warning.BetaVersionType
-import org.elnix.aura.ui.warning.BetaVersionWarning
 import org.elnix.aura.ui.dialogs.LocalePickerSheet
 import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.ui.helpers.settings.ContributorItem
 import org.elnix.aura.ui.helpers.settings.RouteItem
 import org.elnix.aura.ui.helpers.settings.SettingsItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
+import org.elnix.aura.ui.warning.BetaVersionType
+import org.elnix.aura.ui.warning.BetaVersionWarning
 import org.elnix.aura.ui.warning.GoogleWarningManager
 import org.elnix.aura.ui.warning.GoogleWarningReminder
-
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
@@ -103,12 +101,10 @@ fun SettingsScreen(
 
     var showLanguageSheet by remember { mutableStateOf(false) }
 
-
     val hideBetaVersionWarning by PrivateSettingsStore.hideBetaVersionWarning.asState(true)
     val showBetaVersionWarning = remember(hideBetaVersionWarning) {
         ctx.isBetaVersion() && !hideBetaVersionWarning
     }
-
 
     SettingsScaffold(
         title = stringResource(R.string.settings),
@@ -171,8 +167,6 @@ fun SettingsScreen(
             }
         }
 
-
-
         DragonSettingsGroup(R.string.about) {
             Row(
                 modifier = Modifier
@@ -221,7 +215,6 @@ fun SettingsScreen(
                 }
             }
 
-
             SettingsItem(
                 title = stringResource(R.string.source_code),
                 icon = R.drawable.code,
@@ -229,12 +222,11 @@ fun SettingsScreen(
                 onLongClick = { ctx.copyToClipboard(GITHUB_REPO_LINK) }
             ) { uriHandler.openUri(GITHUB_REPO_LINK) }
 
-
             SettingsItem(
                 title = stringResource(R.string.changelogs),
                 icon = R.drawable.source_notes,
                 trailingIcon = R.drawable.open_in_new,
-                onExternalClick = { uriHandler.openUri("$GITHUB_REPO_LINK/blob/main/fastlane/metadata/android/en-US/changelogs/${versionCode}.txt") }
+                onExternalClick = { uriHandler.openUri("$GITHUB_REPO_LINK/blob/main/fastlane/metadata/android/en-US/changelogs/$versionCode.txt") }
             ) { navigator.navigate(NavigationRoute.Changelogs) }
 
             SettingsItem(
@@ -253,7 +245,6 @@ fun SettingsScreen(
                 onLongClick = { ctx.copyToClipboard(GITHUB_REPO_ISSUES_LINK) }
             ) { uriHandler.openUri(GITHUB_REPO_ISSUES_LINK) }
         }
-
 
         DragonSettingsGroup(R.string.app_developer) {
             ContributorItem(
@@ -327,7 +318,6 @@ fun SettingsScreen(
                                 toast?.show()
                             }
 
-
                             timesClickedOnVersion < 6 -> {
                                 timesClickedOnVersion++
                                 if (timesClickedOnVersion > 2) {
@@ -353,7 +343,6 @@ fun SettingsScreen(
         LocalePickerSheet { showLanguageSheet = false }
     }
 }
-
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 private fun openSystemLanguageSettings(ctx: Context) {

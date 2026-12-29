@@ -63,7 +63,6 @@ fun <T> LazyRowWithScrollIndicator(
     }
 }
 
-
 @Composable
 fun RowWithScrollIndicator(
     scrollState: ScrollState = rememberScrollState(),

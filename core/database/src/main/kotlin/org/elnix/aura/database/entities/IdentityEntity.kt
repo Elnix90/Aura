@@ -61,7 +61,6 @@ import androidx.room.PrimaryKey
         Index(value = ["customNoteDetailId"]),
     ],
 )
-
 public data class IdentityEntity(
     public val label: String? = null,
     public val color: String? = null,

@@ -127,7 +127,6 @@ fun MainScreen(
     }
 }
 
-
 @Composable
 private fun NoIdentitiesPlaceholder() {
     Box(

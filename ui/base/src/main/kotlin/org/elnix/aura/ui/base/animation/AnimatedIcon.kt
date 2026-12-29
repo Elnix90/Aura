@@ -31,16 +31,16 @@ import org.elnix.aura.ui.base.animation.AnimatedIconStatus.Success
 import org.elnix.aura.ui.base.asState
 import kotlin.time.Duration.Companion.milliseconds
 
-
 /**
  * Animated icon status
  * there are 3 possible states for this component:
  *  [Default], [Success] and [Error]
  */
 enum class AnimatedIconStatus {
-    Default, Success, Error
+    Default,
+    Success,
+    Error
 }
-
 
 /**
  * Controller for animated icon status transitions.
@@ -51,44 +51,42 @@ enum class AnimatedIconStatus {
  * @param scope CoroutineScope for launching state change animations
  */
 class AnimatedIcon
-internal constructor(
-    private val scope: CoroutineScope
-) {
-    val status: SettingFlow<AnimatedIconStatus> = SettingFlow(Default)
+    internal constructor(
+        private val scope: CoroutineScope
+    ) {
+        val status: SettingFlow<AnimatedIconStatus> = SettingFlow(Default)
 
-    private var job: Job? = null
+        private var job: Job? = null
 
+        /**
+         * Sets icon to [AnimatedIconStatus.Error] state.
+         *
+         * Shows [AnimatedIconStatus.Error] icon for 500ms then returns to [AnimatedIconStatus.Default].
+         * Cancels any previous pending state change.
+         */
+        fun setError() {
+            job?.cancel()
+            job = scope.launch {
+                status.value = Error
+                delay(500.milliseconds)
+                status.value = Default
+            }
+        }
 
-    /**
-     * Sets icon to [AnimatedIconStatus.Error] state.
-     *
-     * Shows [AnimatedIconStatus.Error] icon for 500ms then returns to [AnimatedIconStatus.Default].
-     * Cancels any previous pending state change.
-     */
-    fun setError() {
-        job?.cancel()
-        job = scope.launch {
-            status.value = Error
-            delay(500.milliseconds)
-            status.value = Default
+        /**
+         * Sets icon to [AnimatedIconStatus.Success] state.
+         *
+         * Shows [AnimatedIconStatus.Success] icon for 500ms then returns to [AnimatedIconStatus.Default].
+         * Cancels any previous pending state change.
+         */
+        fun setSuccess() {
+            job = scope.launch {
+                status.value = Success
+                delay(500.milliseconds)
+                status.value = Default
+            }
         }
     }
-
-    /**
-     * Sets icon to [AnimatedIconStatus.Success] state.
-     *
-     * Shows [AnimatedIconStatus.Success] icon for 500ms then returns to [AnimatedIconStatus.Default].
-     * Cancels any previous pending state change.
-     */
-    fun setSuccess() {
-        job = scope.launch {
-            status.value = Success
-            delay(500.milliseconds)
-            status.value = Default
-        }
-    }
-}
-
 
 /**
  * Returns the appropriate painter for this status.
@@ -126,7 +124,6 @@ fun rememberAnimatedIcon(): AnimatedIcon {
     val scope = rememberCoroutineScope()
     return remember { AnimatedIcon(scope) }
 }
-
 
 /**
  * Composable animated icon with state transitions.

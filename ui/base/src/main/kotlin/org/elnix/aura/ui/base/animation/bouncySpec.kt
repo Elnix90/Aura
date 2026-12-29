@@ -18,7 +18,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.ui.unit.IntOffset
 
-
 fun <T> bouncySpec(): SpringSpec<T> = spring(
     dampingRatio = Spring.DampingRatioMediumBouncy,
     stiffness = Spring.StiffnessLow
@@ -36,7 +35,6 @@ fun <T> easingSpec(): TweenSpec<T> = tween(
 
 val navigationBouncySpec: SpringSpec<IntOffset> = spring(Spring.DampingRatioLowBouncy, Spring.StiffnessLow)
 
-
 val barsContentTransform: ContentTransform = ContentTransform(
     targetContentEnter = slideInVertically(
         spring(
@@ -52,7 +50,6 @@ val barsContentTransform: ContentTransform = ContentTransform(
     ) { it } + fadeOut(),
     sizeTransform = SizeTransform(clip = false) // prevents the content from getting clipped during bounce
 )
-
 
 val slideInHorizontalBouncy: EnterTransition = slideInHorizontally(bouncySpec()) { it } + fadeIn()
 val slideOutHorizontalBouncy: ExitTransition = slideOutHorizontally(bouncySpec()) { it } + fadeOut()

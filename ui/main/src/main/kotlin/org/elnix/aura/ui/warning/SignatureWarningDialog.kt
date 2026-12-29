@@ -33,7 +33,6 @@ import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.asState
 import org.elnix.aura.ui.dragon.components.ValidateCancelButtons
 
-
 @OptIn(
     ExperimentalMaterial3ExpressiveApi::class,
     ExperimentalMaterial3Api::class
@@ -81,7 +80,6 @@ fun SignatureWarningDialog(
                     style = MaterialTheme.typography.headlineLarge,
                     color = MaterialTheme.colorScheme.error
                 )
-
 
                 ValidateCancelButtons(
                     cancelText = stringResource(R.string.use_anyways),

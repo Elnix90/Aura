@@ -86,10 +86,8 @@ public fun String.formatPhoneValue(): String {
     return "+${country.first.dialingCode} ${country.first.formatNationalNumber(country.second)}"
 }
 
-
 /**
  * Keeps only the digits of a phone value, preserving a leading plus.
  */
 public fun String.phoneDigits(): String =
     (if (this.startsWith("+")) "+" else "") + this.filter { it.isDigit() }
-

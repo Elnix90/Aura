@@ -365,7 +365,7 @@ fun SliderWithLabel(
  * @param onChange Callback invoked when the value changes
  */
 @Composable
-fun  SliderWithLabel(
+fun SliderWithLabel(
     modifier: Modifier = Modifier,
     label: String,
     description: String? = null,

@@ -72,7 +72,6 @@ fun collapseDownAnimation(): ExitTransition =
         animationSpec = tween(50, easing = LinearOutSlowInEasing)
     )
 
-
 val verticalMetadata: Map<String, Any> = NavDisplay.transitionSpec {
     slideInVertically(navigationBouncySpec) { it } + fadeIn() togetherWith fadeOut()
 }
@@ -92,17 +91,17 @@ val drawerMetadata: Map<String, Any> =
         put(NavDisplay.PopTransitionKey) {
             // Slide old content down, revealing the new content in place underneath
             EnterTransition.None togetherWith
-                    slideOutVertically(
-                        targetOffsetY = { it },
-                        animationSpec = tween(250)
-                    )
+                slideOutVertically(
+                    targetOffsetY = { it },
+                    animationSpec = tween(250)
+                )
         }
         put(NavDisplay.PredictivePopTransitionKey) {
             // Slide old content down, revealing the new content in place underneath
             EnterTransition.None togetherWith
-                    slideOutVertically(
-                        targetOffsetY = { it },
-                        animationSpec = tween(250)
-                    )
+                slideOutVertically(
+                    targetOffsetY = { it },
+                    animationSpec = tween(250)
+                )
         }
     }

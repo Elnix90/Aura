@@ -25,16 +25,15 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.elnix.aura.base.model.ExpandableSectionMode
+import org.elnix.aura.base.model.ExpandableSectionState
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.semiTransparentIfDisabled
 import org.elnix.aura.ui.base.animation.bouncySpec
 import org.elnix.aura.ui.base.modifiers.conditional
 import org.elnix.aura.ui.dragon.components.DragonModalBottomSheet
 import org.elnix.aura.ui.dragon.components.rememberBottomSheetState
-import org.elnix.aura.base.model.ExpandableSectionMode
-import org.elnix.aura.base.model.ExpandableSectionState
 import org.elnix.aura.ui.dragon.text.TextWithDescription
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -38,4 +38,3 @@ fun DebugZone(setting: BooleanSettingObject, content: @Composable ColumnScope.()
     val isVisible by setting.asState()
     DebugZone(isVisible, content)
 }
-

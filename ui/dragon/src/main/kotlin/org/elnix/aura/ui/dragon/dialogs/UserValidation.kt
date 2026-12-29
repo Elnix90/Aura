@@ -41,7 +41,6 @@ import org.elnix.aura.ui.dragon.components.ValidateCancelButtons
 import org.elnix.aura.ui.dragon.text.DialogDescription
 import org.elnix.aura.ui.dragon.text.DialogTitle
 
-
 private val useLessicons = setOf(
     R.drawable.shapes,
     R.drawable.casino,

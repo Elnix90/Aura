@@ -46,7 +46,6 @@ fun MonospaceScrollableText(
         )
     }
 
-
     fun lineColor(idx: Int): Color? {
         if (idx !in lines.indices) return null
 
@@ -80,7 +79,9 @@ fun MonospaceScrollableText(
 
                         val color = if (useDragonLogsColoration) {
                             lineColor(idx)
-                        } else null
+                        } else {
+                            null
+                        }
 
                         Text(
                             text = line,

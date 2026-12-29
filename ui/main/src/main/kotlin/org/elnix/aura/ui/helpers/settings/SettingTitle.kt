@@ -67,7 +67,7 @@ internal fun BaseSettingsTitle(
                 Image(
                     painter = painterResource(icon),
                     contentDescription = null,
-                    modifier =  Modifier.size(56.dp)
+                    modifier = Modifier.size(56.dp)
                 )
             }
 

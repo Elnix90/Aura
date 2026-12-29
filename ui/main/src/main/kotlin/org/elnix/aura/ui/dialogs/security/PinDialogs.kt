@@ -51,7 +51,6 @@ import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.dragon.dialogs.UserValidation
 
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private val okMaterialShapes = listOf(
     MaterialShapes.Circle,
@@ -124,7 +123,6 @@ fun PinUnlock(
         }
     }
 }
-
 
 /**
  * Dialog for setting up a new PIN (enter + confirm).
@@ -263,8 +261,6 @@ private fun PinPrompt(
         }
     }
 
-
-
     // Lock color animation system
     val defaultLockColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
@@ -288,7 +284,6 @@ private fun PinPrompt(
     }
 
     BackHandler(onBack = onDismiss)
-
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -362,4 +357,3 @@ private fun PinPrompt(
         }
     }
 }
-

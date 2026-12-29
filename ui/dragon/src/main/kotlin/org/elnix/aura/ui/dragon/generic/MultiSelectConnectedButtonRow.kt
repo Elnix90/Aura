@@ -94,12 +94,11 @@ fun <T : ToggleButtonOption> MultiSelectConnectedButtonRow(
                         }
                     }
                 },
-                menuContent = {  }
+                menuContent = { }
             )
         }
     }
 }
-
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -109,7 +108,6 @@ fun connectedLeadingButtonShapes(
     checkedShape: Shape = connectedButtonCheckedShape,
 ): IconToggleButtonShapes =
     IconToggleButtonShapes(shape = shape, pressedShape = pressedShape, checkedShape = checkedShape)
-
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

@@ -31,7 +31,6 @@ import org.elnix.aura.ui.dragon.components.DragonModalBottomSheet
 import org.elnix.aura.ui.dragon.components.ResetIcon
 import org.elnix.aura.ui.dragon.text.TextWithDescription
 
-
 @Composable
 fun <T> ActionSelectorRow(
     options: List<T>,
@@ -79,7 +78,9 @@ fun <T> ActionSelectorRow(
                 enabled = switchEnabled,
                 onCheckedChange = if (toggled) {
                     { onSelected(null) }
-                } else null,
+                } else {
+                    null
+                },
                 colors = AppObjectsColors.switchColors(),
             )
         }
@@ -98,7 +99,6 @@ fun <T> ActionSelectorRow(
         )
     }
 }
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

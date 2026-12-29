@@ -42,7 +42,9 @@ object AppObjectsColors {
                     disabledUncheckedBorderColor = Color.Transparent,
                 )
             }
-        } else SwitchDefaults.colors()
+        } else {
+            SwitchDefaults.colors()
+        }
     }
 
     @Composable
@@ -56,7 +58,9 @@ object AppObjectsColors {
                     disabledContentColor = onPrimary.alphaMultiplier(0.5f)
                 )
             }
-        } else ButtonDefaults.buttonColors()
+        } else {
+            ButtonDefaults.buttonColors()
+        }
     }
 
     @Composable
@@ -70,9 +74,10 @@ object AppObjectsColors {
                     disabledContentColor = onErrorContainer.alphaMultiplier(0.5f)
                 )
             }
-        } else ButtonDefaults.outlinedButtonColors()
+        } else {
+            ButtonDefaults.outlinedButtonColors()
+        }
     }
-
 
     @Composable
     fun sliderColors(
@@ -94,7 +99,9 @@ object AppObjectsColors {
                     disabledInactiveTickColor = activeTrackColor.alphaMultiplier(0.8f),
                 )
             }
-        } else SliderDefaults.colors()
+        } else {
+            SliderDefaults.colors()
+        }
     }
 
     @Composable
@@ -110,7 +117,9 @@ object AppObjectsColors {
                     disabledIndeterminateColor = onSurface.alphaMultiplier(0.5f),
                 )
             }
-        } else CheckboxDefaults.colors()
+        } else {
+            CheckboxDefaults.colors()
+        }
     }
 
     @Composable
@@ -176,7 +185,9 @@ object AppObjectsColors {
                     errorSuffixColor = error
                 )
             }
-        } else OutlinedTextFieldDefaults.colors()
+        } else {
+            OutlinedTextFieldDefaults.colors()
+        }
     }
 
     @Composable
@@ -190,7 +201,9 @@ object AppObjectsColors {
                     disabledUnselectedColor = onSurface.alphaMultiplier(0.5f)
                 )
             }
-        } else RadioButtonDefaults.colors()
+        } else {
+            RadioButtonDefaults.colors()
+        }
     }
 
     @Composable
@@ -206,7 +219,9 @@ object AppObjectsColors {
                     checkedContentColor = onPrimary
                 )
             }
-        } else IconButtonDefaults.iconToggleButtonColors()
+        } else {
+            IconButtonDefaults.iconToggleButtonColors()
+        }
     }
 
     @Composable
@@ -220,9 +235,10 @@ object AppObjectsColors {
                     disabledContentColor = primary.alphaMultiplier(0.5f)
                 )
             }
-        } else IconButtonDefaults.iconButtonColors()
+        } else {
+            IconButtonDefaults.iconButtonColors()
+        }
     }
-
 
     @Composable
     fun cancelIconButtonColors(): IconButtonColors {
@@ -235,6 +251,8 @@ object AppObjectsColors {
                     disabledContentColor = error.alphaMultiplier(0.5f)
                 )
             }
-        } else IconButtonDefaults.iconButtonColors()
+        } else {
+            IconButtonDefaults.iconButtonColors()
+        }
     }
 }

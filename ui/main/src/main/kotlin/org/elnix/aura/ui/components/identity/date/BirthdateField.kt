@@ -145,7 +145,6 @@ internal fun BirthdateField(
             .padding(10.dp)
     )
 
-
     if (showPicker) {
         val initialMillis = runCatching {
             LocalDate.parse(value).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()

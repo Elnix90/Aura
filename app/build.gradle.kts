@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.aura.application)
 }
 
-
 val dotenv = Properties().apply {
     val envFile = rootProject.file(".env")
     if (envFile.exists()) {
@@ -16,7 +15,6 @@ val dotenv = Properties().apply {
 
 fun env(name: String): String? =
     System.getenv(name) ?: dotenv.getProperty(name)
-
 
 extensions.configure<ApplicationExtension> {
     namespace = "org.elnix.aura"
@@ -28,9 +26,9 @@ extensions.configure<ApplicationExtension> {
     }
 
     val hasSigningConfig = env("KEYSTORE_FILE") != null &&
-            env("KEYSTORE_PASSWORD") != null &&
-            env("KEY_ALIAS") != null &&
-            env("KEY_PASSWORD") != null
+        env("KEYSTORE_PASSWORD") != null &&
+        env("KEY_ALIAS") != null &&
+        env("KEY_PASSWORD") != null
 
     signingConfigs {
         create("release") {
@@ -97,7 +95,6 @@ dependencies {
     implementation(project(":core:models"))
     implementation(project(":core:settings"))
 }
-
 
 // Copy files in the fastlane/metadata dir to the assets folder, where they are compiled and added to the app
 tasks.register<Copy>("copyChangelogsToAssets") {

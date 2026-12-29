@@ -102,7 +102,6 @@ fun PatternUnlock(
     }
 }
 
-
 /**
  * Dialog for setting up a new PIN (enter + confirm).
  */
@@ -115,7 +114,6 @@ fun PatternSetup(
 
     val patternSize by PrivateSettingsStore.patternSize.asState()
     var doNotRemindMeWarningDialog by PrivateSettingsStore.doNotRemindMeAgainPinLockWarning.asMutableState()
-
 
     var firstPattern by remember { mutableStateOf("") }
     var confirmPattern by remember { mutableStateOf("") }
@@ -132,7 +130,6 @@ fun PatternSetup(
         firstPattern = ""
         confirmPattern = ""
     }
-
 
     PatternPrompt(
         title = stringResource(R.string.set_pattern),
@@ -237,7 +234,6 @@ private fun PatternPrompt(
         }
     }
 
-
     val defaultLockColor = MaterialTheme.colorScheme.primary
     val errorColor = MaterialTheme.colorScheme.error
 
@@ -338,7 +334,6 @@ private fun PatternPrompt(
                     }
                 }
             )
-
 
             AnimatedFab(
                 icon = R.drawable.close,

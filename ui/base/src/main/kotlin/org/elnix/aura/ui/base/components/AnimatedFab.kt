@@ -29,7 +29,6 @@ import org.elnix.aura.ui.base.remember.rememberInteractionSource
 import org.elnix.aura.ui.base.withHaptic
 import org.elnix.aura.ui.base.withHapticParam
 
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AnimatedFab(
@@ -47,7 +46,6 @@ fun AnimatedFab(
         normalShape = MaterialShapes.Cookie9Sided,
         pressedShape = MaterialShapes.Cookie7Sided
     )
-
 
     Box(
         modifier = modifier
@@ -88,7 +86,9 @@ fun ToggleAnimatedFab(
 
     val isActivated = if (buttonPressed) {
         !checked
-    } else checked
+    } else {
+        checked
+    }
 
     val fabAnimation = rememberFancyAnimations(
         isPressed = buttonPressed,
@@ -131,4 +131,3 @@ fun ToggleAnimatedFab(
         )
     }
 }
-

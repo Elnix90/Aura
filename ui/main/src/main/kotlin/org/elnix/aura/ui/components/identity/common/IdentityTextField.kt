@@ -17,7 +17,6 @@ import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.animation.Icon
 import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
-
 @Composable
 internal fun IdentityTextField(
     value: String,
@@ -46,7 +45,9 @@ internal fun IdentityTextField(
         label = { Text(label) },
         placeholder = if (placeholder.isNotEmpty()) {
             { Text(placeholder) }
-        } else null,
+        } else {
+            null
+        },
         singleLine = singleLine,
         readOnly = readOnly,
         keyboardOptions = KeyboardOptions(
@@ -61,7 +62,9 @@ internal fun IdentityTextField(
                     onShuffle()
                 }
             }
-        } else null,
+        } else {
+            null
+        },
         colors = AppObjectsColors.outlinedTextFieldColors(),
         modifier = modifier
             .fillMaxWidth()
@@ -69,4 +72,3 @@ internal fun IdentityTextField(
             .then(focusModifier),
     )
 }
-

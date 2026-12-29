@@ -38,8 +38,6 @@ val modalWindowInsets: @Composable (() -> WindowInsets)
         )
     }
 
-
-
 @Composable
 @ExperimentalMaterial3Api
 fun DragonModalBottomSheet(
@@ -84,7 +82,6 @@ fun rememberBottomSheetState(skipPartiallyExpanded: Boolean = false): SheetState
 @Composable
 fun rememberBottomSheetState(state: ExpandableSectionState): SheetState =
     rememberBottomSheetState(state.mode is ExpandableSectionMode.ModalSheet && (state.mode as ExpandableSectionMode.ModalSheet).skipPartiallyExpanded)
-
 
 @Composable
 private fun DragHandle() {

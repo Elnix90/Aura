@@ -134,8 +134,6 @@ public object RandomData {
         "Dry cleaner", "Tailor", "Travel agency", "Mobile operator store",
     )
 
-
-
     // FUUUUUCK its too annoying so I'll keep only french. fuck y'all if you want anything else
 //    public val phoneCountries: List<PhoneCountry> = listOf(
 //        PhoneCountry("US", R.string.country_united_states, "1", 10, "3 3 4", "\uD83C\uDDFA\uD83C\uDDF8"),

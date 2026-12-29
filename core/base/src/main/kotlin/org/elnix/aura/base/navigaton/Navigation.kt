@@ -61,8 +61,6 @@ public sealed class NavigationRoute : NavKey {
         override val icon: Int = R.drawable.question_mark
     }
 
-
-
     @Serializable
     @SerialName("Changelogs")
     public data object Changelogs : NavigationRoute() {
@@ -106,6 +104,5 @@ public sealed class NavigationRoute : NavKey {
                 Logs,
             )
         }
-
     }
 }

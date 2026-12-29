@@ -15,7 +15,6 @@ import io.github.elnix90.runtime.asState
 import org.elnix.aura.enumsui.toggle.Theme
 import org.elnix.aura.settings.stores.map.ColorModesSettingsStore
 
-
 @Composable
 private fun systemColorScheme(): ColorScheme {
     val context = LocalContext.current
@@ -24,18 +23,21 @@ private fun systemColorScheme(): ColorScheme {
 
     return remember(darkTheme, dynamicColors, context) {
         when {
-            dynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            dynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 if (darkTheme) {
                     dynamicDarkColorScheme(context)
                 } else {
                     dynamicLightColorScheme(context)
                 }
+            }
 
-            darkTheme ->
+            darkTheme -> {
                 DarkDragonColorScheme
+            }
 
-            else ->
+            else -> {
                 LightDragonColorScheme
+            }
         }
     }
 }

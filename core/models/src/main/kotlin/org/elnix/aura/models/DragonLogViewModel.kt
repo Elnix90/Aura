@@ -21,62 +21,62 @@ import java.util.concurrent.ConcurrentLinkedQueue
 import javax.inject.Inject
 
 @HiltViewModel
-public class DragonLogViewModel @Inject constructor(
-    application: Application
-) : AndroidViewModel(application) {
-    private var fileTree: FileLoggingTree? = null
+public class DragonLogViewModel
+    @Inject
+    constructor(
+        application: Application
+    ) : AndroidViewModel(application) {
+        private var fileTree: FileLoggingTree? = null
 
-    private val recentLogs = ConcurrentLinkedQueue<LogAlert>()
-    private val _alertFlow = MutableStateFlow<LogAlert?>(null)
-    public val alertFlow: StateFlow<LogAlert?> = _alertFlow
+        private val recentLogs = ConcurrentLinkedQueue<LogAlert>()
+        private val _alertFlow = MutableStateFlow<LogAlert?>(null)
+        public val alertFlow: StateFlow<LogAlert?> = _alertFlow
 
+        private val enableLogging: BooleanSettingObject = DebugSettingsStore.enableLogging
 
-    private val enableLogging: BooleanSettingObject = DebugSettingsStore.enableLogging
+        private val maxRecentLogs = 50
 
-    private val maxRecentLogs = 50
+        init {
+            viewModelScope.launch {
+                fileTree = FileLoggingTree(application.applicationContext, ::onHighPriorityLog)
 
+                DebugSettingsStore.snackBarLogLevel.flow(application.applicationContext).collect {
+                    fileTree?.snackBarLogLevel = it
+                }
 
-    init {
-        viewModelScope.launch {
-            fileTree = FileLoggingTree(application.applicationContext, ::onHighPriorityLog)
+                DebugSettingsStore.filesLogLevel.flow(application.applicationContext).collect {
+                    fileTree?.filesLogsLevel = it
+                }
 
-            DebugSettingsStore.snackBarLogLevel.flow(application.applicationContext).collect {
-                fileTree?.snackBarLogLevel = it
+                DebugSettingsStore.filterTag.flow(application.applicationContext).collect {
+                    fileTree?.filterTag = it
+                }
+
+                updateLoggingState()
             }
-
-            DebugSettingsStore.filesLogLevel.flow(application.applicationContext).collect {
-                fileTree?.filesLogsLevel = it
-            }
-
-            DebugSettingsStore.filterTag.flow(application.applicationContext).collect {
-                fileTree?.filterTag = it
-            }
-
-            updateLoggingState()
+            viewModelInitialized()
         }
-        viewModelInitialized()
-    }
 
-    private fun onHighPriorityLog(level: Int, message: String) {
-        val alert = LogAlert(level, message)
-        recentLogs.add(alert)
-        if (recentLogs.size > maxRecentLogs) {
-            recentLogs.poll()
-        }
-        _alertFlow.value = alert
-    }
-
-    public fun updateEnableLogging(enable: Boolean) {
-        viewModelScope.launch {
-
-            if (enableLogging.get(application.applicationContext) == enable) {
-                return@launch
+        private fun onHighPriorityLog(level: Int, message: String) {
+            val alert = LogAlert(level, message)
+            recentLogs.add(alert)
+            if (recentLogs.size > maxRecentLogs) {
+                recentLogs.poll()
             }
-
-            DebugSettingsStore.enableLogging.set(application.applicationContext, enable)
-            updateLoggingState()
+            _alertFlow.value = alert
         }
-    }
+
+        public fun updateEnableLogging(enable: Boolean) {
+            viewModelScope.launch {
+
+                if (enableLogging.get(application.applicationContext) == enable) {
+                    return@launch
+                }
+
+                DebugSettingsStore.enableLogging.set(application.applicationContext, enable)
+                updateLoggingState()
+            }
+        }
 
 //    public fun updateSnackBarLogLevel(newLevel: Int) {
 //        fileTree?.snackBarLogLevel = newLevel
@@ -99,44 +99,44 @@ public class DragonLogViewModel @Inject constructor(
 //        }
 //    }
 
-    private suspend fun updateLoggingState() {
-        val tree = fileTree ?: return
-        val plantedTrees = Timber.forest()
-        if (enableLogging.get(application.applicationContext)) {
-            if (tree !in plantedTrees) {
-                Timber.plant(tree)
+        private suspend fun updateLoggingState() {
+            val tree = fileTree ?: return
+            val plantedTrees = Timber.forest()
+            if (enableLogging.get(application.applicationContext)) {
+                if (tree !in plantedTrees) {
+                    Timber.plant(tree)
+                }
+            } else {
+                if (tree in plantedTrees) {
+                    Timber.uproot(tree)
+                }
             }
-        } else {
-            if (tree in plantedTrees) {
-                Timber.uproot(tree)
+        }
+
+        public fun getAllLogFiles(): List<File> {
+            return fileTree?.getAllLogFiles() ?: emptyList()
+        }
+
+        public fun clearLogs() {
+            fileTree?.clearAllLogs()
+            recentLogs.clear()
+            _alertFlow.value = null
+        }
+
+        public fun readLogFile(file: File): String {
+            return try {
+                file.readText()
+            } catch (e: Exception) {
+                logE(LOGS_TAG, e) { "Failed to read log file: ${file.absolutePath}" }
+                "Failed to read log file: $e"
+            }
+        }
+
+        public fun deleteLogFile(file: File) {
+            try {
+                file.delete()
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
-
-    public fun getAllLogFiles(): List<File> {
-        return fileTree?.getAllLogFiles() ?: emptyList()
-    }
-
-    public fun clearLogs() {
-        fileTree?.clearAllLogs()
-        recentLogs.clear()
-        _alertFlow.value = null
-    }
-
-    public fun readLogFile(file: File): String {
-        return try {
-            file.readText()
-        } catch (e: Exception) {
-            logE(LOGS_TAG, e) { "Failed to read log file: ${file.absolutePath}" }
-            "Failed to read log file: $e"
-        }
-    }
-
-    public fun deleteLogFile(file: File) {
-        try {
-            file.delete()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-}

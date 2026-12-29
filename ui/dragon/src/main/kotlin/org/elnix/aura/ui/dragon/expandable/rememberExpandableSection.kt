@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import org.elnix.aura.base.model.ExpandableSectionMode
 import org.elnix.aura.base.model.ExpandableSectionState
 
-
 @Composable
 fun rememberExpandableSection(
     title: String,

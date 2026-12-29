@@ -8,7 +8,6 @@ public sealed class ExpandableSectionMode {
     public data object Expandable : ExpandableSectionMode()
 }
 
-
 public data class ExpandableSectionState(
     val isExpanded: () -> Boolean,
     val enabled: () -> Boolean,

@@ -8,7 +8,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import org.elnix.aura.ktx.semiTransparentIfDisabled
 
-
 @Composable
 fun Modifier.settingsGroup(
     clickModifier: Modifier? = null,

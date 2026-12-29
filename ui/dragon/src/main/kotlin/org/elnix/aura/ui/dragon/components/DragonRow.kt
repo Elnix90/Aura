@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import org.elnix.aura.ktx.semiTransparentIfDisabled
 import org.elnix.aura.ui.base.remember.rememberInteractionSource
 
-
 @Composable
 fun DragonRow(
     onClick: () -> Unit,
@@ -47,7 +46,6 @@ fun DragonRow(
         )
     }
 }
-
 
 @Composable
 fun DragonRow(

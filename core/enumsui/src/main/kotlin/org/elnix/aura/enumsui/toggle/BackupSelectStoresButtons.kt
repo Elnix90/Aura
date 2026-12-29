@@ -1,7 +1,7 @@
 package org.elnix.aura.enumsui.toggle
 
-import org.elnix.aura.i18n.R
 import org.elnix.aura.enumsui.ToggleButtonOption
+import org.elnix.aura.i18n.R
 
 public enum class BackupSelectStoresButtons(
     override val resId: Int?,

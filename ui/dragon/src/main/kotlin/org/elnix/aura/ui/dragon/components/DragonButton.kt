@@ -19,7 +19,6 @@ import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.withHaptic
 import org.elnix.aura.ui.dragon.dialogs.UserValidation
 
-
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DragonButton(
@@ -55,7 +54,6 @@ fun DragonButton(
         }
     }
 }
-
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

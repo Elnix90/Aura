@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import org.elnix.aura.base.model.ExpandableSectionMode
 import org.elnix.aura.database.models.AddressData
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.database.remote.NearbyAddressResult
@@ -72,10 +73,8 @@ import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.ui.dragon.components.ResetIcon
 import org.elnix.aura.ui.dragon.expandable.ExpandableSection
 import org.elnix.aura.ui.dragon.expandable.rememberExpandableSection
-import org.elnix.aura.base.model.ExpandableSectionMode
 import org.elnix.aura.ui.helpers.settings.BaseSettingsTitle
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
-
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -131,14 +130,17 @@ fun IdentityEditorScreen(
                     ctx.showToast(ctx.getString(R.string.address_generated))
                 }
 
-                NearbyAddressResult.LocationUnavailable ->
+                NearbyAddressResult.LocationUnavailable -> {
                     ctx.showToast(ctx.getString(R.string.location_unavailable))
+                }
 
-                NearbyAddressResult.NoAddressFound ->
+                NearbyAddressResult.NoAddressFound -> {
                     ctx.showToast(ctx.getString(R.string.no_address_found))
+                }
 
-                NearbyAddressResult.ServiceUnreachable ->
+                NearbyAddressResult.ServiceUnreachable -> {
                     ctx.showToast(ctx.getString(R.string.address_service_unreachable))
+                }
             }
         }
     }
@@ -146,7 +148,7 @@ fun IdentityEditorScreen(
     fun onRandomAddressClicked() {
         val hasPermission =
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-                    ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (hasPermission) {
             fetchNearbyAddress()
         } else {
@@ -245,7 +247,6 @@ fun IdentityEditorScreen(
                     .padding(horizontal = 10.dp, vertical = 2.dp)
                     .focusRequester(focusRequester)
             )
-
 
             DragonSettingsGroup(R.string.basic_infos) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -346,6 +347,7 @@ fun IdentityEditorScreen(
                 ExpandableSection(addressSection) {
 
                     val address by rememberUpdatedState(editIdentity.address)
+
                     fun editAddress(new: (old: AddressData) -> AddressData) {
                         val newAddress = new(editIdentity.address ?: AddressData())
                         editIdentity = editIdentity.copy(address = newAddress)
@@ -373,7 +375,6 @@ fun IdentityEditorScreen(
                         modifier = Modifier.weight(1f),
                     )
 
-
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         IdentityTextField(
                             value = address?.postalCode.orEmpty(),
@@ -382,7 +383,6 @@ fun IdentityEditorScreen(
                             label = stringResource(R.string.identity_address_postal_code),
                             modifier = Modifier.weight(1f),
                         )
-
 
                         IdentityTextField(
                             value = address?.city.orEmpty(),
@@ -438,14 +438,14 @@ fun IdentityEditorScreen(
     }
 }
 
-//private fun buildEmail(localPart: String, domain: String): String? = when {
+// private fun buildEmail(localPart: String, domain: String): String? = when {
 //    localPart.isNotBlank() && domain.isNotBlank() -> "$localPart@$domain"
 //    localPart.isNotBlank() -> localPart
 //    else -> domain.blankToNull()
-//}
+// }
 //
-//private fun String.blankToNull(): String? = takeIf { it.isNotBlank() }
+// private fun String.blankToNull(): String? = takeIf { it.isNotBlank() }
 //
-//private fun AddressData.isNotEmpty(): Boolean =
+// private fun AddressData.isNotEmpty(): Boolean =
 //    listOfNotNull(street, houseNumber, city, postalCode, state, country, additionalInfo)
 //        .any { it.isNotBlank() }

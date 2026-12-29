@@ -38,7 +38,6 @@ import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.animation.Icon
 import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
-
 /**
  * Detects the country from the typed dialing code.
  *
@@ -132,7 +131,6 @@ private class PhoneOffsetMapping(
         transformedToOriginal[offset.coerceIn(0, transformed.length)]
 }
 
-
 /**
  * Single phone field that merges the country code and the local number.
  *
@@ -218,12 +216,12 @@ private fun AnimatedFlag(
         targetState = country?.emoji.orEmpty(),
         transitionSpec = {
             (
-                    fadeIn(animationSpec = tween(180)) +
-                            scaleIn(initialScale = 0.6f, animationSpec = tween(180))
-                    ) togetherWith (
-                    fadeOut(animationSpec = tween(120)) +
-                            scaleOut(targetScale = 0.6f, animationSpec = tween(120))
-                    )
+                fadeIn(animationSpec = tween(180)) +
+                    scaleIn(initialScale = 0.6f, animationSpec = tween(180))
+            ) togetherWith (
+                fadeOut(animationSpec = tween(120)) +
+                    scaleOut(targetScale = 0.6f, animationSpec = tween(120))
+            )
         },
         label = "phoneFlag",
     ) { emoji ->
@@ -240,14 +238,14 @@ private fun AnimatedFlag(
     }
 }
 //
-///**
+// /**
 // * Searchable dialog listing every country with its flag, name and dialing code.
 // */
-//@Composable
-//private fun PhoneCountryPickerDialog(
+// @Composable
+// private fun PhoneCountryPickerDialog(
 //    onDismiss: () -> Unit,
 //    onSelect: (PhoneCountry) -> Unit,
-//) {
+// ) {
 //    var query by remember { mutableStateOf("") }
 //    val countries = RandomData.phoneCountries.map { it to stringResource(it.name) }
 //    val filtered = remember(query, countries) {
@@ -311,4 +309,4 @@ private fun AnimatedFlag(
 //        tonalElevation = 6.dp,
 //        shape = MaterialTheme.shapes.large,
 //    )
-//}
+// }

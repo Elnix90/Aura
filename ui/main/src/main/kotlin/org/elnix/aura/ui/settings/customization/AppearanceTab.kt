@@ -47,7 +47,6 @@ import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
-
 @Composable
 fun AppearanceTab(
     identitiesViewModel: IdentitiesViewModel = activityViewModel()
@@ -90,7 +89,9 @@ fun AppearanceTab(
 
                     val background = when (it) {
                         Theme.Dark -> Color.DarkGray
+
                         Theme.Light -> Color.White
+
                         Theme.System -> Brush.horizontalGradient(
                             colors = listOf(
                                 Color.White,
@@ -132,7 +133,6 @@ fun AppearanceTab(
                         )
                     }
 
-
                     Spacer(5.dp)
 
                     Text(
@@ -149,7 +149,6 @@ fun AppearanceTab(
             Setting(ColorModesSettingsStore.useCustomColorChannels)
             Setting(ColorModesSettingsStore.dynamicColors)
         }
-
 
         DragonSettingsGroup(R.string.main_screen) {
             Setting(UiSettingsStore.linearInterpolationForCardsColor)

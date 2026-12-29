@@ -24,13 +24,13 @@ import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.ui.base.Navigator
 import org.elnix.aura.ui.base.activityViewModel
+import org.elnix.aura.ui.base.animation.horizontalMetadata
+import org.elnix.aura.ui.base.animation.verticalMetadata
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.base.compositionlocals.ProvideGlobalCompositionLocals
 import org.elnix.aura.ui.dialogs.GoogleLockingWarningDialog
 import org.elnix.aura.ui.helpers.FpsCounterGraph
 import org.elnix.aura.ui.helpers.LauncherSnackbarHost
-import org.elnix.aura.ui.base.animation.horizontalMetadata
-import org.elnix.aura.ui.base.animation.verticalMetadata
 import org.elnix.aura.ui.settings.customization.AppearanceTab
 import org.elnix.aura.ui.settings.customization.BehaviorTab
 import org.elnix.aura.ui.settings.debug.DebugTab
@@ -39,7 +39,6 @@ import org.elnix.aura.ui.settings.debug.LogsViewerScreen
 import org.elnix.aura.ui.warning.SignatureWarningDialog
 import org.elnix.aura.ui.whatsnew.ChangelogsScreen
 import org.elnix.aura.ui.whatsnew.WhatsNewBottomSheet
-
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
