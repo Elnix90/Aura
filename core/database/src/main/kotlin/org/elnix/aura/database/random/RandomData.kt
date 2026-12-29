@@ -9,24 +9,29 @@ package org.elnix.aura.database.random
  */
 public object RandomData {
 
-    public val firstNames: List<String> = listOf(
-        "James", "Mary", "Robert", "Patricia", "John", "Jennifer", "Michael", "Linda", "David",
-        "Elizabeth", "William", "Barbara", "Richard", "Susan", "Joseph", "Jessica", "Thomas",
-        "Sarah", "Charles", "Karen", "Christopher", "Lisa", "Daniel", "Nancy", "Matthew",
-        "Betty", "Anthony", "Margaret", "Mark", "Sandra", "Donald", "Ashley", "Steven", "Kimberly",
-        "Paul", "Emily", "Andrew", "Donna", "Joshua", "Michelle", "Kenneth", "Carol", "Kevin",
-        "Amanda", "Brian", "Dorothy", "George", "Melissa", "Timothy", "Deborah", "Ronald",
-        "Stephanie", "Edward", "Rebecca", "Jason", "Sharon", "Jeffrey", "Laura", "Ryan",
-        "Cynthia", "Jacob", "Kathleen", "Gary", "Amy", "Nicholas", "Angela", "Eric", "Shirley",
-        "Jonathan", "Anna", "Stephen", "Brenda", "Larry", "Pamela", "Justin", "Emma", "Scott",
-        "Nicole", "Brandon", "Helen", "Benjamin", "Samantha", "Samuel", "Katherine", "Gregory",
-        "Christine", "Alexander", "Debra", "Patrick", "Rachel", "Frank", "Carolyn", "Jack",
-        "Janet", "Henry", "Catherine", "Kyle", "Maria", "Walter", "Heather", "Ethan", "Diane",
-        "Oliver", "Olivia", "Liam", "Ava", "Noah", "Sophia", "Logan", "Chloe", "Lucas", "Mia",
-        "Mohammed", "Fatima", "Yuval", "Noa", "Itai", "Tamar", "Eitan", "Shira", "Ori", "Michal",
-        "Amir", "Roni", "Gal", "Nadav", "Tal", "Yael", "Yosef", "Hila", "Avi", "Dana", "Yaron",
-        "Lior", "Omer", "Efrat", "Matan", "Sarit", "Ido", "Naomi", "Guy", "Maya", "Oren", "Liat",
+    public val maleFirstNames: List<String> = listOf(
+        "James", "Robert", "John", "Michael", "David", "William", "Richard", "Joseph", "Thomas", "Charles",
+        "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua",
+        "Kenneth", "Kevin", "Brian", "George", "Timothy", "Ronald", "Edward", "Jason", "Jeffrey", "Ryan",
+        "Jacob", "Gary", "Nicholas", "Eric", "Jonathan", "Stephen", "Larry", "Justin", "Scott", "Brandon",
+        "Benjamin", "Samuel", "Gregory", "Alexander", "Patrick", "Frank", "Jack", "Henry", "Kyle", "Walter",
+        "Ethan", "Oliver", "Liam", "Noah", "Logan", "Lucas", "Mohammed", "Yuval", "Itai", "Eitan",
+        "Ori", "Amir", "Gal", "Nadav", "Tal", "Yosef", "Avi", "Yaron", "Lior", "Omer", "Matan", "Ido",
+        "Guy", "Oren",
     )
+
+    public val femaleFirstNames: List<String> = listOf(
+        "Mary", "Patricia", "Jennifer", "Linda", "Elizabeth", "Barbara", "Susan", "Jessica", "Sarah", "Karen",
+        "Lisa", "Nancy", "Betty", "Margaret", "Sandra", "Ashley", "Kimberly", "Emily", "Donna", "Michelle",
+        "Carol", "Amanda", "Dorothy", "Melissa", "Deborah", "Stephanie", "Rebecca", "Sharon", "Laura",
+        "Cynthia", "Kathleen", "Amy", "Angela", "Shirley", "Anna", "Brenda", "Pamela", "Emma", "Nicole",
+        "Helen", "Samantha", "Katherine", "Christine", "Debra", "Rachel", "Carolyn", "Janet", "Catherine",
+        "Maria", "Heather", "Diane", "Olivia", "Ava", "Sophia", "Chloe", "Mia", "Fatima", "Noa",
+        "Tamar", "Shira", "Michal", "Roni", "Yael", "Hila", "Dana", "Efrat", "Sarit", "Naomi", "Maya",
+        "Liat",
+    )
+
+    public val firstNames: List<String> = maleFirstNames + femaleFirstNames
 
     public val surnames: List<String> = listOf(
         "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis",
@@ -125,6 +130,14 @@ public object RandomData {
         "lycos.com", "seznam.cz", "wp.pl", "libero.it", "laposte.net", "rambler.ru", "t-online.de",
     )
 
+    public val states: List<String> = listOf(
+        "California", "Texas", "New York", "Florida", "Illinois", "Washington", "Massachusetts", "Colorado",
+        "Ontario", "Quebec", "British Columbia", "Île-de-France", "Auvergne-Rhône-Alpes",
+        "Bavaria", "North Rhine-Westphalia", "Catalonia", "Madrid", "Lombardy", "Lazio", "Andalusia",
+        "England", "Scotland", "New South Wales", "Victoria", "Tokyo", "Osaka", "São Paulo",
+        "Tel Aviv District", "Stockholm County",
+    )
+
     public val labels: List<String> = listOf(
         "Grocery store", "Supermarket", "Bakery", "Coffee shop", "Pharmacy", "Bookstore",
         "Electronics shop", "Hardware store", "Clothing store", "Shoe store", "Restaurant",
@@ -133,48 +146,4 @@ public object RandomData {
         "Toy store", "Furniture store", "Garden center", "Wine shop", "Bike rental",
         "Dry cleaner", "Tailor", "Travel agency", "Mobile operator store",
     )
-
-    // FUUUUUCK its too annoying so I'll keep only french. fuck y'all if you want anything else
-//    public val phoneCountries: List<PhoneCountry> = listOf(
-//        PhoneCountry("US", R.string.country_united_states, "1", 10, "3 3 4", "\uD83C\uDDFA\uD83C\uDDF8"),
-//        PhoneCountry("CA", R.string.country_canada, "1", 10, "3 3 4", "\uD83C\uDDE8\uD83C\uDDE6"),
-//        PhoneCountry("GB", R.string.country_united_kingdom, "44", 10, "4 3 3", "\uD83C\uDDEC\uD83C\uDDE7"),
-//        PhoneCountry("IE", R.string.country_ireland, "353", 9, "2 3 4", "\uD83C\uDDEE\uD83C\uDDEA"),
-//        PhoneCountry("FR", R.string.country_france, "33", 9, "1 2 2 2 2", "\uD83C\uDDEB\uD83C\uDDF7"),
-//        PhoneCountry("DE", R.string.country_germany, "49", 11, "2 3 3 3", "\uD83C\uDDE9\uD83C\uDDEA"),
-//        PhoneCountry("ES", R.string.country_spain, "34", 9, "3 3 3", "\uD83C\uDDEA\uD83C\uDDF8"),
-//        PhoneCountry("IT", R.string.country_italy, "39", 10, "3 3 4", "\uD83C\uDDEE\uD83C\uDDF9"),
-//        PhoneCountry("PT", R.string.country_portugal, "351", 9, "3 3 3", "\uD83C\uDDF5\uD83C\uDDF9"),
-//        PhoneCountry("NL", R.string.country_netherlands, "31", 9, "3 3 3", "\uD83C\uDDF3\uD83C\uDDF1"),
-//        PhoneCountry("BE", R.string.country_belgium, "32", 9, "3 3 3", "\uD83C\uDDE7\uD83C\uDDEA"),
-//        PhoneCountry("CH", R.string.country_switzerland, "41", 9, "2 3 4", "\uD83C\uDDE8\uD83C\uDDED"),
-//        PhoneCountry("AT", R.string.country_austria, "43", 10, "3 3 4", "\uD83C\uDDE6\uD83C\uDDF9"),
-//        PhoneCountry("SE", R.string.country_sweden, "46", 9, "3 3 3", "\uD83C\uDDF8\uD83C\uDDEA"),
-//        PhoneCountry("NO", R.string.country_norway, "47", 8, "2 3 3", "\uD83C\uDDF3\uD83C\uDDF4"),
-//        PhoneCountry("DK", R.string.country_denmark, "45", 8, "2 2 2 2", "\uD83C\uDDE9\uD83C\uDDF0"),
-//        PhoneCountry("FI", R.string.country_finland, "358", 9, "2 3 4", "\uD83C\uDDEB\uD83C\uDDEE"),
-//        PhoneCountry("PL", R.string.country_poland, "48", 9, "3 3 3", "\uD83C\uDDF5\uD83C\uDDF1"),
-//        PhoneCountry("CZ", R.string.country_czech_republic, "420", 9, "3 3 3", "\uD83C\uDDE8\uD83C\uDDFF"),
-//        PhoneCountry("GR", R.string.country_greece, "30", 10, "3 3 4", "\uD83C\uDDEC\uD83C\uDDF7"),
-//        PhoneCountry("TR", R.string.country_turkey, "90", 10, "3 3 4", "\uD83C\uDDF9\uD83C\uDDF7"),
-//        PhoneCountry("RU", R.string.country_russia, "7", 10, "3 3 4", "\uD83C\uDDF7\uD83C\uDDFA"),
-//        PhoneCountry("UA", R.string.country_ukraine, "380", 9, "2 3 4", "\uD83C\uDDFA\uD83C\uDDE6"),
-//        PhoneCountry("IL", R.string.country_israel, "972", 9, "2 3 4", "\uD83C\uDDEE\uD83C\uDDF1"),
-//        PhoneCountry("IN", R.string.country_india, "91", 10, "3 3 4", "\uD83C\uDDEE\uD83C\uDDF3"),
-//        PhoneCountry("AU", R.string.country_australia, "61", 9, "2 3 4", "\uD83C\uDDE6\uD83C\uDDFA"),
-//        PhoneCountry("NZ", R.string.country_new_zealand, "64", 8, "2 3 3", "\uD83C\uDDF3\uD83C\uDDFF"),
-//        PhoneCountry("JP", R.string.country_japan, "81", 10, "3 3 4", "\uD83C\uDDEF\uD83C\uDDF5"),
-//        PhoneCountry("KR", R.string.country_south_korea, "82", 9, "3 3 3", "\uD83C\uDDF0\uD83C\uDDF7"),
-//        PhoneCountry("CN", R.string.country_china, "86", 11, "3 4 4", "\uD83C\uDDE8\uD83C\uDDF3"),
-//        PhoneCountry("BR", R.string.country_brazil, "55", 11, "2 5 4", "\uD83C\uDDE7\uD83C\uDDF7"),
-//        PhoneCountry("MX", R.string.country_mexico, "52", 10, "3 3 4", "\uD83C\uDDF2\uD83C\uDDFD"),
-//        PhoneCountry("AR", R.string.country_argentina, "54", 10, "3 3 4", "\uD83C\uDDE6\uD83C\uDDF7"),
-//        PhoneCountry("ZA", R.string.country_south_africa, "27", 9, "3 3 3", "\uD83C\uDDFF\uD83C\uDDE6"),
-//        PhoneCountry("EG", R.string.country_egypt, "20", 10, "3 3 4", "\uD83C\uDDEA\uD83C\uDDEC"),
-//        PhoneCountry("NG", R.string.country_nigeria, "234", 10, "3 3 4", "\uD83C\uDDF3\uD83C\uDDEC"),
-//        PhoneCountry("SA", R.string.country_saudi_arabia, "966", 9, "2 3 4", "\uD83C\uDDF8\uD83C\uDDE6"),
-//        PhoneCountry("AE", R.string.country_united_arab_emirates, "971", 9, "2 3 4", "\uD83C\uDDE6\uD83C\uDDEA"),
-//        PhoneCountry("SG", R.string.country_singapore, "65", 8, "4 4", "\uD83C\uDDF8\uD83C\uDDEC"),
-//        PhoneCountry("HK", R.string.country_hong_kong, "852", 8, "4 4", "\uD83C\uDDED\uD83C\uDDF0"),
-//    )
 }

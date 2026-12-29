@@ -2,7 +2,9 @@ package org.elnix.aura.database.random
 
 import org.elnix.aura.database.models.AddressData
 import org.elnix.aura.database.models.IdentityValues
-import org.elnix.aura.database.random.PhoneCountry.Companion.defaultFrancePhoneCountry
+import org.elnix.aura.enumsui.onboarding.AgeRange
+import org.elnix.aura.enumsui.onboarding.Country
+import org.elnix.aura.enumsui.onboarding.Gender
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
@@ -20,15 +22,23 @@ import kotlin.random.Random
 public class RandomIdentityProvider
     @Inject
     constructor() {
-        public fun randomName(): String = RandomData.firstNames.random()
+        public fun randomName(preferences: GeneratorPreferences = GeneratorPreferences()): String =
+            when (preferences.gender) {
+                Gender.Male -> RandomData.maleFirstNames.random()
+                Gender.Female -> RandomData.femaleFirstNames.random()
+                Gender.Any -> RandomData.firstNames.random()
+            }
 
         public fun randomSurname(): String = RandomData.surnames.random()
 
-        public fun randomEmail(): String {
+        public fun randomEmail(preferences: GeneratorPreferences = GeneratorPreferences()): String =
+            buildEmail(randomName(preferences), randomSurname())
+
+        private fun buildEmail(firstName: String, surname: String): String {
             val localPart = buildString {
-                append(randomName().lowercase())
+                append(firstName.lowercase())
                 if (Random.nextBoolean()) {
-                    append('.').append(randomSurname().lowercase())
+                    append('.').append(surname.lowercase())
                 }
                 if (Random.nextInt(100) < 30) {
                     append(Random.nextInt(10, 999))
@@ -37,19 +47,21 @@ public class RandomIdentityProvider
             return "$localPart@${RandomData.emailDomains.random()}"
         }
 
-        public fun randomBirthdate(): String {
+        public fun randomBirthdate(preferences: GeneratorPreferences = GeneratorPreferences()): String {
             val today = LocalDate.now()
-            val daysBack = Random.nextLong(18 * 365L, 75 * 365L)
-            return today.minusDays(daysBack).format(DateTimeFormatter.ISO_LOCAL_DATE)
+            val age = Random.nextInt(preferences.ageRange.minAge, preferences.ageRange.maxAge + 1)
+            val birthdate = today.minusYears(age.toLong()).minusDays(Random.nextLong(0, 365))
+            return birthdate.format(DateTimeFormatter.ISO_LOCAL_DATE)
         }
 
-        public fun randomPhoneCountry(): PhoneCountry = defaultFrancePhoneCountry
+        public fun randomPhoneCountry(preferences: GeneratorPreferences = GeneratorPreferences()): Country =
+            preferences.country
 
-        public fun randomPhoneNumber(country: PhoneCountry): String =
+        public fun randomPhoneNumber(country: Country): String =
             (1..country.numberLength).map { Random.nextInt(10) }.joinToString(separator = "")
 
-        public fun randomPhone(): String {
-            val country = randomPhoneCountry()
+        public fun randomPhone(preferences: GeneratorPreferences = GeneratorPreferences()): String {
+            val country = randomPhoneCountry(preferences)
             return "+${country.dialingCode}${randomPhoneNumber(country)}"
         }
 
@@ -57,12 +69,9 @@ public class RandomIdentityProvider
 
         public fun randomCity(): String = RandomData.cities.random()
 
-        public fun randomCountry(): String = RandomData.countries.random()
+        public fun randomState(): String = RandomData.states.random()
 
         public fun randomHouseNumber(): String = Random.nextInt(1, 400).toString()
-
-        // TODO make email pick the same names as name / surname
-        // TODO make postal code french
 
         public fun randomPostalCode(): String =
             if (Random.nextBoolean()) {
@@ -76,13 +85,13 @@ public class RandomIdentityProvider
                 }
             }
 
-        public fun randomAddress(): AddressData = AddressData(
+        public fun randomAddress(preferences: GeneratorPreferences = GeneratorPreferences()): AddressData = AddressData(
             street = randomStreet(),
             houseNumber = randomHouseNumber(),
             city = randomCity(),
             postalCode = randomPostalCode(),
-            state = null,
-            country = randomCountry(),
+            state = randomState(),
+            country = preferences.country.displayName,
             additionalInfo = null,
         )
 
@@ -91,15 +100,19 @@ public class RandomIdentityProvider
             return "#%08X".format(argb)
         }
 
-        public fun IdentityValues?.randomizeAll(): IdentityValues = (this ?: IdentityValues()).copy(
-            color = randomColorHex(),
-            email = randomEmail(),
-            name = randomName(),
-            surname = randomSurname(),
-            birthdate = randomBirthdate(),
-            phone = randomPhone(),
-            address = randomAddress(),
-        )
+        public fun IdentityValues?.randomizeAll(preferences: GeneratorPreferences = GeneratorPreferences()): IdentityValues {
+            val firstName = randomName(preferences)
+            val surname = randomSurname()
+            return (this ?: IdentityValues()).copy(
+                color = randomColorHex(),
+                email = buildEmail(firstName, surname),
+                name = firstName,
+                surname = surname,
+                birthdate = randomBirthdate(preferences),
+                phone = randomPhone(preferences),
+                address = randomAddress(preferences),
+            )
+        }
     }
 
 private fun String.sanitizeEmailLocalPart(): String =

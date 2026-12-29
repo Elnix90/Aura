@@ -1,0 +1,93 @@
+package org.elnix.aura.database.random
+
+import org.elnix.aura.database.models.IdentityValues
+import org.elnix.aura.enumsui.onboarding.AgeRange
+import org.elnix.aura.enumsui.onboarding.Country
+import org.elnix.aura.enumsui.onboarding.Gender
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+import java.time.Period
+
+class RandomIdentityProviderTest {
+    private val provider = RandomIdentityProvider()
+
+    @Test
+    fun `gender preference restricts generated first names`() {
+        val male = GeneratorPreferences(gender = Gender.Male)
+        val female = GeneratorPreferences(gender = Gender.Female)
+        repeat(50) {
+            assertTrue(provider.randomName(male) in RandomData.maleFirstNames)
+            assertTrue(provider.randomName(female) in RandomData.femaleFirstNames)
+            assertTrue(provider.randomName() in RandomData.firstNames)
+        }
+    }
+
+    @Test
+    fun `age range preference keeps generated birthdates inside the range`() {
+        val today = LocalDate.now()
+        for (range in AgeRange.entries) {
+            repeat(50) {
+                val birthdate = LocalDate.parse(provider.randomBirthdate(GeneratorPreferences(ageRange = range)))
+                val age = Period.between(birthdate, today).years
+                assertTrue("age $age not in ${range.minAge}..${range.maxAge}", age in range.minAge..range.maxAge)
+            }
+        }
+    }
+
+    @Test
+    fun `country preference drives phone and address country`() {
+        val preferences = GeneratorPreferences(country = Country.Israel)
+        assertEquals(Country.Israel, provider.randomPhoneCountry(preferences))
+        repeat(20) {
+            val phone = provider.randomPhone(preferences)
+            assertTrue(phone.startsWith("+972"))
+            assertEquals(4 + Country.Israel.numberLength, phone.length)
+            assertEquals("Israel", provider.randomAddress(preferences).country)
+            assertTrue(provider.randomState() in RandomData.states)
+        }
+    }
+
+    @Test
+    fun `randomizeAll uses matching name surname email and preferences`() {
+        val preferences = GeneratorPreferences(
+            gender = Gender.Female,
+            ageRange = AgeRange.Age26to35,
+            country = Country.France,
+        )
+        repeat(20) {
+            val values = with(provider) { (null as IdentityValues?).randomizeAll(preferences) }
+            assertTrue(values.name in RandomData.femaleFirstNames)
+            assertTrue(values.email!!.startsWith(values.name!!.lowercase()))
+            assertEquals(Country.France.displayName, values.address?.country)
+            assertTrue(values.phone!!.startsWith("+33"))
+            assertTrue(values.color!!.startsWith("#"))
+        }
+    }
+
+    @Test
+    fun `parsePhoneCountry matches the longest dialing code prefix`() {
+        val fr = "+33612345678".parsePhoneCountry()
+        assertEquals(Country.France, fr?.first)
+        assertEquals("612345678", fr?.second)
+
+        val us = "+14155552671".parsePhoneCountry()
+        assertEquals(Country.UnitedStates, us?.first)
+        assertEquals("4155552671", us?.second)
+
+        val il = "+972521234567".parsePhoneCountry()
+        assertEquals(Country.Israel, il?.first)
+        assertEquals("521234567", il?.second)
+
+        assertNull("999123".parsePhoneCountry())
+    }
+
+    @Test
+    fun `formatPhoneValue groups digits using the detected country format`() {
+        assertEquals("+33 6 12 34 56 78", "+33612345678".formatPhoneValue())
+        assertEquals("+1 415 555 2671", "+14155552671".formatPhoneValue())
+        assertEquals("", "".formatPhoneValue())
+    }
+}

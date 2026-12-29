@@ -12,16 +12,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import io.github.elnix90.runtime.asState
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.database.models.Identity
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.models.IdentitiesViewModel
+import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
 import org.elnix.aura.ui.base.Navigator
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.animation.horizontalMetadata
@@ -37,6 +40,7 @@ import org.elnix.aura.ui.settings.debug.DebugTab
 import org.elnix.aura.ui.settings.debug.LogsTab
 import org.elnix.aura.ui.settings.debug.LogsViewerScreen
 import org.elnix.aura.ui.warning.SignatureWarningDialog
+import org.elnix.aura.ui.welcome.WelcomeScreen
 import org.elnix.aura.ui.whatsnew.ChangelogsScreen
 import org.elnix.aura.ui.whatsnew.WhatsNewBottomSheet
 
@@ -45,6 +49,12 @@ import org.elnix.aura.ui.whatsnew.WhatsNewBottomSheet
 fun MainAppUi(
     identitiesViewModel: IdentitiesViewModel = activityViewModel()
 ) {
+    val onboardingCompleted by OnboardingSettingsStore.completed.asState()
+    if (!onboardingCompleted) {
+        WelcomeScreen()
+        return
+    }
+
     val startScreen = NavigationRoute.Main
     val backStack = rememberNavBackStack(startScreen)
 

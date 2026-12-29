@@ -1,0 +1,53 @@
+package org.elnix.aura.enumsui.onboarding
+
+/**
+ * Country fed to the random generator: it drives the address country and the
+ * phone number dialing code, length and digit grouping.
+ */
+public enum class Country(
+    public val iso: String,
+    public val displayName: String,
+    public val dialingCode: String,
+    public val numberLength: Int,
+    public val numberFormat: String,
+    public val emoji: String,
+) {
+    France("FR", "France", "33", 9, "1 2 2 2 2", "\uD83C\uDDEB\uD83C\uDDF7"),
+    UnitedStates("US", "United States", "1", 10, "3 3 4", "\uD83C\uDDFA\uD83C\uDDF8"),
+    Canada("CA", "Canada", "1", 10, "3 3 4", "\uD83C\uDDE8\uD83C\uDDE6"),
+    UnitedKingdom("GB", "United Kingdom", "44", 10, "4 3 3", "\uD83C\uDDEC\uD83C\uDDE7"),
+    Ireland("IE", "Ireland", "353", 9, "2 3 4", "\uD83C\uDDEE\uD83C\uDDEA"),
+    Germany("DE", "Germany", "49", 11, "2 3 3 3", "\uD83C\uDDE9\uD83C\uDDEA"),
+    Spain("ES", "Spain", "34", 9, "3 3 3", "\uD83C\uDDEA\uD83C\uDDF8"),
+    Italy("IT", "Italy", "39", 10, "3 3 4", "\uD83C\uDDEE\uD83C\uDDF9"),
+    Portugal("PT", "Portugal", "351", 9, "3 3 3", "\uD83C\uDDF5\uD83C\uDDF9"),
+    Netherlands("NL", "Netherlands", "31", 9, "3 3 3", "\uD83C\uDDF3\uD83C\uDDF1"),
+    Belgium("BE", "Belgium", "32", 9, "3 3 3", "\uD83C\uDDE7\uD83C\uDDEA"),
+    Switzerland("CH", "Switzerland", "41", 9, "2 3 4", "\uD83C\uDDE8\uD83C\uDDED"),
+    Austria("AT", "Austria", "43", 10, "3 3 4", "\uD83C\uDDE6\uD83C\uDDF9"),
+    Sweden("SE", "Sweden", "46", 9, "3 3 3", "\uD83C\uDDF8\uD83C\uDDEA"),
+    Norway("NO", "Norway", "47", 8, "2 3 3", "\uD83C\uDDF3\uD83C\uDDF4"),
+    Denmark("DK", "Denmark", "45", 8, "2 2 2 2", "\uD83C\uDDE9\uD83C\uDDF0"),
+    Finland("FI", "Finland", "358", 9, "2 3 4", "\uD83C\uDDEB\uD83C\uDDEE"),
+    Poland("PL", "Poland", "48", 9, "3 3 3", "\uD83C\uDDF5\uD83C\uDDF1"),
+    CzechRepublic("CZ", "Czech Republic", "420", 9, "3 3 3", "\uD83C\uDDE8\uD83C\uDDFF"),
+    Greece("GR", "Greece", "30", 10, "3 3 4", "\uD83C\uDDEC\uD83C\uDDF7"),
+    Turkey("TR", "Turkey", "90", 10, "3 3 4", "\uD83C\uDDF9\uD83C\uDDF7"),
+    Ukraine("UA", "Ukraine", "380", 9, "2 3 4", "\uD83C\uDDFA\uD83C\uDDE6"),
+    Israel("IL", "Israel", "972", 9, "2 3 4", "\uD83C\uDDEE\uD83C\uDDF1"),
+    India("IN", "India", "91", 10, "3 3 4", "\uD83C\uDDEE\uD83C\uDDF3"),
+    Australia("AU", "Australia", "61", 9, "2 3 4", "\uD83C\uDDE6\uD83C\uDDFA"),
+    NewZealand("NZ", "New Zealand", "64", 8, "2 3 3", "\uD83C\uDDF3\uD83C\uDDFF"),
+    Japan("JP", "Japan", "81", 10, "3 3 4", "\uD83C\uDDEF\uD83C\uDDF5"),
+    SouthKorea("KR", "South Korea", "82", 9, "3 3 3", "\uD83C\uDDF0\uD83C\uDDF7"),
+    China("CN", "China", "86", 11, "3 4 4", "\uD83C\uDDE8\uD83C\uDDF3"),
+    Brazil("BR", "Brazil", "55", 11, "2 5 4", "\uD83C\uDDE7\uD83C\uDDF7"),
+    Mexico("MX", "Mexico", "52", 10, "3 3 4", "\uD83C\uDDF2\uD83C\uDDFD"),
+    Argentina("AR", "Argentina", "54", 10, "3 3 4", "\uD83C\uDDE6\uD83C\uDDF7"),
+    SouthAfrica("ZA", "South Africa", "27", 9, "3 3 3", "\uD83C\uDDFF\uD83C\uDDE6"),
+    Egypt("EG", "Egypt", "20", 10, "3 3 4", "\uD83C\uDDEA\uD83C\uDDEC"),
+    Nigeria("NG", "Nigeria", "234", 10, "3 3 4", "\uD83C\uDDF3\uD83C\uDDEC"),
+    SaudiArabia("SA", "Saudi Arabia", "966", 9, "2 3 4", "\uD83C\uDDF8\uD83C\uDDE6"),
+    UnitedArabEmirates("AE", "United Arab Emirates", "971", 9, "2 3 4", "\uD83C\uDDE6\uD83C\uDDEA"),
+    Singapore("SG", "Singapore", "65", 8, "4 4", "\uD83C\uDDF8\uD83C\uDDEC"),
+}
