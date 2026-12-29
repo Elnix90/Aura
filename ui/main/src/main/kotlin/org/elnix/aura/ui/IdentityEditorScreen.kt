@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.Spacer
@@ -55,6 +56,7 @@ import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
 import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
 import org.elnix.aura.database.models.AddressData
 import org.elnix.aura.database.models.IdentityValues
+import org.elnix.aura.database.random.GeneratorPreferences
 import org.elnix.aura.database.remote.NearbyAddressResult
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.randomColor
@@ -62,6 +64,7 @@ import org.elnix.aura.ktx.showToast
 import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ktx.toHexWithAlpha
 import org.elnix.aura.models.IdentitiesViewModel
+import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.components.burger.MoreOptions
@@ -87,6 +90,13 @@ fun IdentityEditorScreen(
     val ctx = LocalContext.current
     val navigator = LocalNavigator.current
     val randomIdentityProvider = identitiesViewModel.randomIdentityProvider
+
+    val gender by OnboardingSettingsStore.gender.asState()
+    val ageRange by OnboardingSettingsStore.ageRange.asState()
+    val country by OnboardingSettingsStore.country.asState()
+    val generatorPreferences = remember(gender, ageRange, country) {
+        GeneratorPreferences(gender = gender, ageRange = ageRange, country = country)
+    }
 
     var editIdentity by retain(initialValues) { mutableStateOf(initialValues) }
 
@@ -177,7 +187,7 @@ fun IdentityEditorScreen(
 
     fun randomizeAll() {
         with(randomIdentityProvider) {
-            editIdentity = editIdentity.randomizeAll()
+            editIdentity = editIdentity.randomizeAll(generatorPreferences)
         }
     }
 
@@ -253,7 +263,7 @@ fun IdentityEditorScreen(
                     IdentityTextField(
                         value = editIdentity.name.orEmpty(),
                         onValueChange = { editIdentity = editIdentity.copy(name = it) },
-                        onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName()) },
+                        onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName(generatorPreferences)) },
                         label = stringResource(R.string.identity_name),
                     )
 
@@ -268,13 +278,13 @@ fun IdentityEditorScreen(
                 EmailField(
                     value = editIdentity.email.orEmpty(),
                     onValueChange = { editIdentity = editIdentity.copy(email = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(email = randomIdentityProvider.randomEmail()) }
+                    onShuffle = { editIdentity = editIdentity.copy(email = randomIdentityProvider.randomEmail(generatorPreferences)) }
                 )
 
                 PhoneField(
                     value = editIdentity.phone.orEmpty(),
                     onValueChange = { editIdentity = editIdentity.copy(phone = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(phone = randomIdentityProvider.randomPhone()) },
+                    onShuffle = { editIdentity = editIdentity.copy(phone = randomIdentityProvider.randomPhone(generatorPreferences)) },
                 )
             }
 
@@ -282,7 +292,7 @@ fun IdentityEditorScreen(
                 BirthdateField(
                     value = editIdentity.birthdate.orEmpty(),
                     onValueChange = { editIdentity = editIdentity.copy(birthdate = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(birthdate = randomIdentityProvider.randomBirthdate()) },
+                    onShuffle = { editIdentity = editIdentity.copy(birthdate = randomIdentityProvider.randomBirthdate(generatorPreferences)) },
                 )
             }
 
@@ -357,9 +367,9 @@ fun IdentityEditorScreen(
                     )
 
                     IdentityTextField(
-                        value = editIdentity.name.orEmpty(),
-                        onValueChange = { editIdentity = editIdentity.copy(name = it) },
-                        onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName()) },
+                        value = address?.street.orEmpty(),
+                        onValueChange = { editAddress { old -> old.copy(street = it) } },
+                        onShuffle = { editAddress { old -> old.copy(street = randomIdentityProvider.randomStreet()) } },
                         label = stringResource(R.string.identity_address_street),
                     )
 
@@ -391,14 +401,14 @@ fun IdentityEditorScreen(
                         IdentityTextField(
                             value = address?.state.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(state = it) } },
-                            onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomCountry()) } },
+                            onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomState()) } },
                             label = stringResource(R.string.identity_address_state),
                         )
 
                         IdentityTextField(
                             value = address?.country.orEmpty(),
                             onValueChange = { editAddress { old -> old.copy(country = it) } },
-                            onShuffle = { editAddress { old -> old.copy(country = randomIdentityProvider.randomCountry()) } },
+                            onShuffle = { editAddress { old -> old.copy(country = generatorPreferences.country.displayName) } },
                             label = stringResource(R.string.identity_address_country),
                         )
                     }

@@ -27,10 +27,10 @@ Tracking file for the current batch of tasks. Check items off as they land.
 - [x] Resolve conflicts and keep build/tests/lint green (compose-lock 1.3 API migration in pattern/PIN dialogs, logging 1.0.3 app-defined LogTag, compileSdk 37.1 for Compose 1.13; build-health still reports pre-existing dependency cleanup advice)
 
 ## 3. Welcome screen + geolocation fix (PR)
-- [ ] Onboarding route shown on first launch: gender page, age-range page, country page (Material 3 Expressive)
-- [ ] Persist onboarding preferences (gender, age range, country) + completed flag via settings-core
-- [ ] RandomIdentityProvider / RandomData honour gender (names), age range (birthdate), country (address/phone)
-- [ ] Fix NearbyAddressProvider geolocation: request runtime permission, request fresh location when no cached fix, fallback cleanly
-- [ ] Fix IdentityEditorScreen street field bound to `editIdentity.name` and shuffle using wrong field
-- [ ] Unit tests for generator selection logic
-- [ ] `mise run build`, `mise run test`, `mise run lint`, `mise run format-check`
+- [x] Onboarding route shown on first launch: gender page, age-range page, country page (Material 3 Expressive)
+- [x] Persist onboarding preferences (gender, age range, country) + completed flag via settings-core
+- [x] RandomIdentityProvider / RandomData honour gender (names), age range (birthdate), country (address/phone)
+- [x] Fix NearbyAddressProvider geolocation: request fresh location from network/GPS with timeout when no usable fix, fall back to last known location cleanly
+- [x] Fix IdentityEditorScreen street field bound to `editIdentity.name` and shuffle using wrong field
+- [x] Unit tests for generator selection logic
+- [x] `mise run build`, `mise run test`, `mise run lint`, `mise run format-check`

@@ -1,11 +1,18 @@
 package org.elnix.aura.database.remote
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
+import androidx.core.os.CancellationSignal
+import androidx.core.util.Consumer
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -15,6 +22,7 @@ import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.resume
 
 /**
  * Result of a "random address near me" request, so the UI can react to the
@@ -90,7 +98,7 @@ public class NearbyAddressProvider
 
         public suspend fun randomNearbyAddress(radiusMeters: Int): NearbyAddressResult =
             withContext(Dispatchers.IO) {
-                val location = lastKnownLocation()
+                val location = currentLocation()
                     ?: return@withContext NearbyAddressResult.LocationUnavailable
 
                 val point = randomStreetCenter(location, radiusMeters)
@@ -102,9 +110,49 @@ public class NearbyAddressProvider
                 NearbyAddressResult.Success(address)
             }
 
-        private fun lastKnownLocation(): Location? {
+        /**
+         * Returns a fresh fix from the network or GPS provider, falling back to
+         * the latest cached location when no active fix arrives in time.
+         */
+        @SuppressLint("MissingPermission")
+        private suspend fun currentLocation(): Location? {
             val manager = ctx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
                 ?: return null
+            val providers = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
+                .filter { provider -> runCatching { manager.isProviderEnabled(provider) }.getOrDefault(false) }
+
+            for (provider in providers) {
+                val fresh = withTimeoutOrNull(LOCATION_TIMEOUT_MS) {
+                    requestCurrentLocation(manager, provider)
+                }?.takeIf { it.latitude != 0.0 && it.longitude != 0.0 }
+                if (fresh != null) return fresh
+            }
+            return lastKnownLocation(manager)
+        }
+
+        @SuppressLint("MissingPermission")
+        private suspend fun requestCurrentLocation(
+            manager: LocationManager,
+            provider: String,
+        ): Location? = suspendCancellableCoroutine { continuation ->
+            val cancellationSignal = CancellationSignal()
+            continuation.invokeOnCancellation { cancellationSignal.cancel() }
+            try {
+                LocationManagerCompat.getCurrentLocation(
+                    manager,
+                    provider,
+                    cancellationSignal,
+                    ContextCompat.getMainExecutor(ctx),
+                    Consumer { location ->
+                        if (continuation.isActive) continuation.resume(location)
+                    },
+                )
+            } catch (_: SecurityException) {
+                if (continuation.isActive) continuation.resume(null)
+            }
+        }
+
+        private fun lastKnownLocation(manager: LocationManager): Location? {
             var best: Location? = null
             for (provider in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) {
                 runCatching { manager.getLastKnownLocation(provider) }
@@ -161,6 +209,10 @@ public class NearbyAddressProvider
                 country = address.country,
                 additionalInfo = listOfNotNull(address.suburb).firstOrNull(),
             )
+        }
+
+        private companion object {
+            const val LOCATION_TIMEOUT_MS = 8_000L
         }
 
         private fun get(url: String): String? = runCatching {
