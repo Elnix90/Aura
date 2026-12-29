@@ -38,7 +38,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.elnix90.logging.LOGS_TAG
 import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logE
 import io.github.elnix90.logging.logLevelName
@@ -63,6 +62,7 @@ import org.elnix.aura.base.utils.DateUtils.formatDateTime
 import org.elnix.aura.base.utils.VersionsUtils.getVersionCode
 import org.elnix.aura.base.utils.VersionsUtils.getVersionName
 import org.elnix.aura.i18n.R
+import org.elnix.aura.ktx.LOGS_TAG
 import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.DragonLogViewModel
 import org.elnix.aura.settings.stores.map.DebugSettingsStore

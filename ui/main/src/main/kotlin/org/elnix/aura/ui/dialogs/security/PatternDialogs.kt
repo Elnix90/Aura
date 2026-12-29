@@ -9,7 +9,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,9 +36,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.elnix90.lock.Dot
 import io.github.elnix90.lock.PatternLock
-import io.github.elnix90.lock.patttern.ComposeLockCallback
+import io.github.elnix90.lock.patttern.PatternLockOptions
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.base.animation.slideInVerticalBouncyUp
@@ -57,7 +55,7 @@ import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.dragon.settings.Setting
 
 /**
- * Dialog for entering a PIN to unlock settings.
+ * Dialog for entering a pattern to unlock settings.
  */
 @Composable
 fun PatternUnlock(
@@ -68,7 +66,6 @@ fun PatternUnlock(
     val haptic = LocalHapticFeedback.current
     val pinHash by PrivateSettingsStore.lockHash.asState()
 
-    var pattern by remember { mutableStateOf("") }
     var failedTries by remember { mutableIntStateOf(0) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -80,30 +77,25 @@ fun PatternUnlock(
         errorMessage = errorMessage,
         showSizeSlider = false,
         failedTries = failedTries,
-        onAddPoint = { newDotId ->
-            errorMessage = null
-            pattern += newDotId
-        },
         onDismiss = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
             onDismiss()
         }
-    ) {
+    ) { pattern ->
+        errorMessage = null
         if (securityViewModel.verify(pattern, pinHash)) {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-            pattern = ""
             onSuccess()
         } else {
             haptic.performHapticFeedback(HapticFeedbackType.Reject)
             errorMessage = wrongPinText
             failedTries++
-            pattern = ""
         }
     }
 }
 
 /**
- * Dialog for setting up a new PIN (enter + confirm).
+ * Dialog for setting up a new pattern (enter + confirm).
  */
 @Composable
 fun PatternSetup(
@@ -116,7 +108,6 @@ fun PatternSetup(
     var doNotRemindMeWarningDialog by PrivateSettingsStore.doNotRemindMeAgainPinLockWarning.asMutableState()
 
     var firstPattern by remember { mutableStateOf("") }
-    var confirmPattern by remember { mutableStateOf("") }
     var isConfirmStep by remember { mutableStateOf(false) }
 
     var showWarningDialog by remember { mutableStateOf(false) }
@@ -128,7 +119,6 @@ fun PatternSetup(
     LaunchedEffect(patternSize) {
         errorMessage = null
         firstPattern = ""
-        confirmPattern = ""
     }
 
     PatternPrompt(
@@ -137,35 +127,26 @@ fun PatternSetup(
         errorMessage = errorMessage,
         failedTries = failedTries,
         showSizeSlider = true,
-        onAddPoint = { newDotId ->
-            errorMessage = null
-            if (isConfirmStep) {
-                confirmPattern += newDotId
-            } else {
-                firstPattern += newDotId
-            }
-        },
         onDismiss = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
             if (isConfirmStep) {
                 isConfirmStep = false
-                confirmPattern = ""
                 errorMessage = null
             } else {
                 onDismiss()
             }
         }
-    ) {
+    ) { pattern ->
         if (!isConfirmStep) {
             isConfirmStep = true
-            confirmPattern = ""
+            firstPattern = pattern
+            errorMessage = null
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         } else {
             when {
                 // Error
-                firstPattern != confirmPattern -> {
+                firstPattern != pattern -> {
                     errorMessage = pinMismatch
-                    confirmPattern = ""
                     failedTries++
                     haptic.performHapticFeedback(HapticFeedbackType.Reject)
                 }
@@ -187,7 +168,7 @@ fun PatternSetup(
         UserValidation(
             title = stringResource(R.string.pin_code_warning_titls),
             message = stringResource(R.string.pin_code_warning_desc),
-            doNotRemindMeAgain = { doNotRemindMeWarningDialog = false },
+            doNotRemindMeAgain = { doNotRemindMeWarningDialog = it },
             onDismiss = onDismiss
         ) {
             onPinSet(firstPattern)
@@ -195,7 +176,6 @@ fun PatternSetup(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("UseOfNonLambdaOffsetOverload", "MissingPermission")
 @Composable
 private fun PatternPrompt(
@@ -204,9 +184,8 @@ private fun PatternPrompt(
     showSizeSlider: Boolean,
     errorMessage: String? = null,
     failedTries: Int,
-    onAddPoint: (String) -> Unit,
     onDismiss: () -> Unit,
-    onDrawEnd: () -> Unit
+    onDrawEnd: (String) -> Unit
 ) {
     val patternSize by PrivateSettingsStore.patternSize.asState()
 
@@ -312,27 +291,15 @@ private fun PatternPrompt(
             }
 
             PatternLock(
-                dimension = patternSize,
-                sensitivity = 100f,
-                dotsColor = MaterialTheme.colorScheme.primary,
-                dotsSize = 20f,
-                linesColor = MaterialTheme.colorScheme.secondary,
-                linesStroke = 30f,
-                animationDuration = 200,
-                animationDelay = 100,
-                callback = object : ComposeLockCallback {
-                    override fun onDotConnected(dot: Dot) {
-                        onAddPoint(dot.id.toString())
-                    }
-
-                    override fun onResult(result: List<Dot>) {
-                        onDrawEnd()
-                    }
-
-                    override fun onStart(dot: Dot) {
-                        onAddPoint(dot.id.toString())
-                    }
-                }
+                modifier = Modifier.padding(bottom = 80.dp),
+                patternLockOptions = PatternLockOptions.defaultPatternLockOptions.copy(
+                    dimension = patternSize,
+                    dotsColor = MaterialTheme.colorScheme.primary,
+                    linesColor = MaterialTheme.colorScheme.secondary,
+                    animationDurationMs = 200,
+                    animationDelayMs = 100L
+                ),
+                onFinished = onDrawEnd
             )
 
             AnimatedFab(

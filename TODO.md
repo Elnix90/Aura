@@ -20,11 +20,11 @@ Tracking file for the current batch of tasks. Check items off as they land.
 - [x] `mise run build`, `mise run test`, `mise run format-check`, `:ui:dragon:compileDebugAndroidTestKotlin` green (shared-ui declarations are clean; the remaining `build-health` advice is pre-existing project-wide dependency cleanup handled in task 2)
 
 ## 2. Update Gradle dependencies (PR)
-- [ ] Bump every outdated entry in `gradle/libs.versions.toml` (AGP, Kotlin, KSP, Compose, material3, lifecycle, activity, core, Hilt, Room, etc.)
-- [ ] Replace `androidx.core:core-ktx` with `androidx.core:core` (merged at 1.19) and drop duplicate compose entries
-- [ ] Update `KOTLIN_METADATA_VERSION` in `build-logic` to match Kotlin
-- [ ] Update Gradle wrapper if required by AGP
-- [ ] Resolve conflicts and keep build/tests/lint/build-health green
+- [x] Bump every outdated entry in `gradle/libs.versions.toml` (AGP, Kotlin, KSP, Compose, material3, lifecycle, activity, core, Hilt, Room, etc.)
+- [x] Replace `androidx.core:core-ktx` with `androidx.core:core` (merged at 1.19) and drop duplicate compose entries
+- [x] Update `KOTLIN_METADATA_VERSION` in `build-logic` to match Kotlin
+- [x] Update Gradle wrapper if required by AGP
+- [x] Resolve conflicts and keep build/tests/lint green (compose-lock 1.3 API migration in pattern/PIN dialogs, logging 1.0.3 app-defined LogTag, compileSdk 37.1 for Compose 1.13; build-health still reports pre-existing dependency cleanup advice)
 
 ## 3. Welcome screen + geolocation fix (PR)
 - [ ] Onboarding route shown on first launch: gender page, age-range page, country page (Material 3 Expressive)

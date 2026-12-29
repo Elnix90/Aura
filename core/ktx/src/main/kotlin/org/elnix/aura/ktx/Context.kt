@@ -27,10 +27,10 @@ import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
-import io.github.elnix90.logging.SECURITY_SERVICE
-import io.github.elnix90.logging.TAG
 import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logE
+import org.elnix.aura.ktx.SECURITY_SERVICE
+import org.elnix.aura.ktx.TAG
 import java.security.MessageDigest
 
 /**

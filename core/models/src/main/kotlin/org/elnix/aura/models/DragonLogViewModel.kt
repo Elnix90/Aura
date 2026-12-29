@@ -7,12 +7,12 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.elnix90.core.objects.BooleanSettingObject
 import io.github.elnix90.logging.FileLoggingTree
-import io.github.elnix90.logging.LOGS_TAG
 import io.github.elnix90.logging.LogAlert
 import io.github.elnix90.logging.logE
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.elnix.aura.ktx.LOGS_TAG
 import org.elnix.aura.models.utils.viewModelInitialized
 import org.elnix.aura.settings.stores.map.DebugSettingsStore
 import timber.log.Timber

@@ -21,7 +21,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
-import io.github.elnix90.logging.TAG
 import io.github.elnix90.logging.logI
 import io.github.elnix90.runtime.asState
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +33,7 @@ import org.elnix.aura.enumsui.toggle.LockMethod.None
 import org.elnix.aura.enumsui.toggle.LockMethod.Pattern
 import org.elnix.aura.enumsui.toggle.LockMethod.Pin
 import org.elnix.aura.i18n.R
+import org.elnix.aura.ktx.TAG
 import org.elnix.aura.ktx.findFragmentActivity
 import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.DragonLogViewModel

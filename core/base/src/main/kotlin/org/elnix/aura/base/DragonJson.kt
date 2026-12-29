@@ -1,8 +1,8 @@
 package org.elnix.aura.base
 
-import io.github.elnix90.logging.JSON_TAG
 import io.github.elnix90.logging.logE
 import kotlinx.serialization.json.Json
+import org.elnix.aura.ktx.JSON_TAG
 
 /**
  * A singleton [Json] instance configured with project-wide settings for JSON serialization/deserialization.
