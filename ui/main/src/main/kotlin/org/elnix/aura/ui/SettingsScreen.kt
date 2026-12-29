@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.core.util.clearAllData
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.Constants.URLs.DISCORD_INVITE_LINK
 import org.elnix.aura.base.Constants.URLs.ELNIX90_BUY_ME_A_COFFEE
@@ -70,7 +71,6 @@ import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.asState
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.dialogs.LocalePickerSheet
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.ui.helpers.settings.ContributorItem
 import org.elnix.aura.ui.helpers.settings.RouteItem
 import org.elnix.aura.ui.helpers.settings.SettingsItem

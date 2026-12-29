@@ -34,12 +34,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.github.skydoves.colorpicker.compose.HsvColorPicker
 import com.github.skydoves.colorpicker.compose.rememberColorPickerController
+import io.github.elnix90.shared.ui.base.animation.Icon
+import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.randomColor
 import org.elnix.aura.ktx.toColor
-import org.elnix.aura.ui.base.animation.Icon
-import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
 @Composable
 fun ColorPickerDialog(

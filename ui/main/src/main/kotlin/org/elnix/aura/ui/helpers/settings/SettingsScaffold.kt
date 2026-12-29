@@ -34,12 +34,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.base.components.Spacer
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
-import org.elnix.aura.ui.base.modifiers.conditional
 import org.elnix.aura.ui.components.burger.MoreOptions
-import org.elnix.aura.ui.dragon.dialogs.UserValidation
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

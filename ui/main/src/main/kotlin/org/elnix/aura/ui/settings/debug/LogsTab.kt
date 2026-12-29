@@ -43,6 +43,17 @@ import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logE
 import io.github.elnix90.logging.logLevelName
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.base.animation.Icon
+import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
+import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
+import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
+import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.base.utils.CopyPasteUtils.copyToClipboard
@@ -55,21 +66,10 @@ import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.DragonLogViewModel
 import org.elnix.aura.settings.stores.map.DebugSettingsStore
-import org.elnix.aura.theme.AppObjectsColors
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.base.animation.Icon
-import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
-import org.elnix.aura.ui.base.components.Spacer
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.components.burger.MoreOptions
-import org.elnix.aura.ui.dragon.components.DragonButton
-import org.elnix.aura.ui.dragon.components.DragonIconButton
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
-import org.elnix.aura.ui.dragon.dialogs.UserValidation
-import org.elnix.aura.ui.dragon.expandable.ExpandableSection
-import org.elnix.aura.ui.dragon.expandable.rememberExpandableSection
 import org.elnix.aura.ui.dragon.settings.Setting
-import org.elnix.aura.ui.dragon.text.TextWithDescription
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 import java.io.File
 
@@ -138,36 +138,38 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
             )
         }
     ) {
-        ExpandableSection(rememberExpandableSection("Device info")) {
-            Card(Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            text = "Device Information",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        DragonIconButton(
-                            onClick = {
-                                ctx.copyToClipboard(deviceDetails)
-                                ctx.showToast("Device info copied")
-                            },
-                            icon = R.drawable.copy,
-                            contentDescription = R.string.copy
-                        )
-                    }
-                    Spacer(8.dp)
-                    SelectionContainer {
-                        Text(
-                            text = deviceDetails,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 11.sp
-                        )
+        DragonSettingsGroup {
+            ExpandableSection(rememberExpandableSection(R.string.device_info, null, R.drawable.android)) {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = "Device Information",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            DragonIconButton(
+                                onClick = {
+                                    ctx.copyToClipboard(deviceDetails)
+                                    ctx.showToast("Device info copied")
+                                },
+                                icon = R.drawable.copy,
+                                contentDescription = R.string.copy
+                            )
+                        }
+                        Spacer(8.dp)
+                        SelectionContainer {
+                            Text(
+                                text = deviceDetails,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = 11.sp
+                            )
+                        }
                     }
                 }
             }

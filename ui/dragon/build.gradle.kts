@@ -34,6 +34,7 @@ dependencies {
     api(libs.androidx.compose.animation)
     api(libs.androidx.compose.ui.text)
     api(libs.androidx.compose.runtime)
+    api(libs.shared.ui)
 
     implementation(libs.androidx.compose.animation.core)
     implementation(libs.androidx.compose.ui.geometry)

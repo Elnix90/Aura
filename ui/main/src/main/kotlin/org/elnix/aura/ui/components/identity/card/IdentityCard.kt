@@ -22,14 +22,13 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import org.elnix.aura.database.entities.AddressEntity
 import org.elnix.aura.database.models.Identity
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.toColor
-import org.elnix.aura.theme.AppObjectsColors
-import org.elnix.aura.ui.base.components.Spacer
 import org.elnix.aura.ui.base.compositionlocals.LocalCardColorLerpAmount
-import org.elnix.aura.ui.dragon.components.DragonIconButton
 
 /**
  * A single identity preview shown in the identities list.
@@ -117,7 +116,7 @@ fun IdentityCard(
                 DragonIconButton(
                     icon = R.drawable.delete_forever,
                     contentDescription = R.string.delete_identity,
-                    colors = AppObjectsColors.cancelIconButtonColors(),
+                    isCancel = true,
                     onClick = onDelete
                 )
             }

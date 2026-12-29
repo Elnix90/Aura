@@ -25,8 +25,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.dragon.components.ValidateCancelButtons
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.dragon.components.ValidateCancelButtons
 
 // Cloned from https://github.com/shub39/Grit/blob/89c2bb9a8c3b9bc66262ced9e378a8103a6d7a61/app/src/main/java/com/shub39/grit/warning/WarningDialog.kt
 
@@ -113,7 +113,7 @@ fun GoogleWarningDialog(
 
                 ValidateCancelButtons(
                     cancelText = stringResource(R.string.do_something),
-                    validateText = "${stringResource(R.string.ok)} \uD83D\uDE2D",
+                    confirmText = "${stringResource(R.string.ok)} \uD83D\uDE2D",
                     onCancel = { uriHandler.openUri("https://keepandroidopen.org/") },
                     onConfirm = onDismissRequest
                 )

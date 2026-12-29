@@ -28,11 +28,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.base.components.Spacer
-import org.elnix.aura.ui.dragon.components.DragonModalBottomSheet
-import org.elnix.aura.ui.dragon.components.rememberBottomSheetState
 import java.util.Locale
 
 private data class AppLocale(
@@ -47,7 +46,6 @@ private data class AppLocale(
 fun LocalePickerSheet(onDismissRequest: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberBottomSheetState(skipPartiallyExpanded = true)
 
     val currentLocales = remember {
         if (Build.VERSION.SDK_INT >= 33) {
@@ -87,7 +85,7 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
 
     DragonModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        sheetState = sheetState
+        skipPartiallyExpanded = true
     ) {
         if (supportedLocaleList != null) {
             LazyColumn(
@@ -105,7 +103,6 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
                                             .getSystemService(LocaleManager::class.java)
                                             .applicationLocales = LocaleList()
                                     }
-                                    sheetState.hide()
                                 }
                                 .invokeOnCompletion { onDismissRequest() }
                         },
@@ -140,7 +137,6 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
                                             .getSystemService(LocaleManager::class.java)
                                             .applicationLocales = LocaleList(item.locale)
                                     }
-                                    sheetState.hide()
                                 }
                                 .invokeOnCompletion { onDismissRequest() }
                         },

@@ -59,10 +59,11 @@ androidxTest = "1.7.0"
 robolectric = "4.16.1"
 json = "20260719"
 
-dependency-analysis = "3.17.0"
+dependency-analysis = "3.21.0"
 
 logging = "1.0.2"
 settings = "1.2.0"
+shared-ui = "1.1.4"
 
 compose-lock = "1.2.0"
 okhttp = "4.12.0"
@@ -125,6 +126,7 @@ settings-annotations = { group = "io.github.elnix90.settings", name = "annotatio
 settings-core = { group = "io.github.elnix90.settings", name = "core", version.ref = "settings" }
 settings-runtime = { group = "io.github.elnix90.settings", name = "runtime", version.ref = "settings" }
 dragon_logging = { group = "io.github.elnix90.logging", name = "logging", version.ref = "logging" }
+shared-ui = { group = "io.github.elnix90.shared", name = "shared-ui", version.ref = "shared-ui" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }

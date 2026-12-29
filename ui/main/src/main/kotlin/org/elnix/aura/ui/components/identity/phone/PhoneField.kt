@@ -28,15 +28,15 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.theme.AppObjectsColors
+import io.github.elnix90.shared.ui.base.animation.Icon
+import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
 import org.elnix.aura.database.random.PhoneCountry
 import org.elnix.aura.database.random.formatNationalNumber
 import org.elnix.aura.database.random.parsePhoneCountry
 import org.elnix.aura.database.random.phoneDigits
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.showToast
-import org.elnix.aura.theme.AppObjectsColors
-import org.elnix.aura.ui.base.animation.Icon
-import org.elnix.aura.ui.base.animation.rememberAnimatedIcon
 
 /**
  * Detects the country from the typed dialing code.

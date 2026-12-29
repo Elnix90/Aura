@@ -21,14 +21,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.components.AnimatedFab
+import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
+import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
+import io.github.elnix90.shared.ui.dragon.components.ResetIcon
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ui.base.components.AnimatedFab
-import org.elnix.aura.ui.base.modifiers.conditional
-import org.elnix.aura.ui.base.remember.rememberInteractionSource
 import org.elnix.aura.ui.components.burger.BurgerListAction
 import org.elnix.aura.ui.components.burger.MoreOptions
-import org.elnix.aura.ui.dragon.components.DragonIconButton
-import org.elnix.aura.ui.dragon.components.ResetIcon
 
 @Composable
 internal fun BaseSettingsTitle(

@@ -62,6 +62,7 @@ dependencies {
     api(libs.androidx.compose.ui.geometry)
     api(libs.androidx.fragment)
     api(libs.androidx.lifecycle.common)
+    api(libs.shared.ui)
     api(libs.kotlinx.coroutines.core)
     api(libs.androidx.compose.foundation)
     api(libs.androidx.compose.runtime)

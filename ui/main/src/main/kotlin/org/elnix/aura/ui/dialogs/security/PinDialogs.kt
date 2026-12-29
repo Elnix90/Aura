@@ -45,11 +45,11 @@ import io.github.elnix90.lock.PinLock
 import io.github.elnix90.lock.pin.PinIndicator
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.dragon.dialogs.UserValidation
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private val okMaterialShapes = listOf(

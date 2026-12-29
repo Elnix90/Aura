@@ -14,11 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.modifiers.conditional
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.ktx.semiTransparentIfDisabled
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
-import org.elnix.aura.ui.base.modifiers.conditional
-import org.elnix.aura.ui.dragon.text.TextWithDescription
 
 @Composable
 fun SettingsItem(

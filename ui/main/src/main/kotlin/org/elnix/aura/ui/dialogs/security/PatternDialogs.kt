@@ -42,19 +42,19 @@ import io.github.elnix90.lock.PatternLock
 import io.github.elnix90.lock.patttern.ComposeLockCallback
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.base.animation.slideInVerticalBouncyUp
+import io.github.elnix90.shared.ui.base.animation.slideOutVerticalBouncyUp
+import io.github.elnix90.shared.ui.base.components.AnimatedFab
+import io.github.elnix90.shared.ui.base.modifiers.selfAlignHorizontally
+import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
+import io.github.elnix90.shared.ui.dragon.text.DialogDescription
+import io.github.elnix90.shared.ui.dragon.text.DialogTitle
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.base.animation.slideInVerticalBouncyUp
-import org.elnix.aura.ui.base.animation.slideOutVerticalBouncyUp
-import org.elnix.aura.ui.base.components.AnimatedFab
-import org.elnix.aura.ui.base.modifiers.selfAlignHorizontally
-import org.elnix.aura.ui.dragon.components.DragonSettingsGroup
-import org.elnix.aura.ui.dragon.dialogs.UserValidation
 import org.elnix.aura.ui.dragon.settings.Setting
-import org.elnix.aura.ui.dragon.text.DialogDescription
-import org.elnix.aura.ui.dragon.text.DialogTitle
 
 /**
  * Dialog for entering a PIN to unlock settings.

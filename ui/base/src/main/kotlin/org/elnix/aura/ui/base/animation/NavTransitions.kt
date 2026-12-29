@@ -15,6 +15,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
+import io.github.elnix90.shared.ui.base.animation.navigationBouncySpec
 
 fun slideFadeInFromRight(): EnterTransition {
     return slideInHorizontally(
