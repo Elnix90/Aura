@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,15 +29,17 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.animation.Icon
 import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
-import org.elnix.aura.database.random.PhoneCountry
 import org.elnix.aura.database.random.formatNationalNumber
 import org.elnix.aura.database.random.parsePhoneCountry
 import org.elnix.aura.database.random.phoneDigits
+import org.elnix.aura.enumsui.onboarding.Country
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.showToast
+import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
 
 /**
  * Detects the country from the typed dialing code.
@@ -47,8 +50,8 @@ import org.elnix.aura.ktx.showToast
  */
 private fun resolvePhoneParts(
     original: String,
-    defaultCountry: PhoneCountry?,
-): Pair<PhoneCountry, String>? {
+    defaultCountry: Country?,
+): Pair<Country, String>? {
     if (original.isEmpty()) return null
     val explicitPlus = original.startsWith("+")
     val digits = if (explicitPlus) original.drop(1) else original
@@ -68,7 +71,7 @@ private fun resolvePhoneParts(
  * match the reflowing mask so typing stays stable and never crashes.
  */
 class PhoneVisualTransformation(
-    private val defaultCountry: PhoneCountry?,
+    private val defaultCountry: Country?,
 ) : VisualTransformation {
 
     override fun filter(text: AnnotatedString): TransformedText {
@@ -146,10 +149,11 @@ internal fun PhoneField(
     onShuffle: () -> Unit,
 ) {
     val ctx = LocalContext.current
+    val selectedCountry by OnboardingSettingsStore.country.asState()
 //    val locale = LocalLocale.current
 //    var showPicker by remember { mutableStateOf(false) }
     val digits = value.phoneDigits()
-    val defaultCountry = PhoneCountry.defaultFrancePhoneCountry
+    val defaultCountry = selectedCountry
     val detectedCountry = remember(value, defaultCountry) {
         resolvePhoneParts(digits, defaultCountry)?.first
             ?: if (digits.isEmpty()) defaultCountry else null
@@ -159,11 +163,7 @@ internal fun PhoneField(
 
     TextField(
         value = value,
-        onValueChange = {
-            // Take 9 digits at most, for some reason even though I'm forcing french numbers, 10 doesn't work and takes a number mor that what's needed?
-            val digits = it.phoneDigits().take(9)
-            onValueChange(digits)
-        },
+        onValueChange = { onValueChange(it.phoneDigits()) },
         visualTransformation = PhoneVisualTransformation(defaultCountry),
         label = { Text(stringResource(R.string.identity_phone)) },
         placeholder = { Text(stringResource(R.string.phone_number)) },
@@ -172,7 +172,7 @@ internal fun PhoneField(
         leadingIcon = {
             AnimatedFlag(detectedCountry) {
 //                    showPicker = true
-                ctx.showToast("If you ain't french, fuck you")
+                detectedCountry?.let { ctx.showToast(it.displayName) }
             }
         },
         trailingIcon = {
@@ -209,7 +209,7 @@ internal fun PhoneField(
  */
 @Composable
 private fun AnimatedFlag(
-    country: PhoneCountry?,
+    country: Country?,
     onClick: () -> Unit,
 ) {
     AnimatedContent(

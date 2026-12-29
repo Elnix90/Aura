@@ -181,4 +181,23 @@
     <string name="color_picker">Color picker</string>
     <string name="linear_interpolation_for_card_colors">Linear interpolation for the card colors</string>
     <string name="device_info">Device info</string>
+    <!--  ─────────────  Welcome / generator preferences  ─────────────  -->
+    <string name="welcome_step">Step %1$d of %2$d</string>
+    <string name="welcome_gender_title">Choose a gender</string>
+    <string name="welcome_gender_description">Names generated for new identities will match this choice.</string>
+    <string name="welcome_age_title">Choose an age range</string>
+    <string name="welcome_age_description">Generated birthdates will fall inside this range.</string>
+    <string name="welcome_country_title">Choose a country</string>
+    <string name="welcome_country_description">Generated phone numbers and addresses will use this country.</string>
+    <string name="welcome_back">Back</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_finish">Start</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_any">Any gender</string>
+    <string name="age_range_18_25">18–25</string>
+    <string name="age_range_26_35">26–35</string>
+    <string name="age_range_36_50">36–50</string>
+    <string name="age_range_51_75">51–75</string>
+    <string name="age_range_any">Any age</string>
 </resources>
