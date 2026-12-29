@@ -9,7 +9,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,9 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -29,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,9 +36,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.lock.PinLock
-import io.github.elnix90.lock.pin.PinIndicator
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
@@ -50,20 +44,6 @@ import org.elnix.aura.i18n.R
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val okMaterialShapes = listOf(
-    MaterialShapes.Circle,
-    MaterialShapes.Gem,
-    MaterialShapes.Arrow,
-    MaterialShapes.Arch,
-    MaterialShapes.Cookie4Sided,
-    MaterialShapes.Cookie7Sided,
-    MaterialShapes.Flower,
-    MaterialShapes.Pentagon,
-    MaterialShapes.Pill,
-    MaterialShapes.Diamond
-)
 
 /**
  * Dialog for entering a PIN to unlock settings.
@@ -77,8 +57,6 @@ fun PinUnlock(
     val haptic = LocalHapticFeedback.current
     val pinHash by PrivateSettingsStore.lockHash.asState()
 
-    var pin by remember { mutableStateOf("") }
-    val pinShapes = remember { mutableStateListOf<RoundedPolygon>() }
     var failedTries by remember { mutableIntStateOf(0) }
     var pinError by remember { mutableStateOf<String?>(null) }
 
@@ -87,39 +65,21 @@ fun PinUnlock(
     PinPrompt(
         title = stringResource(R.string.unlock_settings),
         subtitle = stringResource(R.string.enter_pin),
-        pinValue = pin,
-        pinShapes = pinShapes,
         errorMessage = pinError,
         failedTries = failedTries,
-        onPinChanged = { newValue ->
-            pinError = null
-            pin = newValue
-            if (pinShapes.size < newValue.length) {
-                repeat(newValue.length - pinShapes.size) {
-                    pinShapes.add(okMaterialShapes.random())
-                }
-            } else {
-                repeat(pinShapes.size - newValue.length) {
-                    pinShapes.removeAt(pinShapes.lastIndex)
-                }
-            }
-        },
         onDismiss = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
             onDismiss()
         }
-    ) {
+    ) { pin ->
+        pinError = null
         if (securityViewModel.verify(pin, pinHash)) {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
             onSuccess()
-            pinShapes.clear()
-            pin = ""
         } else {
             haptic.performHapticFeedback(HapticFeedbackType.Reject)
             pinError = wrongPinText
             failedTries++
-            pinShapes.clear()
-            pin = ""
         }
     }
 }
@@ -135,7 +95,6 @@ fun PinSetup(
     val haptic = LocalHapticFeedback.current
 
     var firstPin by remember { mutableStateOf("") }
-    var confirmPin by remember { mutableStateOf("") }
     var isConfirmStep by remember { mutableStateOf(false) }
 
     var showWarningDialog by remember { mutableStateOf(false) }
@@ -145,55 +104,31 @@ fun PinSetup(
     var failedTries by remember { mutableIntStateOf(0) }
     val pinMismatch = stringResource(R.string.pin_mismatch)
 
-    val pinShapes = remember(isConfirmStep) { mutableStateListOf<RoundedPolygon>() }
-    val currentPin = if (isConfirmStep) confirmPin else firstPin
-
     PinPrompt(
         title = stringResource(R.string.set_pin),
         subtitle = if (isConfirmStep) stringResource(R.string.confirm_pin) else stringResource(R.string.enter_pin),
-        pinValue = currentPin,
-        pinShapes = pinShapes,
         errorMessage = errorMessage,
         failedTries = failedTries,
-        onPinChanged = { newValue ->
-            errorMessage = null
-            if (pinShapes.size < newValue.length) {
-                repeat(newValue.length - pinShapes.size) {
-                    pinShapes.add(okMaterialShapes.random())
-                }
-            } else {
-                repeat(pinShapes.size - newValue.length) {
-                    pinShapes.removeAt(pinShapes.lastIndex)
-                }
-            }
-            if (isConfirmStep) {
-                confirmPin = newValue
-            } else {
-                firstPin = newValue
-            }
-        },
         onDismiss = {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
             if (isConfirmStep) {
                 isConfirmStep = false
-                confirmPin = ""
                 errorMessage = null
             } else {
                 onDismiss()
             }
         }
-    ) {
+    ) { pin ->
         if (!isConfirmStep) {
             isConfirmStep = true
-            confirmPin = ""
+            firstPin = pin
+            errorMessage = null
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         } else {
             when {
                 // Error
-                firstPin != confirmPin -> {
+                firstPin != pin -> {
                     errorMessage = pinMismatch
-                    confirmPin = ""
-                    pinShapes.clear()
                     failedTries++
                     haptic.performHapticFeedback(HapticFeedbackType.Reject)
                 }
@@ -215,27 +150,21 @@ fun PinSetup(
         UserValidation(
             title = stringResource(R.string.pin_code_warning_titls),
             message = stringResource(R.string.pin_code_warning_desc),
-            doNotRemindMeAgain = { doNotRemindMeWarningDialog = true },
+            doNotRemindMeAgain = { doNotRemindMeWarningDialog = it },
             onDismiss = onDismiss
         ) { onPinSet(firstPin) }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("UseOfNonLambdaOffsetOverload")
 @Composable
 private fun PinPrompt(
     title: String,
     subtitle: String,
-    pinValue: String,
-    pinShapes: List<RoundedPolygon>,
     errorMessage: String? = null,
     failedTries: Int,
-    minDigits: Int = 1,
-    maxDigits: Int = Int.MAX_VALUE,
-    onPinChanged: (String) -> Unit,
     onDismiss: () -> Unit,
-    onPrimaryAction: () -> Unit
+    onValidate: (pin: String) -> Unit
 ) {
     val horizontalOffsetError = remember {
         Animatable(
@@ -317,7 +246,6 @@ private fun PinPrompt(
                     text = title,
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface
-
                 )
 
                 Text(
@@ -325,8 +253,6 @@ private fun PinPrompt(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-
-                PinIndicator(pinShapes)
 
                 AnimatedVisibility(errorMessage != null) {
                     if (errorMessage != null) {
@@ -341,18 +267,7 @@ private fun PinPrompt(
 
             PinLock(
                 modifier = Modifier.fillMaxWidth(),
-                onDigit = { digit ->
-                    if (pinValue.length < maxDigits) {
-                        onPinChanged(pinValue + digit)
-                    }
-                },
-                validateEnabled = pinValue.length >= minDigits,
-                onValidate = onPrimaryAction,
-                backSpaceOrClose = pinValue.isNotEmpty(),
-                onClear = {
-                    if (pinValue.isEmpty()) onDismiss()
-                    else onPinChanged("")
-                }
+                onValidate = onValidate
             )
         }
     }

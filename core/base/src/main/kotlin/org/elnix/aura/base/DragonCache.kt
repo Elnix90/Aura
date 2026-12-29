@@ -1,7 +1,7 @@
 package org.elnix.aura.base
 
-import io.github.elnix90.logging.ICONS_TAG
 import io.github.elnix90.logging.logD
+import org.elnix.aura.ktx.ICONS_TAG
 import java.util.Collections
 import java.util.UUID
 

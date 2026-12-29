@@ -17,7 +17,7 @@ android {
 dependencies {
     implementation(libs.androidx.core)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.datastore.core)
     implementation(libs.timber)
     implementation(libs.kotlinx.serialization.json)
