@@ -22,7 +22,9 @@ class AuraAndroidApplicationPlugin : Plugin<Project> {
 
             extensions.configure(ApplicationExtension::class.java) {
                 compileSdk {
-                    version = release(COMPILE_SDK)
+                    version = release(COMPILE_SDK) {
+                        minorApiLevel = COMPILE_SDK_MINOR
+                    }
                 }
 
                 defaultConfig {

@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.elnix90.logging.SECURITY_SERVICE
 import io.github.elnix90.logging.logD
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.Constants.Signatures.AURA_SIGNATURE_HASH
@@ -15,6 +14,7 @@ import org.elnix.aura.enumsui.toggle.LockMethod.Device
 import org.elnix.aura.enumsui.toggle.LockMethod.Pattern
 import org.elnix.aura.enumsui.toggle.LockMethod.Pin
 import org.elnix.aura.i18n.R
+import org.elnix.aura.ktx.SECURITY_SERVICE
 import org.elnix.aura.ktx.checkSignature
 import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.utils.viewModelInitialized

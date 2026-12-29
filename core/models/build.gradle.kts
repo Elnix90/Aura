@@ -15,7 +15,7 @@ android {
 dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.navigation3.runtime)
-    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.timber)
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.compose.ui.unit)

@@ -17,7 +17,7 @@ dependencies {
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.compose.runtime.annotation)
     implementation(libs.androidx.compose.ui.unit)
-    implementation(libs.androidx.ui)
+    implementation(libs.androidx.compose.ui)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.dragon.logging)
 

@@ -9,13 +9,13 @@ import dagger.hilt.android.HiltAndroidApp
 import io.github.elnix90.core.stores.JsonArraySettingsStore
 import io.github.elnix90.core.stores.JsonObjectSettingsStore
 import io.github.elnix90.core.stores.MapSettingsStore
-import io.github.elnix90.logging.SETTINGS_TAG
 import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logI
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.elnix.aura.ktx.SETTINGS_TAG
 import org.elnix.aura.settings.AllStores
 import org.elnix.aura.settings.stores.map.LanguageSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore

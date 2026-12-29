@@ -17,7 +17,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.unit)
     implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.ui)
+    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.settings.core)
     implementation(libs.settings.runtime)
@@ -26,7 +26,7 @@ dependencies {
 
     api(libs.androidx.compose.ui.text)
     api(libs.androidx.compose.runtime)
-    api(libs.androidx.ui.graphics)
+    api(libs.androidx.compose.ui.graphics)
 
     implementation(project(":ui:base"))
 
