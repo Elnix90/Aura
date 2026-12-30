@@ -48,11 +48,11 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import io.github.elnix90.shared.ui.dragon.text.DialogDescription
 import io.github.elnix90.shared.ui.dragon.text.DialogTitle
+import io.github.elnix90.ui.Setting
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
-import org.elnix.aura.ui.dragon.settings.Setting
 
 /**
  * Dialog for entering a pattern to unlock settings.

@@ -36,6 +36,7 @@ import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.base.modifiers.conditional
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.ui.Setting
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.enumsui.toggle.Theme
 import org.elnix.aura.i18n.R
@@ -44,7 +45,6 @@ import org.elnix.aura.settings.stores.map.ColorModesSettingsStore
 import org.elnix.aura.settings.stores.map.UiSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.components.identity.card.IdentityCard
-import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
 @Composable
