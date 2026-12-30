@@ -50,6 +50,7 @@ dependencies {
     implementation(libs.dragon.logging)
     implementation(libs.settings.core)
     implementation(libs.settings.runtime)
+    implementation(libs.settings.ui)
     implementation(libs.compose.lock)
     implementation(libs.colorpicker.compose)
 
@@ -66,7 +67,6 @@ dependencies {
 
     implementation(project(":ui:base"))
     implementation(project(":ui:theme"))
-    implementation(project(":ui:dragon"))
 
     api(project(":core:base"))
     api(project(":core:i18n"))

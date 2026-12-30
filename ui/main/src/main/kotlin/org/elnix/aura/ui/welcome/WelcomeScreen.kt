@@ -40,6 +40,7 @@ import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.aura.enumsui.onboarding.AgeRange
 import org.elnix.aura.enumsui.onboarding.Country
@@ -47,7 +48,6 @@ import org.elnix.aura.enumsui.onboarding.Gender
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
 import org.elnix.aura.settings.stores.map.UiSettingsStore
-import org.elnix.aura.ui.dragon.settings.Setting
 
 private const val PAGE_COUNT = 4
 

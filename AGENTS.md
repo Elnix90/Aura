@@ -29,7 +29,6 @@ Material 3 Expressive styling, single-activity, edge-to-edge.
 | `:core:settings` | Settings stores built on `io.github.elnix90.settings` (DataStore-backed). |
 | `:core:database` | Room database, repositories, random identity generator (`RandomIdentityProvider`, `RandomData`), nearby address lookup (`NearbyAddressProvider`). |
 | `:ui:base` | Aura-only UI infrastructure: navigator, composition locals, settings placement, animations. |
-| `:ui:dragon` | Aura's local copies of Dragon UI components (being replaced by `shared-ui`). Only Aura-specific components stay here. |
 | `:ui:theme` | `AuraTheme`, color schemes, typography. |
 | `:ui:main` | All screens, dialogs, settings tabs, onboarding. |
 
@@ -65,8 +64,8 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   Follow the existing bracket spacing style (`if (cond) {` ... `} else {`).
 - Naming: camelCase everywhere; `Context` parameters are called `ctx`; resources use `snake_case`.
 - Compose: composables are PascalCase; state hoisted; use `shared-ui` components
-  (`io.github.elnix90.shared.*`) instead of duplicating UI in `:ui:dragon` / `:ui:base`.
-  Aura-native components (`IdentityCard`, `IdentityTextField`, `LabelText`, Dragon settings sliders,
+  (`io.github.elnix90.shared.*`) and the settings-plugin UI (`io.github.elnix90.ui.*`) instead of
+  duplicating UI in `:ui:base`. Aura-native components (`IdentityCard`, `IdentityTextField`,
   `AuraTheme`) stay in Aura.
 - Dependencies are declared in `gradle/libs.versions.toml` and referenced as `libs.*`; never hardcode
   versions in module build files.

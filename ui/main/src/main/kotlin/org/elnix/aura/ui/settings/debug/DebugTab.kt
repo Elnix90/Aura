@@ -15,6 +15,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
 import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
+import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.base.utils.LifecycleUtils
@@ -22,7 +23,6 @@ import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.AllStores
 import org.elnix.aura.settings.stores.map.DebugSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
-import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.RouteItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 

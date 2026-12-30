@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.aura.enumsui.toggle.LockMethod.Device
 import org.elnix.aura.enumsui.toggle.LockMethod.None
@@ -20,7 +21,6 @@ import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.BehaviorSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.dialogs.security.LockMethodDialog
-import org.elnix.aura.ui.dragon.settings.Setting
 import org.elnix.aura.ui.helpers.settings.SettingsItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 

@@ -122,6 +122,7 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 settings-annotations = { group = "io.github.elnix90.settings", name = "annotations", version.ref = "settings" }
 settings-core = { group = "io.github.elnix90.settings", name = "core", version.ref = "settings" }
 settings-runtime = { group = "io.github.elnix90.settings", name = "runtime", version.ref = "settings" }
+settings-ui = { group = "io.github.elnix90.settings", name = "ui", version.ref = "settings" }
 dragon_logging = { group = "io.github.elnix90.logging", name = "logging", version.ref = "logging" }
 shared-ui = { group = "io.github.elnix90.shared", name = "shared-ui", version.ref = "shared-ui" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
