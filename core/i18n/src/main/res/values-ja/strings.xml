@@ -23,7 +23,6 @@
     <string name="app_developer">リード開発者</string>
     <string name="check_for_updates_github">GitHubでリリースをチェックしてください</string>
     <string name="close">閉じる</string>
-    <string name="android_settings">Androidの設定</string>
     <string name="changelogs">変更ログ</string>
     <string name="changelogs_help">初代バージョン以降にアプリが行ったアップデートのリスト</string>
     <string name="whats_new">新しいこと</string>

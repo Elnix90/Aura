@@ -23,7 +23,6 @@
     <string name="app_developer">수석 개발자</string>
     <string name="check_for_updates_github">Github에서 릴리스 여부를 확인해 보세요</string>
     <string name="close">닫습니다</string>
-    <string name="android_settings">안드로이드 설정</string>
     <string name="changelogs">변경 기록</string>
     <string name="changelogs_help">첫 버전 이후 앱에 적용된 업데이트 목록</string>
     <string name="whats_new">새로운 소식은 무엇인가요</string>

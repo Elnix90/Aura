@@ -24,7 +24,6 @@
     <string name="app_developer">Développeur principal</string>
     <string name="check_for_updates_github">Vérifiez la sortie sur Github</string>
     <string name="close">Fermer</string>
-    <string name="android_settings">Paramètres Android</string>
     <string name="changelogs">Journaux de modifications</string>
     <string name="changelogs_help">La liste des mises à jour reçues par l’application depuis la première version</string>
     <string name="whats_new">Quoi de neuf</string>
