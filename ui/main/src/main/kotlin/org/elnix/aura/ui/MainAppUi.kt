@@ -10,7 +10,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -21,7 +20,6 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import io.github.elnix90.runtime.asState
 import org.elnix.aura.base.navigaton.NavigationRoute
-import org.elnix.aura.database.models.Identity
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
@@ -116,25 +114,23 @@ fun MainAppUi(
                         entry<NavigationRoute.Logs>(metadata = horizontalMetadata) { LogsTab() }
                         entry<NavigationRoute.LogsViewer>(metadata = horizontalMetadata) { key -> LogsViewerScreen(key.filename) }
                         entry<NavigationRoute.EditIdentity>(metadata = horizontalMetadata) { key ->
-                            val isCreatingNew = key.id == null
-
-                            val identity: State<Identity?>? = if (isCreatingNew) {
-                                null
+                            val identityId = key.id
+                            if (identityId == null) {
+                                IdentityEditorScreen(
+                                    identityId = null,
+                                    initialValues = IdentityValues(),
+                                    isCreatingNew = true,
+                                )
                             } else {
-                                identitiesViewModel.observeIdentity(key.id!!).collectAsState(null)
+                                val identity by identitiesViewModel.observeIdentity(identityId).collectAsState(null)
+                                identity?.let { loaded ->
+                                    IdentityEditorScreen(
+                                        identityId = identityId,
+                                        initialValues = loaded.toValues(),
+                                        isCreatingNew = false,
+                                    )
+                                }
                             }
-
-                            IdentityEditorScreen(
-                                initialValues = identity?.value?.toValues() ?: IdentityValues(),
-                                isCreatingNew = isCreatingNew,
-                                onSave = { values ->
-                                    if (isCreatingNew) {
-                                        identitiesViewModel.createIdentity(values) { navigator.onBack() }
-                                    } else {
-                                        identitiesViewModel.updateIdentity(key.id!!, values) { navigator.onBack() }
-                                    }
-                                },
-                            )
                         }
                     }
                 )

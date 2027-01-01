@@ -134,6 +134,7 @@
     <string name="no_identities_description">Tap the button below to create your first disposable identity.</string>
     <string name="create_new_identity">Create new identity</string>
     <string name="edit_identity">Edit identity</string>
+    <string name="identity_autosave_hint">Changes are saved automatically</string>
     <string name="identity_label">Label</string>
     <string name="identity_email">Email</string>
     <string name="identity_name">Name</string>

@@ -5,6 +5,13 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,20 +20,26 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
@@ -35,8 +48,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -54,6 +69,10 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
 import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
 import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.elnix.aura.database.models.AddressData
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.database.random.GeneratorPreferences
@@ -79,16 +98,17 @@ import org.elnix.aura.ui.helpers.settings.BaseSettingsTitle
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
 @SuppressLint("LocalContextGetResourceValueCall")
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun IdentityEditorScreen(
+    identityId: Long?,
     isCreatingNew: Boolean,
     initialValues: IdentityValues,
     identitiesViewModel: IdentitiesViewModel = activityViewModel(),
-    onSave: (IdentityValues) -> Unit,
 ) {
     val ctx = LocalContext.current
     val navigator = LocalNavigator.current
+    val scope = rememberCoroutineScope()
     val randomIdentityProvider = identitiesViewModel.randomIdentityProvider
 
     val gender by OnboardingSettingsStore.gender.asState()
@@ -98,7 +118,7 @@ fun IdentityEditorScreen(
         GeneratorPreferences(gender = gender, ageRange = ageRange, country = country)
     }
 
-    var editIdentity by retain(initialValues) {
+    var editIdentity by retain(identityId) {
         mutableStateOf(
             if (isCreatingNew) {
                 with(randomIdentityProvider) { initialValues.randomizeAll(generatorPreferences) }
@@ -108,7 +128,55 @@ fun IdentityEditorScreen(
         )
     }
 
-    val editColor = retain(editIdentity.color) {
+    var currentId by remember(identityId) { mutableStateOf(identityId) }
+    var lastSaved by remember(identityId) {
+        mutableStateOf<IdentityValues?>(if (isCreatingNew) null else initialValues)
+    }
+    var dirty by remember(identityId) { mutableStateOf(isCreatingNew) }
+    val saveMutex = remember { Mutex() }
+    val latestValues by rememberUpdatedState(editIdentity)
+
+    fun applyEdit(newValues: IdentityValues) {
+        if (newValues == editIdentity) return
+        editIdentity = newValues
+        dirty = true
+    }
+
+    suspend fun persistIdentity() {
+        saveMutex.withLock {
+            val values = latestValues
+            if (!dirty || values == lastSaved) {
+                dirty = false
+                return
+            }
+            val id = currentId
+            if (id == null) {
+                val newId = identitiesViewModel.createIdentity(values)
+                if (newId != null) {
+                    currentId = newId
+                    lastSaved = values
+                }
+            } else if (identitiesViewModel.updateIdentity(id, values)) {
+                lastSaved = values
+            }
+            if (latestValues == values) dirty = false
+        }
+    }
+
+    fun leaveEditor() {
+        scope.launch {
+            persistIdentity()
+            navigator.onBack()
+        }
+    }
+
+    LaunchedEffect(editIdentity, dirty) {
+        if (!dirty) return@LaunchedEffect
+        delay(350)
+        persistIdentity()
+    }
+
+    val editColor = retain(identityId, editIdentity.color) {
         try {
             editIdentity.color?.toColor() ?: return@retain null
         } catch (_: Exception) {
@@ -144,7 +212,7 @@ fun IdentityEditorScreen(
                         additionalInfo = result.address.additionalInfo
                     )
 
-                    editIdentity = editIdentity.copy(address = newAddress)
+                    applyEdit(editIdentity.copy(address = newAddress))
                     ctx.showToast(ctx.getString(R.string.address_generated))
                 }
 
@@ -195,7 +263,14 @@ fun IdentityEditorScreen(
 
     fun randomizeAll() {
         with(randomIdentityProvider) {
-            editIdentity = editIdentity.randomizeAll(generatorPreferences)
+            applyEdit(editIdentity.randomizeAll(generatorPreferences))
+        }
+    }
+
+    val screenTitle = stringResource(if (isCreatingNew) R.string.create_new_identity else R.string.edit_identity)
+    val focusLossModifier = Modifier.onFocusChanged { focusState ->
+        if (!focusState.hasFocus && dirty) {
+            scope.launch { persistIdentity() }
         }
     }
 
@@ -204,10 +279,12 @@ fun IdentityEditorScreen(
         helpText = null,
         onReset = null,
         resetText = null,
+        modifier = focusLossModifier,
+        onBack = { leaveEditor() },
         specialSettingsTitle = {
             BaseSettingsTitle(
-                title = stringResource(if (isCreatingNew) R.string.create_new_identity else R.string.edit_identity),
-                onBack = navigator::onBack,
+                title = "",
+                onBack = { leaveEditor() },
                 moreOptions = { dismiss ->
                     listOf(
                         MoreOptions(
@@ -222,7 +299,7 @@ fun IdentityEditorScreen(
                 }
             ) {
                 AnimatedFab(
-                    onClick = { onSave(editIdentity) },
+                    onClick = { leaveEditor() },
                     icon = R.drawable.save,
                     containerColor = MaterialTheme.colorScheme.secondary
                 )
@@ -230,9 +307,11 @@ fun IdentityEditorScreen(
         }
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
+            EditorHero(title = screenTitle, dirty = dirty)
+
             val focusRequester = remember { FocusRequester() }
 
             LaunchedEffect(Unit) {
@@ -243,7 +322,7 @@ fun IdentityEditorScreen(
 
             OutlinedTextField(
                 value = editIdentity.label.orEmpty(),
-                onValueChange = { editIdentity = editIdentity.copy(label = it) },
+                onValueChange = { applyEdit(editIdentity.copy(label = it)) },
                 label = {
                     Text(stringResource(R.string.identity_label))
                 },
@@ -254,7 +333,7 @@ fun IdentityEditorScreen(
                     capitalization = KeyboardCapitalization.Sentences
                 ),
                 singleLine = true,
-                shape = CircleShape,
+                shape = MaterialShapes.Pill.toShape(),
                 colors = AppObjectsColors.outlinedTextFieldColors(
                     backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     onBackgroundColor = MaterialTheme.colorScheme.onSurface,
@@ -270,37 +349,47 @@ fun IdentityEditorScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     this@basicGroup.IdentityTextField(
                         value = editIdentity.name.orEmpty(),
-                        onValueChange = { editIdentity = editIdentity.copy(name = it) },
-                        onShuffle = { editIdentity = editIdentity.copy(name = randomIdentityProvider.randomName(generatorPreferences)) },
+                        onValueChange = { applyEdit(editIdentity.copy(name = it)) },
+                        onShuffle = {
+                            applyEdit(editIdentity.copy(name = randomIdentityProvider.randomName(generatorPreferences)))
+                        },
                         label = stringResource(R.string.identity_name),
                     )
 
                     this@basicGroup.IdentityTextField(
                         value = editIdentity.surname.orEmpty(),
-                        onValueChange = { editIdentity = editIdentity.copy(surname = it) },
-                        onShuffle = { editIdentity = editIdentity.copy(surname = randomIdentityProvider.randomSurname()) },
+                        onValueChange = { applyEdit(editIdentity.copy(surname = it)) },
+                        onShuffle = {
+                            applyEdit(editIdentity.copy(surname = randomIdentityProvider.randomSurname()))
+                        },
                         label = stringResource(R.string.identity_surname),
                     )
                 }
 
                 EmailField(
                     value = editIdentity.email.orEmpty(),
-                    onValueChange = { editIdentity = editIdentity.copy(email = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(email = randomIdentityProvider.randomEmail(generatorPreferences)) }
+                    onValueChange = { applyEdit(editIdentity.copy(email = it)) },
+                    onShuffle = {
+                        applyEdit(editIdentity.copy(email = randomIdentityProvider.randomEmail(generatorPreferences)))
+                    }
                 )
 
                 PhoneField(
                     value = editIdentity.phone.orEmpty(),
-                    onValueChange = { editIdentity = editIdentity.copy(phone = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(phone = randomIdentityProvider.randomPhone(generatorPreferences)) },
+                    onValueChange = { applyEdit(editIdentity.copy(phone = it)) },
+                    onShuffle = {
+                        applyEdit(editIdentity.copy(phone = randomIdentityProvider.randomPhone(generatorPreferences)))
+                    },
                 )
             }
 
             DragonSettingsGroup(R.string.identity_birthdate) {
                 BirthdateField(
                     value = editIdentity.birthdate.orEmpty(),
-                    onValueChange = { editIdentity = editIdentity.copy(birthdate = it) },
-                    onShuffle = { editIdentity = editIdentity.copy(birthdate = randomIdentityProvider.randomBirthdate(generatorPreferences)) },
+                    onValueChange = { applyEdit(editIdentity.copy(birthdate = it)) },
+                    onShuffle = {
+                        applyEdit(editIdentity.copy(birthdate = randomIdentityProvider.randomBirthdate(generatorPreferences)))
+                    },
                 )
             }
 
@@ -325,7 +414,7 @@ fun IdentityEditorScreen(
                     }
 
                     ResetIcon {
-                        editIdentity = editIdentity.copy(color = null)
+                        applyEdit(editIdentity.copy(color = null))
                     }
 
                     Box(
@@ -352,7 +441,7 @@ fun IdentityEditorScreen(
                             }
                             .border(2.dp, Color.White, CircleShape)
                             .clickable {
-                                editIdentity = editIdentity.copy(color = randomColor().toHexWithAlpha)
+                                applyEdit(editIdentity.copy(color = randomColor().toHexWithAlpha))
                             }
                             .padding(10.dp)
                     )
@@ -366,7 +455,7 @@ fun IdentityEditorScreen(
 
                     fun editAddress(new: (old: AddressData) -> AddressData) {
                         val newAddress = new(editIdentity.address ?: AddressData())
-                        editIdentity = editIdentity.copy(address = newAddress)
+                        applyEdit(editIdentity.copy(address = newAddress))
                     }
 
                     RandomAddressSection(
@@ -432,7 +521,7 @@ fun IdentityEditorScreen(
 
             NotesField(
                 value = editIdentity.customNoteDetail.orEmpty(),
-                onValueChange = { editIdentity = editIdentity.copy(customNoteDetail = it) }
+                onValueChange = { applyEdit(editIdentity.copy(customNoteDetail = it)) }
             )
         }
     }
@@ -442,19 +531,153 @@ fun IdentityEditorScreen(
             initialColor = editColor,
             onDismissRequest = { showColorPicker = false }
         ) {
-            editIdentity = editIdentity.copy(color = it.toHexWithAlpha)
+            applyEdit(editIdentity.copy(color = it.toHexWithAlpha))
         }
     }
 }
 
-// private fun buildEmail(localPart: String, domain: String): String? = when {
-//    localPart.isNotBlank() && domain.isNotBlank() -> "$localPart@$domain"
-//    localPart.isNotBlank() -> localPart
-//    else -> domain.blankToNull()
-// }
-//
-// private fun String.blankToNull(): String? = takeIf { it.isNotBlank() }
-//
-// private fun AddressData.isNotEmpty(): Boolean =
-//    listOfNotNull(street, houseNumber, city, postalCode, state, country, additionalInfo)
-//        .any { it.isNotBlank() }
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun EditorHero(
+    title: String,
+    dirty: Boolean,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val motion = rememberInfiniteTransition(label = "editorHeroMotion")
+    val rotation by motion.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(tween(22000, easing = LinearEasing)),
+        label = "editorHeroRotation"
+    )
+    val pulse by motion.animateFloat(
+        initialValue = 0.92f,
+        targetValue = 1.08f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "editorHeroPulse"
+    )
+    val drift by motion.animateFloat(
+        initialValue = -8f,
+        targetValue = 8f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(3200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "editorHeroDrift"
+    )
+
+    val heroShape = MaterialShapes.Cookie12Sided.toShape()
+    val blobShape = MaterialShapes.SoftBurst.toShape()
+    val badgeShape = MaterialShapes.Puffy.toShape()
+    val pillShape = MaterialShapes.Pill.toShape()
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(heroShape)
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        colorScheme.primaryContainer,
+                        colorScheme.tertiaryContainer,
+                        colorScheme.secondaryContainer
+                    )
+                )
+            )
+    ) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = 32.dp, y = (-28).dp)
+                .size(130.dp)
+                .graphicsLayer {
+                    rotationZ = rotation
+                    scaleX = pulse
+                    scaleY = pulse
+                    translationY = drift
+                }
+                .background(colorScheme.primary.copy(alpha = 0.24f), blobShape)
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .offset(x = (-26).dp, y = 26.dp)
+                .size(100.dp)
+                .graphicsLayer {
+                    rotationZ = -rotation * 0.8f
+                    scaleX = pulse
+                    scaleY = pulse
+                }
+                .background(colorScheme.tertiary.copy(alpha = 0.24f), blobShape)
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(54.dp)
+                        .graphicsLayer {
+                            rotationZ = drift * 0.3f
+                            scaleX = pulse
+                            scaleY = pulse
+                        }
+                        .background(colorScheme.primary, badgeShape)
+                ) {
+                    Icon(
+                        painter = painterResource(if (dirty) R.drawable.save else R.drawable.check_circle),
+                        contentDescription = null,
+                        tint = colorScheme.onPrimary,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
+
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineMediumEmphasized,
+                    color = colorScheme.onSurface
+                )
+            }
+
+            Surface(
+                shape = pillShape,
+                color = colorScheme.surface.copy(alpha = 0.6f),
+                contentColor = colorScheme.onSurface
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .graphicsLayer {
+                                scaleX = pulse
+                                scaleY = pulse
+                            }
+                            .background(
+                                color = if (dirty) colorScheme.tertiary else colorScheme.primary,
+                                shape = CircleShape
+                            )
+                    )
+                    Text(
+                        text = stringResource(R.string.identity_autosave_hint),
+                        style = MaterialTheme.typography.labelLargeEmphasized
+                    )
+                }
+            }
+        }
+    }
+}

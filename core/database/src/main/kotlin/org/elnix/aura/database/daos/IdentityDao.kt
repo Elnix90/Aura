@@ -13,7 +13,7 @@ import org.elnix.aura.database.models.Identity
 @Dao
 public interface IdentityDao {
     @Insert
-    public suspend fun insert(identity: IdentityEntity)
+    public suspend fun insert(identity: IdentityEntity): Long
 
     @Update
     public suspend fun update(identity: IdentityEntity)
