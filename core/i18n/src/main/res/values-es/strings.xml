@@ -24,7 +24,6 @@
     <string name="app_developer">Desarrollador Principal</string>
     <string name="check_for_updates_github">Consulta la versión en Github</string>
     <string name="close">Cierre</string>
-    <string name="android_settings">Ajustes de Android</string>
     <string name="changelogs">Registros de cambios</string>
     <string name="changelogs_help">La lista de actualizaciones que ha recibido la app desde la primera versión</string>
     <string name="whats_new">Qué hay de nuevo</string>
@@ -105,10 +104,4 @@
     <string name="security">Seguridad</string>
     <string name="risky">Arriesgado</string>
     <string name="pin_code_warning_titls">Aviso: Pérdida de datos potencial</string>
-    <string name="do_something">Haga algo</string>
-    <string name="warning_title">Aviso Importante</string>
-    <string name="warning_subtitle">Su foto es acerca de la detención siendo suya.</string>
-    <string name="warning_days_until_lockdown">DÍAS HASTA BLOQUEO</string>
-    <string name="warning_description">A partir de janvier de 2027, una actualización silenciosa bloqueará todas las aplicaciones de Android cuyo desarrollador no se haya registrado en Google, firmado su contrato, pagado y entregado una identificación oficial.</string>
-    <string name="warning_worldwide">Todas las aplicaciones y todos los dispositivos, en todo el mundo, sin posibilidad de desactivarlos.</string>
 </resources>

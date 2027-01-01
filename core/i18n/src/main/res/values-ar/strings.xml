@@ -25,7 +25,6 @@
     <string name="app_developer">المطور الرئيسي</string>
     <string name="check_for_updates_github">التحقق من الإصدارات على GitHub</string>
     <string name="close">إغلاق</string>
-    <string name="android_settings">إعدادات أندرويد</string>
     <string name="changelogs">سجلات التغيير</string>
     <string name="changelogs_help">قائمة التحديثات التي حصل عليها التطبيق منذ الإصدار الأول</string>
     <string name="whats_new">ما الجديد</string>
@@ -40,11 +39,6 @@
     <string name="risky">مخاطرة</string>
     <string name="pin_code_warning_titls">تحذير: فقدان محتمل للبيانات</string>
     <string name="pin_code_warning_desc">لإعادة الضبط في حال نسيانه، ليس أمامك خيار سوى إعادة ضبط جميع إعدادات التطبيق عبر قائمة معلومات التطبيق في أندرويد</string>
-    <string name="do_something">افعل شيئاً</string>
-    <string name="warning_title">تحذير هام</string>
-    <string name="warning_subtitle">هاتفك على وشك أن يتوقف عن كونه ملكك.</string>
-    <string name="warning_days_until_lockdown">الأيام المتبقية حتى الإغلاق</string>
-    <string name="warning_worldwide">كل تطبيق وكل جهاز، في جميع أنحاء العالم، دون إمكانية الانسحاب.</string>
     <string name="behavior">السلوك</string>
     <string name="uninstall">إلغاء التثبيت</string>
     <string name="open">فتح</string>

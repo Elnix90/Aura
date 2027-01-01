@@ -25,7 +25,6 @@
     <string name="app_developer">முன்னணி உருவாக்குபவர்</string>
     <string name="check_for_updates_github">Github இல் வெளியீட்டைச் சரிபார்க்கவும்</string>
     <string name="close">மூடு</string>
-    <string name="android_settings">ஆண்ட்ராய்டு அமைப்புகள்</string>
     <string name="changelogs">சேஞ்ச்லாக்ச்</string>
     <string name="changelogs_help">முதல் பதிப்பிலிருந்து ஆப்ச் பெற்ற புதுப்பிப்புகளின் பட்டியல்</string>
     <string name="whats_new">என்ன புதுசு</string>
@@ -93,10 +92,4 @@
     <string name="risky">அபாயகரமானது</string>
     <string name="pin_code_warning_titls">எச்சரிக்கை: சாத்தியமான தரவு இழப்பு</string>
     <string name="pin_code_warning_desc">நீங்கள் அதை மறந்துவிட்டால் மீட்டமைக்க, ஆண்ட்ராய்டு பயன்பாட்டுத் செய்தி பட்டியல் வழியாக எல்லா பயன்பாட்டு அமைப்புகளையும் மீட்டமைப்பதைத் தவிர வேறு வழியில்லை.</string>
-    <string name="do_something">ஏதாவது வெற்றி</string>
-    <string name="warning_title">முக்கியமான முன்னறிவிப்பு</string>
-    <string name="warning_subtitle">உங்கள் ஃபோன் உங்களுடையதாக இருப்பதை நிறுத்தப் போகிறது.</string>
-    <string name="warning_days_until_lockdown">லாக்டவுன் வரை நாட்கள்</string>
-    <string name="warning_description">செப்டம்பர் 2026 முதல், உருவாக்குபவர்கள் கூகுளில் பதிவு செய்யாத, ஒப்பந்தத்தில் கையெழுத்திடாத, பணம் செலுத்தி, அரசாங்க ஐடியை ஒப்படைக்காத ஒவ்வொரு ஆண்ட்ராய்டு செயலியையும் அமைதியான அப்டேட் தடுக்கும்.</string>
-    <string name="warning_worldwide">ஒவ்வொரு பயன்பாடும், ஒவ்வொரு சாதனமும், உலகம் முழுவதும், எந்த விலகலும் இல்லாமல்.</string>
 </resources>

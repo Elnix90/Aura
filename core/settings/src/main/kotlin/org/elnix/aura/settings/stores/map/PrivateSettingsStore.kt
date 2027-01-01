@@ -25,12 +25,6 @@ object PrivateSettingsStore : MapSettingsStore(backupable = false) {
         allowedRange = 0..Int.MAX_VALUE
     )
 
-    @SettingKey
-    val lastSeenVersionCodeGoogleLockdownWarning = int(
-        default = 0,
-        allowedRange = 0..Int.MAX_VALUE
-    )
-
     /**
      *  Hashed code for settings lock (SHA-256).
      *  This can contain either the Pattern hashed or the PIN hashed.

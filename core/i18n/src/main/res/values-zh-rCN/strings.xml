@@ -25,7 +25,6 @@
     <string name="app_developer">主开发者</string>
     <string name="check_for_updates_github">在 GitHub 上检查 Release 版本</string>
     <string name="close">关闭</string>
-    <string name="android_settings">安卓系统设置</string>
     <string name="changelogs">更新日志</string>
     <string name="changelogs_help">自第一个版本以来该应用获得的所有更新列表</string>
     <string name="whats_new">新特性</string>
@@ -93,9 +92,4 @@
     <string name="risky">前方高能高危！不建议盲目倒腾</string>
     <string name="pin_code_warning_titls">极重要安全警告：存在潜在的全盘数据付诸东流风险</string>
     <string name="pin_code_warning_desc">请务必将设定的 PIN 密码烂熟于心！一旦不慎遗忘，没有任何找回机制，届时您将别无选择，只能被迫移步前往安卓系统应用信息详情菜单中，将该启动器的所有底层AppData和设置全盘抹除清空，方可重新进入桌面</string>
-    <string name="do_something">执行某些动作</string>
-    <string name="warning_title">极其严正的数字主权警告</string>
-    <string name="warning_subtitle">你的手机，即将在物理和法律意义上停止真正隶属于你。</string>
-    <string name="warning_days_until_lockdown">距离最后的数字霸权封锁强制锁闭还剩</string>
-    <string name="warning_worldwide">此番霸权封锁将覆盖全球范围内的每一款民间独立应用程序和每一部现代化智能终端硬件，绝无任何法外豁免或主动退出（Opt-out）的选项路径。</string>
 </resources>

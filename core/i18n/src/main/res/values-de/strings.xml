@@ -24,7 +24,6 @@
     <string name="app_developer">Leitender Entwickler</string>
     <string name="check_for_updates_github">Überprüfe die Veröffentlichung auf Github</string>
     <string name="close">Schließen</string>
-    <string name="android_settings">Android-Einstellungen</string>
     <string name="changelogs">Wechselprotokolle</string>
     <string name="changelogs_help">Die Liste der Updates, die die App seit der ersten Version erhalten hat</string>
     <string name="whats_new">Was gibt\'s Neues</string>

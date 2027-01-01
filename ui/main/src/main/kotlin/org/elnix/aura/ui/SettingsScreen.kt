@@ -77,8 +77,6 @@ import org.elnix.aura.ui.helpers.settings.SettingsItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 import org.elnix.aura.ui.warning.BetaVersionType
 import org.elnix.aura.ui.warning.BetaVersionWarning
-import org.elnix.aura.ui.warning.GoogleWarningManager
-import org.elnix.aura.ui.warning.GoogleWarningReminder
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
@@ -119,10 +117,6 @@ fun SettingsScreen(
             }
         }
     ) {
-        AnimatedVisibility(GoogleWarningManager.showWarning()) {
-            GoogleWarningReminder()
-        }
-
         AnimatedVisibility(showBetaVersionWarning) {
             BetaVersionWarning(BetaVersionType.App)
         }
@@ -149,20 +143,8 @@ fun SettingsScreen(
             )
         }
 
-        DragonSettingsGroup(R.string.advanced) {
-            SettingsItem(
-                title = stringResource(R.string.android_settings),
-                icon = R.drawable.settings_alert,
-                trailingIcon = R.drawable.open_in_new
-            ) {
-                val packageName = ctx.packageName
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.fromParts("package", packageName, null)
-                }
-                ctx.startActivity(intent)
-            }
-
-            AnimatedVisibility(isDebugModeEnabled) {
+        AnimatedVisibility(isDebugModeEnabled) {
+            DragonSettingsGroup(R.string.advanced) {
                 RouteItem(NavigationRoute.Debug)
             }
         }
