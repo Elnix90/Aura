@@ -66,13 +66,13 @@ class MainActivity : FragmentActivity() {
 
         var lastStackTrace by mutableStateOf(
             runBlocking {
-                PrivateSettingsStore.lastCrashStackTrace.getOrNull(this@MainActivity)
+                PrivateSettingsStore.lastCrashStackTrace.getOrNull()
             }
         )
 
         var lockMethod by mutableStateOf(
             runBlocking {
-                PrivateSettingsStore.lockMethod.get(this@MainActivity)
+                PrivateSettingsStore.lockMethod.get()
             }
         )
 
@@ -96,7 +96,7 @@ class MainActivity : FragmentActivity() {
                         stackTrace = lastStackTrace ?: "Unable to recover last stackTrace",
                         onDismiss = {
                             scope.launch {
-                                PrivateSettingsStore.lastCrashStackTrace.reset(ctx)
+                                PrivateSettingsStore.lastCrashStackTrace.reset()
                             }
                             lastStackTrace = null
                         }

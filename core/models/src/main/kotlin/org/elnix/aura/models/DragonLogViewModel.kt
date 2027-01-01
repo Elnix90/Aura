@@ -5,7 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.elnix90.core.objects.BooleanSettingObject
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.logging.FileLoggingTree
 import io.github.elnix90.logging.LogAlert
 import io.github.elnix90.logging.logE
@@ -32,7 +32,7 @@ public class DragonLogViewModel
         private val _alertFlow = MutableStateFlow<LogAlert?>(null)
         public val alertFlow: StateFlow<LogAlert?> = _alertFlow
 
-        private val enableLogging: BooleanSettingObject = DebugSettingsStore.enableLogging
+        private val enableLogging: Setting<Boolean> = DebugSettingsStore.enableLogging
 
         private val maxRecentLogs = 50
 
@@ -40,15 +40,15 @@ public class DragonLogViewModel
             viewModelScope.launch {
                 fileTree = FileLoggingTree(application.applicationContext, ::onHighPriorityLog)
 
-                DebugSettingsStore.snackBarLogLevel.flow(application.applicationContext).collect {
+                DebugSettingsStore.snackBarLogLevel.flow().collect {
                     fileTree?.snackBarLogLevel = it
                 }
 
-                DebugSettingsStore.filesLogLevel.flow(application.applicationContext).collect {
+                DebugSettingsStore.filesLogLevel.flow().collect {
                     fileTree?.filesLogsLevel = it
                 }
 
-                DebugSettingsStore.filterTag.flow(application.applicationContext).collect {
+                DebugSettingsStore.filterTag.flow().collect {
                     fileTree?.filterTag = it
                 }
 
@@ -69,11 +69,11 @@ public class DragonLogViewModel
         public fun updateEnableLogging(enable: Boolean) {
             viewModelScope.launch {
 
-                if (enableLogging.get(application.applicationContext) == enable) {
+                if (enableLogging.get() == enable) {
                     return@launch
                 }
 
-                DebugSettingsStore.enableLogging.set(application.applicationContext, enable)
+                DebugSettingsStore.enableLogging.set(enable)
                 updateLoggingState()
             }
         }
@@ -102,7 +102,7 @@ public class DragonLogViewModel
         private suspend fun updateLoggingState() {
             val tree = fileTree ?: return
             val plantedTrees = Timber.forest()
-            if (enableLogging.get(application.applicationContext)) {
+            if (enableLogging.get()) {
                 if (tree !in plantedTrees) {
                     Timber.plant(tree)
                 }

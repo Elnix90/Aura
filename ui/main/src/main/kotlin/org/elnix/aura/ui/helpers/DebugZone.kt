@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import io.github.elnix90.core.objects.BooleanSettingObject
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.runtime.asState
 import org.elnix.aura.ui.base.modifiers.settingsGroup
 
@@ -34,7 +34,7 @@ fun DebugZone(visible: Boolean, content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun DebugZone(setting: BooleanSettingObject, content: @Composable ColumnScope.() -> Unit) {
+fun DebugZone(setting: Setting<Boolean>, content: @Composable ColumnScope.() -> Unit) {
     val isVisible by setting.asState()
     DebugZone(isVisible, content)
 }

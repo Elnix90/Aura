@@ -114,7 +114,7 @@ fun SettingsScreen(
         resetText = stringResource(R.string.every_setting_will_return_to_its_default_state_this_cannot_be_undone_the_app_will_kill_itself),
         onReset = {
             scope.launch {
-                clearAllData(ctx)
+                clearAllData()
                 closeApp(ctx as ComponentActivity)
             }
         }
@@ -331,7 +331,7 @@ fun SettingsScreen(
                             }
 
                             else -> {
-                                scope.launch { DebugSettingsStore.debugEnabled.set(ctx, true) }
+                                scope.launch { DebugSettingsStore.debugEnabled.set(true) }
                             }
                         }
                     }

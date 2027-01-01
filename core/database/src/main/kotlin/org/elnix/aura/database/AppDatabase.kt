@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import io.github.elnix90.core.settings.SettingDao
+import io.github.elnix90.core.settings.SettingEntity
 import org.elnix.aura.database.daos.AddressDao
 import org.elnix.aura.database.daos.BirthdateDao
 import org.elnix.aura.database.daos.CustomNoteDetailDao
@@ -31,8 +33,9 @@ import org.elnix.aura.database.entities.SurnameEntity
         PhoneEntity::class,
         CustomNoteDetailEntity::class,
         IdentityEntity::class,
+        SettingEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 public abstract class AppDatabase : RoomDatabase() {
@@ -52,6 +55,8 @@ public abstract class AppDatabase : RoomDatabase() {
 
     public abstract fun identityDao(): IdentityDao
 
+    public abstract fun settingDao(): SettingDao
+
     public companion object {
         @Volatile
         private var sharedInstance: AppDatabase? = null
@@ -60,6 +65,7 @@ public abstract class AppDatabase : RoomDatabase() {
             val instance = sharedInstance
                 ?: Room
                     .databaseBuilder(context.applicationContext, AppDatabase::class.java, "room")
+                    .fallbackToDestructiveMigration(true)
                     .build()
             if (sharedInstance == null) sharedInstance = instance
             return instance

@@ -212,7 +212,7 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
                                 enabled = tempFilterTag != filterTag
                             ) {
                                 scope.launch {
-                                    DebugSettingsStore.filterTag.set(ctx, tempFilterTag)
+                                    DebugSettingsStore.filterTag.set(tempFilterTag)
                                     animatedIcon.setSuccess()
                                 }
                             }

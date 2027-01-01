@@ -25,7 +25,7 @@ fun GoogleLockingWarningDialog() {
         GoogleWarningDialog(
             onDismissRequest = {
                 scope.launch {
-                    PrivateSettingsStore.lastSeenVersionCodeGoogleLockdownWarning.set(ctx, currentVersionCode)
+                    PrivateSettingsStore.lastSeenVersionCodeGoogleLockdownWarning.set(currentVersionCode)
                 }
                 GoogleWarningManager.updateWarningDialog(false)
             }

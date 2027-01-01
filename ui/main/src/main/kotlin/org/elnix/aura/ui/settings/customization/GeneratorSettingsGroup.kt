@@ -63,9 +63,9 @@ fun GeneratorSettingsGroup() {
         GenderPreference(
             state = gender,
             options = genderOptions,
-            onChange = { value -> scope.launch { OnboardingSettingsStore.gender.set(ctx, value) } },
+            onChange = { value -> scope.launch { OnboardingSettingsStore.gender.set(value) } },
             resetEnabled = gender != OnboardingSettingsStore.gender.default,
-            onReset = { scope.launch { OnboardingSettingsStore.gender.reset(ctx) } },
+            onReset = { scope.launch { OnboardingSettingsStore.gender.reset() } },
         )
 
         ActionSelectorRow(
@@ -75,10 +75,10 @@ fun GeneratorSettingsGroup() {
             icon = R.drawable.schedule,
             optionLabel = { stringResource(it.labelRes) },
             resetEnabled = ageRange != OnboardingSettingsStore.ageRange.default,
-            onReset = { scope.launch { OnboardingSettingsStore.ageRange.reset(ctx) } },
+            onReset = { scope.launch { OnboardingSettingsStore.ageRange.reset() } },
         ) { selected ->
             if (selected != null) {
-                scope.launch { OnboardingSettingsStore.ageRange.set(ctx, selected) }
+                scope.launch { OnboardingSettingsStore.ageRange.set(selected) }
             }
         }
 
@@ -89,10 +89,10 @@ fun GeneratorSettingsGroup() {
             icon = R.drawable.web,
             optionLabel = { "${it.emoji}  ${it.displayName}  (+${it.dialingCode})" },
             resetEnabled = country != OnboardingSettingsStore.country.default,
-            onReset = { scope.launch { OnboardingSettingsStore.country.reset(ctx) } },
+            onReset = { scope.launch { OnboardingSettingsStore.country.reset() } },
         ) { selected ->
             if (selected != null) {
-                scope.launch { OnboardingSettingsStore.country.set(ctx, selected) }
+                scope.launch { OnboardingSettingsStore.country.set(selected) }
             }
         }
     }
