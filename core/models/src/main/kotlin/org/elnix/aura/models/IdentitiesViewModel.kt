@@ -81,24 +81,13 @@ public class IdentitiesViewModel
             }
         }
 
-        public fun createIdentity(
-            values: IdentityValues,
-            onResult: (Boolean) -> Unit = {},
-        ) {
-            viewModelScope.launch {
-                onResult(repository.createIdentity(values))
-            }
-        }
+        public suspend fun createIdentity(values: IdentityValues): Long? =
+            repository.createIdentity(values)
 
-        public fun updateIdentity(
+        public suspend fun updateIdentity(
             id: Long,
             values: IdentityValues,
-            onResult: (Boolean) -> Unit = {},
-        ) {
-            viewModelScope.launch {
-                onResult(repository.updateIdentity(id, values))
-            }
-        }
+        ): Boolean = repository.updateIdentity(id, values)
 
         public fun deleteIdentity(
             id: Long,

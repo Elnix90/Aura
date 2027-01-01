@@ -24,6 +24,7 @@ internal fun NotesField(
             value = value,
             onValueChange = onValueChange,
             placeholder = { Text(stringResource(R.string.note_placeholder)) },
+            shape = MaterialTheme.shapes.extraLarge,
             colors = AppObjectsColors.outlinedTextFieldColors(
                 backgroundColor = Color.Transparent,
                 onBackgroundColor = MaterialTheme.colorScheme.onSurface,

@@ -63,7 +63,7 @@ public class IdentityRepository
 
         public suspend fun getIdentity(id: Long): Identity? = identityDao.getIdentityById(id)
 
-        public suspend fun createIdentity(values: IdentityValues): Boolean = database.withTransaction {
+        public suspend fun createIdentity(values: IdentityValues): Long? = database.withTransaction {
             val references = resolveReferences(values)
             val now = System.currentTimeMillis()
             identityDao.insert(
@@ -81,7 +81,6 @@ public class IdentityRepository
                     updatedAt = now,
                 ),
             )
-            true
         }
 
         public suspend fun updateIdentity(id: Long, values: IdentityValues): Boolean = database.withTransaction {
