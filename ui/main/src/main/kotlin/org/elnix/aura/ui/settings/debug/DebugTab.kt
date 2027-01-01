@@ -55,15 +55,6 @@ fun DebugTab() {
                 Text(text = "Show What's New sheet")
             }
 
-            DragonButton(
-                onClick = { scope.launch { PrivateSettingsStore.lastSeenVersionCodeGoogleLockdownWarning.reset(ctx) } },
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth()
-            ) {
-                Text(text = "Show Google lockdown warning")
-            }
-
             Setting(DebugSettingsStore.forceAppLanguageSelector)
             Setting(PrivateSettingsStore.hideBetaVersionWarning)
             Setting(DebugSettingsStore.showFps)

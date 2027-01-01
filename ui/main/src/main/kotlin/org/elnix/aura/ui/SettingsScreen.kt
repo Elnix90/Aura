@@ -77,8 +77,6 @@ import org.elnix.aura.ui.helpers.settings.SettingsItem
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 import org.elnix.aura.ui.warning.BetaVersionType
 import org.elnix.aura.ui.warning.BetaVersionWarning
-import org.elnix.aura.ui.warning.GoogleWarningManager
-import org.elnix.aura.ui.warning.GoogleWarningReminder
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
@@ -119,10 +117,6 @@ fun SettingsScreen(
             }
         }
     ) {
-        AnimatedVisibility(GoogleWarningManager.showWarning()) {
-            GoogleWarningReminder()
-        }
-
         AnimatedVisibility(showBetaVersionWarning) {
             BetaVersionWarning(BetaVersionType.App)
         }

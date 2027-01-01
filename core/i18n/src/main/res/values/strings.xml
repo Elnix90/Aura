@@ -96,12 +96,6 @@
     <string name="risky">Risky</string>
     <string name="pin_code_warning_titls">Warning: Potential data loss</string>
     <string name="pin_code_warning_desc">To reset in case you forget it, you have no choice but to reset all app settings via android app info menu</string>
-    <string name="do_something">Do something</string>
-    <string name="warning_title">Important Warning</string>
-    <string name="warning_subtitle">Your phone is about to stop being yours.</string>
-    <string name="warning_days_until_lockdown">DAYS UNTIL LOCKDOWN</string>
-    <string name="warning_description">Starting January 2027, a silent update will block every Android app whose developer hasn\'t registered with Google, signed their contract, paid up, and handed over government ID.</string>
-    <string name="warning_worldwide">Every app and every device, worldwide, with no opt-out.</string>
     <string name="force_app_language_selector">Force app language selector</string>
     <string name="force_app_language_selector_desc">Don\'t use the android language selector when available, always uses the app\'s native</string>
     <string name="hide_beta_version_warning">Hide beta version warning</string>
