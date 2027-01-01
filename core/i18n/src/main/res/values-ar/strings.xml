@@ -25,7 +25,6 @@
     <string name="app_developer">المطور الرئيسي</string>
     <string name="check_for_updates_github">التحقق من الإصدارات على GitHub</string>
     <string name="close">إغلاق</string>
-    <string name="android_settings">إعدادات أندرويد</string>
     <string name="changelogs">سجلات التغيير</string>
     <string name="changelogs_help">قائمة التحديثات التي حصل عليها التطبيق منذ الإصدار الأول</string>
     <string name="whats_new">ما الجديد</string>

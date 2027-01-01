@@ -25,7 +25,6 @@
     <string name="app_developer">主开发者</string>
     <string name="check_for_updates_github">在 GitHub 上检查 Release 版本</string>
     <string name="close">关闭</string>
-    <string name="android_settings">安卓系统设置</string>
     <string name="changelogs">更新日志</string>
     <string name="changelogs_help">自第一个版本以来该应用获得的所有更新列表</string>
     <string name="whats_new">新特性</string>
