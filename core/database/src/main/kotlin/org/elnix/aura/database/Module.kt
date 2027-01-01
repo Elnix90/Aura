@@ -5,6 +5,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import io.github.elnix90.core.settings.SettingsRepository
 import org.elnix.aura.database.daos.AddressDao
 import org.elnix.aura.database.daos.BirthdateDao
 import org.elnix.aura.database.daos.CustomNoteDetailDao
@@ -56,4 +57,8 @@ internal object DatabaseModule {
     @Provides
     @Singleton
     fun provideIdentityDao(db: AppDatabase): IdentityDao = db.identityDao()
+
+    @Provides
+    @Singleton
+    fun provideSettingsRepository(db: AppDatabase): SettingsRepository = SettingsRepository(db.settingDao())
 }

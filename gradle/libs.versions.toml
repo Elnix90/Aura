@@ -62,7 +62,7 @@ json = "20261213"
 dependency-analysis = "3.21.0"
 
 logging = "1.0.3"
-settings = "1.4.2"
+settings = "2.0.0"
 shared-ui = "1.1.4"
 
 compose-lock = "1.3.0"

@@ -192,10 +192,10 @@ fun WelcomeScreen() {
                             page++
                         } else {
                             scope.launch {
-                                OnboardingSettingsStore.gender.set(ctx, gender)
-                                OnboardingSettingsStore.ageRange.set(ctx, ageRange)
-                                OnboardingSettingsStore.country.set(ctx, country)
-                                OnboardingSettingsStore.completed.set(ctx, true)
+                                OnboardingSettingsStore.gender.set(gender)
+                                OnboardingSettingsStore.ageRange.set(ageRange)
+                                OnboardingSettingsStore.country.set(country)
+                                OnboardingSettingsStore.completed.set(true)
                             }
                         }
                     },

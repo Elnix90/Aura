@@ -70,7 +70,7 @@ public class IdentitiesViewModel
 
         public fun observeIdentity(id: Long): Flow<Identity?> = repository.observeIdentity(id)
 
-        private val radiusKm = UiSettingsStore.radiusKm.flow(application)
+        private val radiusKm = UiSettingsStore.radiusKm.flow()
 
         public fun randomNearbyAddress(
             onResult: (NearbyAddressResult) -> Unit,

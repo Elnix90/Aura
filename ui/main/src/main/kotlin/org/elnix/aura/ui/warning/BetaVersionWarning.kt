@@ -95,7 +95,7 @@ fun BetaVersionWarning(
                     DragonIconButton(
                         onClick = {
                             scope.launch {
-                                PrivateSettingsStore.hideBetaVersionWarning.set(ctx, true)
+                                PrivateSettingsStore.hideBetaVersionWarning.set(true)
                             }
                         },
                         icon = R.drawable.close,

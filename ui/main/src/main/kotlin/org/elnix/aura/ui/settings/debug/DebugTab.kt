@@ -47,7 +47,7 @@ fun DebugTab() {
 
         DragonSettingsGroup(R.string.ui_flow_and_debug) {
             DragonButton(
-                onClick = { scope.launch { PrivateSettingsStore.lastSeenVersionCodeWhatsNew.reset(ctx) } },
+                onClick = { scope.launch { PrivateSettingsStore.lastSeenVersionCodeWhatsNew.reset() } },
                 modifier = Modifier
                     .padding(10.dp)
                     .fillMaxWidth()
@@ -93,7 +93,7 @@ fun DebugTab() {
             ExpandableSection(storeResetSectionState) {
                 AllStores.forEach { store ->
                     DragonButton(
-                        onClick = { scope.launch { store.resetAll(ctx) } },
+                        onClick = { scope.launch { store.resetAll() } },
                         isCancel = true,
                         modifier = Modifier
                             .fillMaxWidth()

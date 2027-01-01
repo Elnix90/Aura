@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import dagger.hilt.android.HiltAndroidApp
+import io.github.elnix90.core.settings.Settings
+import io.github.elnix90.core.settings.SettingsRepository
 import io.github.elnix90.core.stores.JsonArraySettingsStore
 import io.github.elnix90.core.stores.JsonObjectSettingsStore
 import io.github.elnix90.core.stores.MapSettingsStore
@@ -20,12 +22,19 @@ import org.elnix.aura.settings.AllStores
 import org.elnix.aura.settings.stores.map.LanguageSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import timber.log.Timber
+import javax.inject.Inject
 
 @HiltAndroidApp
 class AuraApplication : Application() {
+    @Inject
+    lateinit var settingsRepository: SettingsRepository
+
     @SuppressLint("LogNotTimber")
     override fun onCreate() {
         super.onCreate()
+        if (!Settings.isInitialized) {
+            runBlocking { Settings.init(settingsRepository) }
+        }
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
 
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
@@ -33,7 +42,6 @@ class AuraApplication : Application() {
 
             runBlocking {
                 PrivateSettingsStore.lastCrashStackTrace.set(
-                    this@AuraApplication,
                     throwable.stackTraceToString()
                 )
             }
@@ -46,7 +54,7 @@ class AuraApplication : Application() {
         initializeAllStores()
 
         CoroutineScope(Dispatchers.Default).launch {
-            val tag = LanguageSettingsStore.keyLang.get(this@AuraApplication)
+            val tag = LanguageSettingsStore.keyLang.get()
             if (tag.isNotEmpty()) {
                 AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(tag)

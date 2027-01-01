@@ -48,7 +48,7 @@ fun WhatsNewBottomSheet() {
     DragonModalBottomSheet(
         onDismissRequest = {
             scope.launch {
-                PrivateSettingsStore.lastSeenVersionCodeWhatsNew.set(ctx, versionCode)
+                PrivateSettingsStore.lastSeenVersionCodeWhatsNew.set(versionCode)
             }
         }
     ) {
