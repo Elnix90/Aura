@@ -28,12 +28,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,19 +58,18 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
-import io.github.elnix90.shared.ui.base.components.AnimatedFab
-import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.base.components.BoxedIcon
 import io.github.elnix90.shared.ui.base.modifiers.conditional
-import io.github.elnix90.shared.ui.dragon.components.DragonButton
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
-import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
-import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.elnix.aura.database.models.AddressData
+import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.database.random.GeneratorPreferences
 import org.elnix.aura.database.remote.NearbyAddressResult
@@ -94,6 +90,8 @@ import org.elnix.aura.ui.components.identity.email.EmailField
 import org.elnix.aura.ui.components.identity.note.NotesField
 import org.elnix.aura.ui.components.identity.phone.PhoneField
 import org.elnix.aura.ui.dialogs.ColorPickerDialog
+import org.elnix.aura.ui.dialogs.ShapePickerSheet
+import org.elnix.aura.ui.dialogs.ShapePreview
 import org.elnix.aura.ui.helpers.settings.BaseSettingsTitle
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
 
@@ -183,16 +181,20 @@ fun IdentityEditorScreen(
             null
         }
     }
+    val editSecondaryColor = retain(identityId, editIdentity.colorSecondary) {
+        try {
+            editIdentity.colorSecondary?.toColor() ?: return@retain null
+        } catch (_: Exception) {
+            null
+        }
+    }
 
     var isLoadingNearby by remember { mutableStateOf(false) }
     var shouldRequestPermission by remember { mutableStateOf(false) }
-    var showColorPicker by remember { mutableStateOf(false) }
-
-    val addressSection = rememberExpandableSection(
-        title = R.string.identity_address,
-        description = null,
-        icon = R.drawable.home,
-    )
+    var showPrimaryColorPicker by remember { mutableStateOf(false) }
+    var showSecondaryColorPicker by remember { mutableStateOf(false) }
+    var showCardShapePicker by remember { mutableStateOf(false) }
+    var showDecorShapePicker by remember { mutableStateOf(false) }
 
     @SuppressLint("LocalContextGetResourceValueCall")
     fun fetchNearbyAddress() {
@@ -297,13 +299,7 @@ fun IdentityEditorScreen(
                         )
                     )
                 }
-            ) {
-                AnimatedFab(
-                    onClick = { leaveEditor() },
-                    icon = R.drawable.save,
-                    containerColor = MaterialTheme.colorScheme.secondary
-                )
-            }
+            ) {}
         }
     ) {
         Column(
@@ -333,7 +329,7 @@ fun IdentityEditorScreen(
                     capitalization = KeyboardCapitalization.Sentences
                 ),
                 singleLine = true,
-                shape = MaterialShapes.Pill.toShape(),
+                shape = MaterialTheme.shapes.extraLarge,
                 colors = AppObjectsColors.outlinedTextFieldColors(
                     backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     onBackgroundColor = MaterialTheme.colorScheme.onSurface,
@@ -354,15 +350,17 @@ fun IdentityEditorScreen(
                             applyEdit(editIdentity.copy(name = randomIdentityProvider.randomName(generatorPreferences)))
                         },
                         label = stringResource(R.string.identity_name),
+                        modifier = Modifier.weight(1f),
                     )
 
                     this@basicGroup.IdentityTextField(
                         value = editIdentity.surname.orEmpty(),
                         onValueChange = { applyEdit(editIdentity.copy(surname = it)) },
                         onShuffle = {
-                            applyEdit(editIdentity.copy(surname = randomIdentityProvider.randomSurname()))
+                            applyEdit(editIdentity.copy(surname = randomIdentityProvider.randomSurname(generatorPreferences)))
                         },
                         label = stringResource(R.string.identity_surname),
+                        modifier = Modifier.weight(1f),
                     )
                 }
 
@@ -393,146 +391,232 @@ fun IdentityEditorScreen(
                 )
             }
 
-            DragonSettingsGroup(R.string.color) {
-                Row(
-                    modifier = Modifier.dragonSettingGroup(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    DragonButton(
-                        onClick = { showColorPicker = true },
-                        modifier = Modifier
-                            .weight(1f)
-                            .padding(10.dp)
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.colorize_filled),
-                            contentDescription = null
-                        )
-                        Spacer(5.dp)
-                        Text(stringResource(R.string.color_selector))
-                    }
-
-                    ResetIcon {
-                        applyEdit(editIdentity.copy(color = null))
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .size(50.dp)
-                            .clip(CircleShape)
-                            .conditional(editColor != null, fallback = {
-                                background(
-                                    Brush.sweepGradient(
-                                        listOf(
-                                            Color.Black,
-                                            Color.Red,
-                                            Color.White,
-                                            Color.Green,
-                                            Color(0xFF930093),
-                                            Color.Blue,
-                                            Color.Black
-                                        )
-                                    ),
-                                    CircleShape
-                                )
-                            }) {
-                                background(editColor!!, CircleShape)
-                            }
-                            .border(2.dp, Color.White, CircleShape)
-                            .clickable {
-                                applyEdit(editIdentity.copy(color = randomColor().toHexWithAlpha))
-                            }
-                            .padding(10.dp)
-                    )
-                }
-            }
-
-            DragonSettingsGroup(R.string.identity_address) {
-                ExpandableSection(addressSection) addressGroup@{
-
-                    val address by rememberUpdatedState(editIdentity.address)
-
-                    fun editAddress(new: (old: AddressData) -> AddressData) {
-                        val newAddress = new(editIdentity.address ?: AddressData())
-                        applyEdit(editIdentity.copy(address = newAddress))
-                    }
-
-                    RandomAddressSection(
-                        onGenerate = ::onRandomAddressClicked,
-                        isLoading = isLoadingNearby,
-                    )
-
-                    IdentityTextField(
-                        value = address?.street.orEmpty(),
-                        onValueChange = { editAddress { old -> old.copy(street = it) } },
-                        onShuffle = { editAddress { old -> old.copy(street = randomIdentityProvider.randomStreet()) } },
-                        label = stringResource(R.string.identity_address_street),
-                    )
-
-                    IdentityTextField(
-                        value = address?.houseNumber.orEmpty(),
-                        onValueChange = { editAddress { old -> old.copy(houseNumber = it) } },
-                        onShuffle = { editAddress { old -> old.copy(houseNumber = randomIdentityProvider.randomHouseNumber()) } },
-                        label = stringResource(R.string.identity_address_house_number),
-                        keyboardType = KeyboardType.Number,
-                    )
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        this@addressGroup.IdentityTextField(
-                            value = address?.postalCode.orEmpty(),
-                            onValueChange = { editAddress { old -> old.copy(postalCode = it) } },
-                            onShuffle = { editAddress { old -> old.copy(postalCode = randomIdentityProvider.randomPostalCode()) } },
-                            label = stringResource(R.string.identity_address_postal_code),
-                        )
-
-                        this@addressGroup.IdentityTextField(
-                            value = address?.city.orEmpty(),
-                            onValueChange = { editAddress { old -> old.copy(city = it) } },
-                            onShuffle = { editAddress { old -> old.copy(city = randomIdentityProvider.randomCity()) } },
-                            label = stringResource(R.string.identity_address_city),
-                        )
-                    }
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        this@addressGroup.IdentityTextField(
-                            value = address?.state.orEmpty(),
-                            onValueChange = { editAddress { old -> old.copy(state = it) } },
-                            onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomState()) } },
-                            label = stringResource(R.string.identity_address_state),
-                        )
-
-                        this@addressGroup.IdentityTextField(
-                            value = address?.country.orEmpty(),
-                            onValueChange = { editAddress { old -> old.copy(country = it) } },
-                            onShuffle = { editAddress { old -> old.copy(country = generatorPreferences.country.displayName) } },
-                            label = stringResource(R.string.identity_address_country),
-                        )
-                    }
-
-                    IdentityTextField(
-                        value = address?.additionalInfo.orEmpty(),
-                        onValueChange = { editAddress { old -> old.copy(additionalInfo = it) } },
-                        onShuffle = null,
-                        label = stringResource(R.string.identity_address_additional_info),
-                    )
-                }
-            }
-
             NotesField(
                 value = editIdentity.customNoteDetail.orEmpty(),
                 onValueChange = { applyEdit(editIdentity.copy(customNoteDetail = it)) }
             )
+
+            DragonSettingsGroup(R.string.identity_address) addressGroup@{
+                val address by rememberUpdatedState(editIdentity.address)
+
+                fun editAddress(new: (old: AddressData) -> AddressData) {
+                    val newAddress = new(editIdentity.address ?: AddressData())
+                    applyEdit(editIdentity.copy(address = newAddress))
+                }
+
+                RandomAddressSection(
+                    onGenerate = ::onRandomAddressClicked,
+                    isLoading = isLoadingNearby,
+                )
+
+                IdentityTextField(
+                    value = address?.street.orEmpty(),
+                    onValueChange = { editAddress { old -> old.copy(street = it) } },
+                    onShuffle = { editAddress { old -> old.copy(street = randomIdentityProvider.randomStreet()) } },
+                    label = stringResource(R.string.identity_address_street),
+                )
+
+                IdentityTextField(
+                    value = address?.houseNumber.orEmpty(),
+                    onValueChange = { editAddress { old -> old.copy(houseNumber = it) } },
+                    onShuffle = { editAddress { old -> old.copy(houseNumber = randomIdentityProvider.randomHouseNumber()) } },
+                    label = stringResource(R.string.identity_address_house_number),
+                    keyboardType = KeyboardType.Number,
+                )
+
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    this@addressGroup.IdentityTextField(
+                        value = address?.postalCode.orEmpty(),
+                        onValueChange = { editAddress { old -> old.copy(postalCode = it) } },
+                        onShuffle = { editAddress { old -> old.copy(postalCode = randomIdentityProvider.randomPostalCode()) } },
+                        label = stringResource(R.string.identity_address_postal_code),
+                        modifier = Modifier.weight(1f),
+                    )
+
+                    this@addressGroup.IdentityTextField(
+                        value = address?.city.orEmpty(),
+                        onValueChange = { editAddress { old -> old.copy(city = it) } },
+                        onShuffle = { editAddress { old -> old.copy(city = randomIdentityProvider.randomCity()) } },
+                        label = stringResource(R.string.identity_address_city),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    this@addressGroup.IdentityTextField(
+                        value = address?.state.orEmpty(),
+                        onValueChange = { editAddress { old -> old.copy(state = it) } },
+                        onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomState()) } },
+                        label = stringResource(R.string.identity_address_state),
+                        modifier = Modifier.weight(1f),
+                    )
+
+                    this@addressGroup.IdentityTextField(
+                        value = address?.country.orEmpty(),
+                        onValueChange = { editAddress { old -> old.copy(country = it) } },
+                        onShuffle = { editAddress { old -> old.copy(country = generatorPreferences.country.displayName) } },
+                        label = stringResource(R.string.identity_address_country),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                IdentityTextField(
+                    value = address?.additionalInfo.orEmpty(),
+                    onValueChange = { editAddress { old -> old.copy(additionalInfo = it) } },
+                    onShuffle = null,
+                    label = stringResource(R.string.identity_address_additional_info),
+                )
+            }
+
+            DragonSettingsGroup(R.string.appearance) {
+                val cardShape = IdentityCardShape.cardShape(editIdentity.cardShape)
+                val decorShape = IdentityCardShape.decorShape(editIdentity.decorShape, identityId ?: 0L)
+
+                AppearanceColorRow(
+                    title = stringResource(R.string.identity_primary_color),
+                    color = editColor,
+                    onPick = { showPrimaryColorPicker = true },
+                    onReset = { applyEdit(editIdentity.copy(color = null)) },
+                    onRandom = { applyEdit(editIdentity.copy(color = randomColor().toHexWithAlpha)) },
+                )
+
+                AppearanceColorRow(
+                    title = stringResource(R.string.identity_secondary_color),
+                    color = editSecondaryColor,
+                    onPick = { showSecondaryColorPicker = true },
+                    onReset = { applyEdit(editIdentity.copy(colorSecondary = null)) },
+                    onRandom = { applyEdit(editIdentity.copy(colorSecondary = randomColor().toHexWithAlpha)) },
+                )
+
+                AppearanceShapeRow(
+                    title = stringResource(R.string.identity_card_shape),
+                    shape = cardShape,
+                    resetEnabled = editIdentity.cardShape != null,
+                    onClick = { showCardShapePicker = true },
+                    onReset = { applyEdit(editIdentity.copy(cardShape = null)) },
+                )
+
+                AppearanceShapeRow(
+                    title = stringResource(R.string.identity_decor_shape),
+                    shape = decorShape,
+                    resetEnabled = editIdentity.decorShape != null,
+                    onClick = { showDecorShapePicker = true },
+                    onReset = { applyEdit(editIdentity.copy(decorShape = null)) },
+                )
+            }
         }
     }
 
-    if (showColorPicker) {
+    if (showPrimaryColorPicker) {
         ColorPickerDialog(
             initialColor = editColor,
-            onDismissRequest = { showColorPicker = false }
+            onDismissRequest = { showPrimaryColorPicker = false }
         ) {
             applyEdit(editIdentity.copy(color = it.toHexWithAlpha))
         }
+    }
+
+    if (showSecondaryColorPicker) {
+        ColorPickerDialog(
+            initialColor = editSecondaryColor,
+            onDismissRequest = { showSecondaryColorPicker = false }
+        ) {
+            applyEdit(editIdentity.copy(colorSecondary = it.toHexWithAlpha))
+        }
+    }
+
+    if (showCardShapePicker) {
+        ShapePickerSheet(
+            selected = IdentityCardShape.cardShape(editIdentity.cardShape),
+            shapes = IdentityCardShape.entries,
+            onDismissRequest = { showCardShapePicker = false },
+            onPicked = { applyEdit(editIdentity.copy(cardShape = it.name)) },
+        )
+    }
+
+    if (showDecorShapePicker) {
+        ShapePickerSheet(
+            selected = IdentityCardShape.decorShape(editIdentity.decorShape, identityId ?: 0L),
+            shapes = IdentityCardShape.decorShapes,
+            onDismissRequest = { showDecorShapePicker = false },
+            onPicked = { applyEdit(editIdentity.copy(decorShape = it.name)) },
+        )
+    }
+}
+
+@Composable
+private fun DragonGroupScope.AppearanceColorRow(
+    title: String,
+    color: Color?,
+    onPick: () -> Unit,
+    onReset: () -> Unit,
+    onRandom: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .dragonSettingGroup()
+            .clickable(onClick = onPick),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BoxedIcon(R.drawable.colorize_filled)
+        TextWithDescription(
+            text = title,
+            description = color?.toHexWithAlpha,
+            modifier = Modifier.weight(1f),
+        )
+        ResetIcon(onReset = onReset)
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .conditional(color != null, fallback = {
+                    background(
+                        Brush.sweepGradient(
+                            listOf(
+                                Color.Black,
+                                Color.Red,
+                                Color.White,
+                                Color.Green,
+                                Color(0xFF930093),
+                                Color.Blue,
+                                Color.Black
+                            )
+                        ),
+                        CircleShape
+                    )
+                }) {
+                    background(color!!, CircleShape)
+                }
+                .border(2.dp, Color.White, CircleShape)
+                .clickable(onClick = onRandom)
+        )
+    }
+}
+
+@Composable
+private fun DragonGroupScope.AppearanceShapeRow(
+    title: String,
+    shape: IdentityCardShape,
+    resetEnabled: Boolean,
+    onClick: () -> Unit,
+    onReset: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .dragonSettingGroup()
+            .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BoxedIcon(R.drawable.shapes)
+        TextWithDescription(
+            text = title,
+            description = null,
+            modifier = Modifier.weight(1f),
+        )
+        ResetIcon(enabled = resetEnabled, onReset = onReset)
+        ShapePreview(shape = shape, size = 40.dp)
     }
 }
 
@@ -569,10 +653,9 @@ private fun EditorHero(
         label = "editorHeroDrift"
     )
 
-    val heroShape = MaterialShapes.Cookie12Sided.toShape()
-    val blobShape = MaterialShapes.SoftBurst.toShape()
-    val badgeShape = MaterialShapes.Puffy.toShape()
-    val pillShape = MaterialShapes.Pill.toShape()
+    val heroShape = MaterialTheme.shapes.extraLarge
+    val blobShape = MaterialTheme.shapes.large
+    val badgeShape = MaterialTheme.shapes.large
 
     Box(
         modifier = Modifier
@@ -648,35 +731,6 @@ private fun EditorHero(
                     style = MaterialTheme.typography.headlineMediumEmphasized,
                     color = colorScheme.onSurface
                 )
-            }
-
-            Surface(
-                shape = pillShape,
-                color = colorScheme.surface.copy(alpha = 0.6f),
-                contentColor = colorScheme.onSurface
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .graphicsLayer {
-                                scaleX = pulse
-                                scaleY = pulse
-                            }
-                            .background(
-                                color = if (dirty) colorScheme.tertiary else colorScheme.primary,
-                                shape = CircleShape
-                            )
-                    )
-                    Text(
-                        text = stringResource(R.string.identity_autosave_hint),
-                        style = MaterialTheme.typography.labelLargeEmphasized
-                    )
-                }
             }
         }
     }

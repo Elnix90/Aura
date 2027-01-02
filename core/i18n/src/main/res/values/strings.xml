@@ -95,19 +95,13 @@
     <string name="risky">Risky</string>
     <string name="pin_code_warning_titls">Warning: Potential data loss</string>
     <string name="pin_code_warning_desc">To reset in case you forget it, you have no choice but to reset all app settings via android app info menu</string>
-    <string name="force_app_language_selector">Force app language selector</string>
-    <string name="force_app_language_selector_desc">Don\'t use the android language selector when available, always uses the app\'s native</string>
     <string name="hide_beta_version_warning">Hide beta version warning</string>
     <string name="hide_beta_version_warning_desc">Hides the beta version warning in top of the adv settings screen</string>
-    <string name="show_fps">Show FPS</string>
-    <string name="show_fps_desc">Display a FPS graph on top of everything</string>
     <string name="filter_tag">Filter tag</string>
     <string name="enable_logging">Enable logging</string>
     <string name="enable_logging.desc">Store all logs in app storage, and can be copied or exported</string>
     <string name="disable_extension_signature_check">Disable extension signature check</string>
     <string name="disable_extension_signature_check_desc">Allow extensions not signed with the official key</string>
-    <string name="show_kill_launcher_action">Show the kill launcher action in action selector</string>
-    <string name="show_kill_launcher_action_desc">If false, the kill launcher action is hidden</string>
     <string name="files_log_level">Files log level</string>
     <string name="snackbar_log_level">snackbar_log_level</string>
     <string name="snackbar_log_level_desc">e</string>
@@ -134,7 +128,6 @@
     <string name="no_identities_description">Tap the button below to create your first disposable identity.</string>
     <string name="create_new_identity">Create new identity</string>
     <string name="edit_identity">Edit identity</string>
-    <string name="identity_autosave_hint">Changes are saved automatically</string>
     <string name="identity_label">Label</string>
     <string name="identity_email">Email</string>
     <string name="identity_name">Name</string>
@@ -173,6 +166,10 @@
     <string name="basic_infos">Basic infos</string>
     <string name="delete_identity">Delete identity</string>
     <string name="color_picker">Color picker</string>
+    <string name="identity_primary_color">Primary color</string>
+    <string name="identity_secondary_color">Secondary color</string>
+    <string name="identity_card_shape">Card shape</string>
+    <string name="identity_decor_shape">Decoration shape</string>
     <string name="linear_interpolation_for_card_colors">Linear interpolation for the card colors</string>
     <string name="device_info">Device info</string>
     <!--  ─────────────  Welcome / generator preferences  ─────────────  -->

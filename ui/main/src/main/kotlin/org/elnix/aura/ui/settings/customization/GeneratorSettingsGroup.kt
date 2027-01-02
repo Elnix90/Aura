@@ -1,6 +1,7 @@
 package org.elnix.aura.ui.settings.customization
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,11 +11,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
@@ -26,12 +28,13 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
 import io.github.elnix90.shared.ui.dragon.generic.ActionSelectorRow
 import io.github.elnix90.shared.ui.dragon.generic.SingleSelectConnectedButtonRow
+import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import kotlinx.coroutines.launch
 import org.elnix.aura.enumsui.onboarding.AgeRange
-import org.elnix.aura.enumsui.onboarding.Country
 import org.elnix.aura.enumsui.onboarding.Gender
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
+import org.elnix.aura.ui.dialogs.CountryPickerSheet
 
 private data class GenderOption(
     val value: Gender,
@@ -47,12 +50,12 @@ private data class GenderOption(
  */
 @Composable
 fun GeneratorSettingsGroup() {
-    val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
     val gender by OnboardingSettingsStore.gender.asState()
     val ageRange by OnboardingSettingsStore.ageRange.asState()
     val country by OnboardingSettingsStore.country.asState()
+    var showCountrySheet by remember { mutableStateOf(false) }
 
     val genderOptions = remember { Gender.entries.map { GenderOption(it, it.labelRes) } }
 
@@ -82,19 +85,34 @@ fun GeneratorSettingsGroup() {
             }
         }
 
-        ActionSelectorRow(
-            options = Country.entries,
-            selected = country,
-            label = stringResource(R.string.generator_country),
-            icon = R.drawable.web,
-            optionLabel = { "${it.emoji}  ${it.displayName}  (+${it.dialingCode})" },
-            resetEnabled = country != OnboardingSettingsStore.country.default,
-            onReset = { scope.launch { OnboardingSettingsStore.country.reset() } },
-        ) { selected ->
-            if (selected != null) {
-                scope.launch { OnboardingSettingsStore.country.set(selected) }
-            }
+        Row(
+            modifier = Modifier
+                .dragonSettingGroup()
+                .clickable { showCountrySheet = true },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            BoxedIcon(R.drawable.web)
+            TextWithDescription(
+                text = stringResource(R.string.generator_country),
+                description = "${country.emoji}  ${country.displayName}  (+${country.dialingCode})",
+                modifier = Modifier.weight(1f),
+            )
+            ResetIcon(
+                enabled = country != OnboardingSettingsStore.country.default,
+                onReset = { scope.launch { OnboardingSettingsStore.country.reset() } },
+            )
         }
+    }
+
+    if (showCountrySheet) {
+        CountryPickerSheet(
+            selected = country,
+            onDismissRequest = { showCountrySheet = false },
+            onSelected = { selected ->
+                scope.launch { OnboardingSettingsStore.country.set(selected) }
+            },
+        )
     }
 }
 

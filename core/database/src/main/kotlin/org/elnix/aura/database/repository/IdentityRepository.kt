@@ -68,8 +68,11 @@ public class IdentityRepository
             val now = System.currentTimeMillis()
             identityDao.insert(
                 IdentityEntity(
-                    label = values.label?.trim()?.takeIf { it.isNotEmpty() },
-                    color = values.color?.trim()?.takeIf { it.isNotEmpty() },
+                    label = values.label.normalizedOrNull(),
+                    color = values.color.normalizedOrNull(),
+                    colorSecondary = values.colorSecondary.normalizedOrNull(),
+                    cardShape = values.cardShape.normalizedOrNull(),
+                    decorShape = values.decorShape.normalizedOrNull(),
                     emailId = references.emailId,
                     nameId = references.nameId,
                     surnameId = references.surnameId,
@@ -87,8 +90,11 @@ public class IdentityRepository
             val current = identityDao.getEntity(id) ?: return@withTransaction false
             val references = resolveReferences(values)
             val updated = current.copy(
-                label = values.label?.trim()?.takeIf { it.isNotEmpty() },
-                color = values.color?.trim()?.takeIf { it.isNotEmpty() },
+                label = values.label.normalizedOrNull(),
+                color = values.color.normalizedOrNull(),
+                colorSecondary = values.colorSecondary.normalizedOrNull(),
+                cardShape = values.cardShape.normalizedOrNull(),
+                decorShape = values.decorShape.normalizedOrNull(),
                 emailId = references.emailId,
                 nameId = references.nameId,
                 surnameId = references.surnameId,
@@ -222,3 +228,5 @@ public class IdentityRepository
             val customNoteDetailId: Long? = null,
         )
     }
+
+private fun String?.normalizedOrNull(): String? = this?.trim()?.takeIf { it.isNotEmpty() }

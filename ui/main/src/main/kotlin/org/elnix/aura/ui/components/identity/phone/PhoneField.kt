@@ -9,7 +9,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -188,11 +188,11 @@ internal fun DragonGroupScope.PhoneField(
             onBackgroundColor = MaterialTheme.colorScheme.onSurface,
             removeBorder = true
         ),
-        shape = CircleShape,
+        shape = MaterialTheme.shapes.extraLarge,
         modifier = Modifier
-            .fillMaxSize(1f)
+            .fillMaxWidth()
             .dragonSettingGroup(padding = false)
-            .padding(10.dp)
+            .padding(horizontal = 10.dp, vertical = 2.dp)
     )
 
 //    if (showPicker) {

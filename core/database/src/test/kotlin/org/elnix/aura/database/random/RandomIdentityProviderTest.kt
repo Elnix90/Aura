@@ -1,5 +1,6 @@
 package org.elnix.aura.database.random
 
+import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.enumsui.onboarding.AgeRange
 import org.elnix.aura.enumsui.onboarding.Country
@@ -16,13 +17,43 @@ class RandomIdentityProviderTest {
 
     @Test
     fun `gender preference restricts generated first names`() {
-        val male = GeneratorPreferences(gender = Gender.Male)
-        val female = GeneratorPreferences(gender = Gender.Female)
+        val male = GeneratorPreferences(gender = Gender.Male, country = Country.France)
+        val female = GeneratorPreferences(gender = Gender.Female, country = Country.France)
+        val names = countryNames(Country.France)
         repeat(50) {
-            assertTrue(provider.randomName(male) in RandomData.maleFirstNames)
-            assertTrue(provider.randomName(female) in RandomData.femaleFirstNames)
-            assertTrue(provider.randomName() in RandomData.firstNames)
+            assertTrue(provider.randomName(male) in names.maleFirstNames)
+            assertTrue(provider.randomName(female) in names.femaleFirstNames)
+            assertTrue(provider.randomName() in names.firstNames)
         }
+    }
+
+    @Test
+    fun `country preference drives generated names`() {
+        val japanese = GeneratorPreferences(country = Country.Japan)
+        val names = countryNames(Country.Japan)
+        repeat(20) {
+            assertTrue(provider.randomName(japanese) in names.firstNames)
+            assertTrue(provider.randomSurname(japanese) in names.surnames)
+        }
+    }
+
+    @Test
+    fun `every country provides non-empty name lists`() {
+        Country.entries.forEach { country ->
+            val names = countryNames(country)
+            assertTrue(country.name, names.maleFirstNames.isNotEmpty())
+            assertTrue(country.name, names.femaleFirstNames.isNotEmpty())
+            assertTrue(country.name, names.surnames.isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `card shape defaults and decor shape fallback are stable`() {
+        assertEquals(IdentityCardShape.RoundedSquare, IdentityCardShape.cardShape(null))
+        assertEquals(IdentityCardShape.Heart, IdentityCardShape.cardShape("Heart"))
+        val fallback = IdentityCardShape.decorShape(null, 42L)
+        assertEquals(fallback, IdentityCardShape.decorShape(null, 42L))
+        assertTrue(fallback != IdentityCardShape.RoundedSquare && fallback != IdentityCardShape.Circle)
     }
 
     @Test
@@ -59,11 +90,15 @@ class RandomIdentityProviderTest {
         )
         repeat(20) {
             val values = with(provider) { (null as IdentityValues?).randomizeAll(preferences) }
-            assertTrue(values.name in RandomData.femaleFirstNames)
+            val names = countryNames(Country.France)
+            assertTrue(values.name in names.femaleFirstNames)
+            assertTrue(values.surname in names.surnames)
             assertTrue(values.email!!.startsWith(values.name!!.lowercase()))
             assertEquals(Country.France.displayName, values.address?.country)
             assertTrue(values.phone!!.startsWith("+33"))
             assertTrue(values.color!!.startsWith("#"))
+            assertTrue(values.colorSecondary!!.startsWith("#"))
+            assertTrue(values.decorShape in IdentityCardShape.decorShapes.map { it.name })
         }
     }
 

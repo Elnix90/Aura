@@ -35,7 +35,7 @@ import org.elnix.aura.database.entities.SurnameEntity
         IdentityEntity::class,
         SettingEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 public abstract class AppDatabase : RoomDatabase() {

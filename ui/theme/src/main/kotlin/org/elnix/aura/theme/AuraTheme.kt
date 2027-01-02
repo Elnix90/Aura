@@ -44,16 +44,21 @@ private fun systemColorScheme(): ColorScheme {
 
 @Composable
 fun rememberCurrentColorScheme(): ColorScheme {
+    val context = LocalContext.current
     val defaultTheme by ColorModesSettingsStore.theme.asState()
+    val dynamicColors by ColorModesSettingsStore.dynamicColors.asState()
     val systemScheme = systemColorScheme()
+    val canUseDynamic = dynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     return remember(
         defaultTheme,
         systemScheme,
+        canUseDynamic,
+        context,
     ) {
         when (defaultTheme) {
-            Theme.Light -> LightDragonColorScheme
-            Theme.Dark -> DarkDragonColorScheme
+            Theme.Light -> if (canUseDynamic) dynamicLightColorScheme(context) else LightDragonColorScheme
+            Theme.Dark -> if (canUseDynamic) dynamicDarkColorScheme(context) else DarkDragonColorScheme
             Theme.Amoled -> AmoledDragonColorScheme
             Theme.System -> systemScheme
         }

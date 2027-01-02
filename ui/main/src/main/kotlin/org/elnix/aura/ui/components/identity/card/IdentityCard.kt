@@ -23,12 +23,10 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.retain.retain
@@ -52,6 +50,7 @@ import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import org.elnix.aura.database.entities.AddressEntity
 import org.elnix.aura.database.models.Identity
+import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ui.base.compositionlocals.LocalCardColorLerpAmount
@@ -112,18 +111,39 @@ fun IdentityCard(
     val defaultContainerColor = CardDefaults.cardColors().containerColor
     val colorScheme = MaterialTheme.colorScheme
 
+    fun parseColor(value: String?): Color? = try {
+        value?.toColor()
+    } catch (_: Exception) {
+        null
+    }
+
     val backgroundColor = retain(identity.entity.color, linearInterpolationForCardsColor) {
-        try {
-            val idColor: Color = identity.entity.color?.toColor() ?: return@retain null
-            lerp(idColor, defaultContainerColor, linearInterpolationForCardsColor)
-        } catch (_: Exception) {
-            null
+        parseColor(identity.entity.color)?.let {
+            lerp(it, defaultContainerColor, linearInterpolationForCardsColor)
+        }
+    }
+    val secondaryColor = retain(identity.entity.colorSecondary, linearInterpolationForCardsColor) {
+        parseColor(identity.entity.colorSecondary)?.let {
+            lerp(it, defaultContainerColor, linearInterpolationForCardsColor)
         }
     }
 
     val baseContainerColor = backgroundColor ?: colorScheme.surfaceContainerHigh
     val contentColor = contentColorFor(baseContainerColor).let {
         if (it == Color.Unspecified) colorScheme.onSurface else it
+    }
+    val gradientColors = if (secondaryColor != null) {
+        listOf(
+            baseContainerColor,
+            lerp(baseContainerColor, secondaryColor, 0.5f),
+            secondaryColor
+        )
+    } else {
+        listOf(
+            baseContainerColor,
+            lerp(baseContainerColor, colorScheme.secondaryContainer, 0.55f),
+            lerp(baseContainerColor, colorScheme.primaryContainer, 0.85f)
+        )
     }
 
     val motion = rememberInfiniteTransition(label = "identityCardMotion")
@@ -152,10 +172,9 @@ fun IdentityCard(
         label = "identityCardDrift"
     )
 
-    val cardShape = MaterialShapes.Cookie12Sided.toShape()
-    val blobShape = MaterialShapes.SoftBurst.toShape()
-    val badgeShape = MaterialShapes.Clover4Leaf.toShape()
-    val pillShape = MaterialShapes.Pill.toShape()
+    val cardShape = IdentityCardShape.cardShape(identity.entity.cardShape).resolveShape()
+    val decorShape = IdentityCardShape.decorShape(identity.entity.decorShape, identity.entity.id).resolveShape()
+    val labelShape = MaterialTheme.shapes.small
 
     Card(
         modifier = modifier
@@ -175,13 +194,7 @@ fun IdentityCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            baseContainerColor,
-                            lerp(baseContainerColor, colorScheme.secondaryContainer, 0.55f),
-                            lerp(baseContainerColor, colorScheme.primaryContainer, 0.85f)
-                        )
-                    )
+                    Brush.linearGradient(colors = gradientColors)
                 )
         ) {
             Box(
@@ -195,7 +208,7 @@ fun IdentityCard(
                         scaleY = pulse
                         translationY = drift
                     }
-                    .background(colorScheme.tertiary.copy(alpha = 0.28f), blobShape)
+                    .background(colorScheme.tertiary.copy(alpha = 0.28f), decorShape)
             )
             Box(
                 modifier = Modifier
@@ -208,7 +221,7 @@ fun IdentityCard(
                         scaleY = pulse
                         translationY = -drift
                     }
-                    .background(colorScheme.primary.copy(alpha = 0.22f), blobShape)
+                    .background(colorScheme.primary.copy(alpha = 0.22f), decorShape)
             )
 
             Column(
@@ -230,7 +243,7 @@ fun IdentityCard(
                                 scaleX = pulse
                                 scaleY = pulse
                             }
-                            .background(colorScheme.primaryContainer, badgeShape)
+                            .background(colorScheme.primaryContainer, decorShape)
                     ) {
                         Text(
                             text = identityInitials(identity),
@@ -249,7 +262,7 @@ fun IdentityCard(
                         identity.entity.label?.let { label ->
                             Spacer(6.dp)
                             Surface(
-                                shape = pillShape,
+                                shape = labelShape,
                                 color = colorScheme.primary.copy(alpha = 0.9f),
                                 contentColor = colorScheme.onPrimary
                             ) {
@@ -276,7 +289,7 @@ fun IdentityCard(
                         text = email,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
-                        pillShape = pillShape
+                        pillShape = labelShape
                     )
                 }
 
@@ -287,18 +300,18 @@ fun IdentityCard(
                         text = phone,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
-                        pillShape = pillShape
+                        pillShape = labelShape
                     )
                 }
 
                 identity.birthdate?.birthdate?.let { birthdate ->
                     Spacer(8.dp)
                     IdentityCardLine(
-                        icon = R.drawable.schedule,
+                        icon = R.drawable.cake,
                         text = birthdate,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
-                        pillShape = pillShape
+                        pillShape = labelShape
                     )
                 }
 
@@ -311,7 +324,7 @@ fun IdentityCard(
                             text = summary,
                             contentColor = contentColor,
                             iconBackground = colorScheme.surface.copy(alpha = 0.55f),
-                            pillShape = pillShape
+                            pillShape = labelShape
                         )
                     }
                 }

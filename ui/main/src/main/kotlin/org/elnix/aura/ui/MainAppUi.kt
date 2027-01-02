@@ -29,7 +29,6 @@ import org.elnix.aura.ui.base.animation.horizontalMetadata
 import org.elnix.aura.ui.base.animation.verticalMetadata
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.base.compositionlocals.ProvideGlobalCompositionLocals
-import org.elnix.aura.ui.helpers.FpsCounterGraph
 import org.elnix.aura.ui.helpers.LauncherSnackbarHost
 import org.elnix.aura.ui.settings.customization.AppearanceTab
 import org.elnix.aura.ui.settings.customization.BehaviorTab
@@ -78,7 +77,6 @@ fun MainAppUi(
             LocalNavigator provides navigator
         ) {
             Scaffold(
-                topBar = { FpsCounterGraph() },
                 snackbarHost = { LauncherSnackbarHost() },
                 contentWindowInsets = WindowInsets(),
                 containerColor = MaterialTheme.colorScheme.background
