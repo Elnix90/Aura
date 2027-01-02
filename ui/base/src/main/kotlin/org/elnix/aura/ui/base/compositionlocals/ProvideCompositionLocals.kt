@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.composition.LocalUseCustomColorChannels
 import org.elnix.aura.settings.stores.map.ColorModesSettingsStore
-import org.elnix.aura.settings.stores.map.UiSettingsStore
 
 /**
  * Main Composition local provider, I just for everything I can here to avoid having to import them everywhere
@@ -15,11 +14,9 @@ import org.elnix.aura.settings.stores.map.UiSettingsStore
 @Composable
 fun ProvideGlobalCompositionLocals(content: @Composable () -> Unit) {
     val useCustomColorChannels by ColorModesSettingsStore.useCustomColorChannels.asState()
-    val linearInterpolationForCardsColor by UiSettingsStore.linearInterpolationForCardsColor.asState()
 
     CompositionLocalProvider(
         LocalUseCustomColorChannels provides useCustomColorChannels,
-        LocalCardColorLerpAmount provides linearInterpolationForCardsColor,
         content = content
     )
 }

@@ -18,10 +18,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -29,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,6 +70,8 @@ private val nonSpikyShapes: List<RoundedPolygon> = listOf(
     MaterialShapes.PixelCircle,
 )
 
+private val iconCardShape = RoundedCornerShape(16.dp)
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun IdentityIconSection(
@@ -88,6 +93,17 @@ internal fun IdentityIconSection(
             placeholder = { Text(stringResource(R.string.search_icon)) },
             singleLine = true,
             shape = MaterialTheme.shapes.extraLarge,
+            trailingIcon = {
+                IconButton(
+                    onClick = { query = "" },
+                    enabled = query.isNotEmpty(),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.close),
+                        contentDescription = stringResource(R.string.clear_search),
+                    )
+                }
+            },
             colors = AppObjectsColors.outlinedTextFieldColors(
                 backgroundColor = Color.Transparent,
                 onBackgroundColor = MaterialTheme.colorScheme.onSurface,
@@ -110,15 +126,11 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = selectedIcon.isNullOrBlank(),
                     label = defaultLabel,
+                    accent = MaterialTheme.colorScheme.primary,
                     onClick = { onSelect(null) },
                 ) {
                     Text(
                         text = initials,
-                        color = if (selectedIcon.isNullOrBlank()) {
-                            MaterialTheme.colorScheme.onSecondary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
                         style = MaterialTheme.typography.titleMediumEmphasized,
                     )
                 }
@@ -128,20 +140,20 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = customSelected,
                     label = customLabel,
+                    accent = MaterialTheme.colorScheme.secondary,
                     onClick = onImport,
                 ) {
                     if (customSelected) {
                         IdentityIcon(
                             icon = selectedIcon,
                             initials = "+",
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
+                            contentColor = LocalContentColor.current,
                             modifier = Modifier.size(34.dp),
                         )
                     } else {
                         Icon(
                             painter = painterResource(R.drawable.add),
                             contentDescription = customLabel,
-                            tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(28.dp),
                         )
                     }
@@ -153,16 +165,12 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = selected,
                     label = brand.name,
+                    accent = brand.color,
                     onClick = { onSelect(brand.value) },
                 ) {
                     Icon(
                         painter = painterResource(brand.resId),
                         contentDescription = brand.name,
-                        tint = if (selected) {
-                            MaterialTheme.colorScheme.onSecondary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
                         modifier = Modifier.size(30.dp),
                     )
                 }
@@ -176,6 +184,7 @@ internal fun IdentityIconSection(
 private fun IconOption(
     selected: Boolean,
     label: String,
+    accent: Color,
     onClick: () -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -183,11 +192,14 @@ private fun IconOption(
     val selectedPolygon = remember(selected) {
         if (selected) nonSpikyShapes.random() else null
     }
-    val shape: Shape = selectedPolygon?.toShape() ?: CircleShape
+    val shape: Shape = selectedPolygon?.toShape() ?: iconCardShape
     val selectedColor = remember(selected) {
-        if (selected) listOf(colorScheme.secondary, colorScheme.tertiary).random() else colorScheme.surfaceContainerHigh
+        if (selected) listOf(colorScheme.secondary, colorScheme.tertiary).random() else Color.Transparent
     }
-    val background by animateColorAsState(selectedColor)
+    val background by animateColorAsState(
+        if (selected) selectedColor else accent.copy(alpha = 0.16f)
+    )
+    val contentColor = if (selected) contentColorFor(selectedColor) else accent
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -202,13 +214,7 @@ private fun IconOption(
                 .background(background)
                 .clickable(onClick = onClick),
         ) {
-            if (selected) {
-                androidx.compose.runtime.CompositionLocalProvider(
-                    androidx.compose.material3.LocalContentColor provides contentColorFor(background),
-                ) {
-                    content()
-                }
-            } else {
+            CompositionLocalProvider(LocalContentColor provides contentColor) {
                 content()
             }
         }

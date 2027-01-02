@@ -102,3 +102,7 @@ tasks.register<Copy>("copyChangelogsToAssets") {
     into(file("src/main/assets/changelogs"))
     include("*.txt")
 }
+
+tasks.named("preBuild") {
+    dependsOn("copyChangelogsToAssets")
+}

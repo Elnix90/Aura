@@ -1,0 +1,15 @@
+1.1.1
+2027-01-02
+[NEW]
+* Identity cards can now be customized with two-color gradients, card shapes and decoration shapes
+* Generated names now match the configured country
+[IMPROVED]
+* Identity editor has a cleaner layout with inline address below notes and appearance settings at the bottom
+* Appearance settings now include primary/secondary colors and shape pickers
+* Settings use shared components with a unified group and a scrollable country picker
+* Language selection always uses the in-app picker
+* Birthdate field now uses a cake icon
+[FIXED]
+* Dynamic colors now work in Light, Dark and System themes
+* Removed unused FPS, kill launcher and force language settings
+* Existing identities are preserved when upgrading the database

@@ -127,6 +127,7 @@
     <string name="no_identities_title">No identities yet</string>
     <string name="no_identities_description">Tap the button below to create your first disposable identity.</string>
     <string name="create_new_identity">Create new identity</string>
+    <string name="create_identity">Create identity</string>
     <string name="edit_identity">Edit identity</string>
     <string name="identity_label">Label</string>
     <string name="identity_email">Email</string>
@@ -157,7 +158,7 @@
     <string name="no_address_found">No street found nearby. Try a larger radius.</string>
     <string name="location_unavailable">Could not determine your current location.</string>
     <string name="address_service_unreachable">Could not reach the address service. Check your connection.</string>
-    <string name="address_generated">Address filled from the map</string>
+    <string name="address_generated">Address filled from the map · %1$s away</string>
     <string name="pick_a_date">Pick a date</string>
     <string name="address_radius_desc">How far the random nearby address lookup will check</string>
     <string name="notes">Notes</string>
@@ -170,7 +171,6 @@
     <string name="identity_secondary_color">Secondary color</string>
     <string name="identity_card_shape">Card shape</string>
     <string name="identity_decor_shape">Decoration shape</string>
-    <string name="linear_interpolation_for_card_colors">Linear interpolation for the card colors</string>
     <string name="device_info">Device info</string>
     <!--  ─────────────  Welcome / generator preferences  ─────────────  -->
     <string name="identity_generator">Identity generator</string>
@@ -202,6 +202,7 @@
     <string name="icon_default">Default</string>
     <string name="icon_custom">Custom</string>
     <string name="search_icon">Search icon</string>
+    <string name="clear_search">Clear search</string>
     <string name="selected_count">%1$d selected</string>
     <string name="identities_delete_title">Delete identities</string>
     <string name="identities_delete_message">Are you sure you want to delete the selected identities? Values that are not reused by other identities will also be removed.</string>

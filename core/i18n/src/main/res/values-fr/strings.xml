@@ -123,6 +123,7 @@
     <string name="no_identities_title">Aucune identité pour l’instant</string>
     <string name="no_identities_description">Appuyez sur le bouton ci-dessous pour créer votre première identité jetable.</string>
     <string name="create_new_identity">Créer une nouvelle identité</string>
+    <string name="create_identity">Créer une identité</string>
     <string name="edit_identity">Modifier l’identité</string>
     <string name="identity_label">Étiquette</string>
     <string name="identity_email">E-mail</string>
@@ -153,7 +154,7 @@
     <string name="no_address_found">Aucune rue trouvée à proximité. Essayez un rayon plus grand.</string>
     <string name="location_unavailable">Impossible de déterminer votre position actuelle.</string>
     <string name="address_service_unreachable">Impossible de joindre le service d’adresses. Vérifiez votre connexion.</string>
-    <string name="address_generated">Adresse remplie depuis la carte</string>
+    <string name="address_generated">Adresse remplie depuis la carte · à %1$s</string>
     <string name="pick_a_date">Choisir une date</string>
     <string name="address_radius_desc">Distance maximale de recherche pour une adresse aléatoire à proximité</string>
     <string name="notes">Notes</string>
@@ -166,7 +167,6 @@
     <string name="identity_secondary_color">Couleur secondaire</string>
     <string name="identity_card_shape">Forme de la carte</string>
     <string name="identity_decor_shape">Forme des décorations</string>
-    <string name="linear_interpolation_for_card_colors">Interpolation linéaire pour les couleurs de carte</string>
     <string name="device_info">Informations sur l’appareil</string>
     <string name="identity_generator">Générateur d’identités</string>
     <string name="generator_gender">Genre</string>
@@ -196,6 +196,7 @@
     <string name="icon_default">Par défaut</string>
     <string name="icon_custom">Personnalisée</string>
     <string name="search_icon">Rechercher une icône</string>
+    <string name="clear_search">Effacer la recherche</string>
     <string name="selected_count">%1$d sélectionnée(s)</string>
     <string name="identities_delete_title">Supprimer les identités</string>
     <string name="identities_delete_message">Voulez-vous vraiment supprimer les identités sélectionnées ? Les valeurs qui ne sont pas réutilisées par d’autres identités seront également supprimées.</string>

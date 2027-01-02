@@ -42,7 +42,6 @@ import org.elnix.aura.enumsui.toggle.Theme
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.settings.stores.map.ColorModesSettingsStore
-import org.elnix.aura.settings.stores.map.UiSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.components.identity.card.IdentityCard
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
@@ -151,9 +150,6 @@ fun AppearanceTab(
         }
 
         DragonSettingsGroup(R.string.main_screen) {
-            Setting(UiSettingsStore.linearInterpolationForCardsColor)
-
-            Spacer(20.dp)
             if (identities.isNotEmpty()) {
                 IdentityCard(
                     identities.first(),

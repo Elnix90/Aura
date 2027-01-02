@@ -1,5 +1,6 @@
 package org.elnix.aura.ui.components.identity
 
+import org.elnix.aura.ui.components.identity.address.formatNearbyDistance
 import org.elnix.aura.ui.components.identity.date.formatBirthdate
 import org.elnix.aura.ui.components.identity.icon.brandIconFor
 import org.elnix.aura.ui.components.identity.icon.brandIcons
@@ -17,6 +18,13 @@ class IdentityHelpersTest {
         assertTrue(formatted.contains("2006"))
         assertTrue(formatted.contains("décembre", ignoreCase = true))
         assertNull(formatBirthdate("not-a-date", Locale.FRENCH))
+    }
+
+    @Test
+    fun nearbyDistanceUsesMetersThenKilometers() {
+        assertEquals("850 m", formatNearbyDistance(850.0, Locale.US))
+        assertEquals("1.5 km", formatNearbyDistance(1500.0, Locale.US))
+        assertEquals("1,5 km", formatNearbyDistance(1500.0, Locale.FRENCH))
     }
 
     @Test
