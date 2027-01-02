@@ -42,7 +42,7 @@
     <string name="deselect_all">모두 선택 해제</string>
 
     <!--  ─────────────  Lock Settings  ─────────────  -->
-    <string name="lock_settings_description">보안 방법으로 런처 설정을 보호</string>
+    <string name="lock_settings_description">보안 방법으로 Aura 설정을 보호</string>
     <string name="lock_method">잠금 방법</string>
     <string name="lock_none">없음</string>
     <string name="lock_pin">PIN 코드</string>
@@ -54,7 +54,7 @@
     <string name="pin_set_success">PIN이 성공적으로 설정됨</string>
     <string name="wrong_pin">잘못된 PIN</string>
     <string name="unlock_settings">설정 잠금 해제</string>
-    <string name="biometric_prompt_title">Dragon 설정 잠금 해제</string>
+    <string name="biometric_prompt_title">Aura 설정 잠금 해제</string>
     <string name="biometric_prompt_subtitle">설정에 액세스하려면 인증하세요</string>
     <string name="device_credentials_not_available">잠금 화면이 설정되지 않았습니다</string>
     <string name="authentication_failed">인증 실패</string>

@@ -56,7 +56,7 @@ jobs:
 
       - name: Rename APK
         run: |
-          NAME="DragonLauncher-${{ env.VERSION }}.apk"
+          NAME="Aura-${{ env.VERSION }}.apk"
           mv app/build/outputs/apk/release/app-release.apk "$NAME"
 
           MAPPING="Mappings-${{ env.VERSION }}.txt"
@@ -82,6 +82,6 @@ jobs:
             ${{ steps.changelog.outputs.changelog }}
 
             ## ⚠️ Play Protect Warning
-            Due to Android restrictions, disable Play Protect during installation to avoid Dragon being blocked.
+            Due to Android restrictions, disable Play Protect during installation to avoid Aura being blocked.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

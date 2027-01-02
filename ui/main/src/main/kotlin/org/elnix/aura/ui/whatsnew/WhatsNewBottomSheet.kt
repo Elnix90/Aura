@@ -72,9 +72,9 @@ fun WhatsNewBottomSheet() {
                 val matchResult = updateRegex.find(update.versionName)
 
                 val link = if (matchResult != null) {
-                    "https://github.com/Elnix90/Dragon-Launcher/releases/tag/v${matchResult.value}"
+                    "https://github.com/Elnix90/Aura/releases/tag/v${matchResult.value}"
                 } else {
-                    "https://github.com/Elnix90/Dragon-Launcher/releases/latest"
+                    "https://github.com/Elnix90/Aura/releases/latest"
                 }
 
                 UpdateCard(

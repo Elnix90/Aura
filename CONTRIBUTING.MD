@@ -1,4 +1,4 @@
-# Contribute to Dragon Launcher
+# Contribute to Aura
 
 ## Issues:
 

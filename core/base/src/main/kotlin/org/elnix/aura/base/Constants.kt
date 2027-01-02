@@ -14,6 +14,6 @@ public object Constants {
         public const val GITHUB_REPO_ISSUES_LINK: String = "$GITHUB_REPO_LINK/issues/new"
         public const val DISCORD_INVITE_LINK: String = "https://discord.gg/6UyuP8EBWS"
         public const val MAILTO_LINK: String = "mailto:elnix91@proton.me"
-        public const val WEBLATE_LINK: String = "https://hosted.weblate.org/engage/dragon-launcher/"
+        public const val WEBLATE_LINK: String = "https://hosted.weblate.org/engage/aura/"
     }
 }

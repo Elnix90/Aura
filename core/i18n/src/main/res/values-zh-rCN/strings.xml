@@ -46,7 +46,7 @@
 
     <string name="expanded_chevron_indicator">展开状态折叠箭头指示</string>
     <string name="deselect_all">取消全选</string>
-    <string name="lock_settings_description">通过安全验证方法保护您的启动器设置</string>
+    <string name="lock_settings_description">通过安全验证方法保护您的 Aura 设置</string>
     <string name="lock_method">锁定方式</string>
     <string name="lock_none">无密码</string>
     <string name="lock_pin">PIN 密码控制</string>
@@ -58,12 +58,12 @@
     <string name="pin_set_success">PIN 码设置成功</string>
     <string name="wrong_pin">PIN 码错误</string>
     <string name="unlock_settings">解锁设置页面</string>
-    <string name="biometric_prompt_title">解锁 Dragon 启动器设置</string>
+    <string name="biometric_prompt_title">解锁 Aura 设置</string>
     <string name="biometric_prompt_subtitle">请验证身份以进入设置</string>
     <string name="device_credentials_not_available">设备未设置任何锁屏密码</string>
     <string name="authentication_failed">身份验证失败</string>
     <string name="authentication_error">身份验证出错: %s</string>
-    <string name="keep_screen_on_desc">当 Dragon 处于前台焦点状态时，保持屏幕一直常亮，阻止系统因无操作超时自动黑屏锁定</string>
+    <string name="keep_screen_on_desc">当 Aura 处于前台焦点状态时，保持屏幕一直常亮，阻止系统因无操作超时自动黑屏锁定</string>
     <string name="logs">日志记录</string>
     <string name="activate_debug_mode">开启调试模式</string>
     <string name="activate_debug_mode_desc">在整个应用中解锁各项高级调试菜单和功能</string>
@@ -91,5 +91,5 @@
     <string name="ui_flow_and_debug">界面视流控制逻辑与开发者高度调试</string>
     <string name="risky">前方高能高危！不建议盲目倒腾</string>
     <string name="pin_code_warning_titls">极重要安全警告：存在潜在的全盘数据付诸东流风险</string>
-    <string name="pin_code_warning_desc">请务必将设定的 PIN 密码烂熟于心！一旦不慎遗忘，没有任何找回机制，届时您将别无选择，只能被迫移步前往安卓系统应用信息详情菜单中，将该启动器的所有底层AppData和设置全盘抹除清空，方可重新进入桌面</string>
+    <string name="pin_code_warning_desc">请务必将设定的 PIN 密码烂熟于心！一旦不慎遗忘，没有任何找回机制，届时您将别无选择，只能被迫移步前往安卓系统应用信息详情菜单中，将该应用的所有底层数据和设置全部清除，方可重新使用</string>
 </resources>
