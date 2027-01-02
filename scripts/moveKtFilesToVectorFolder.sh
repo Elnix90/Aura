@@ -2,7 +2,7 @@
 
 # Define source and target directories
 source_dir="/home/elnix/svg"
-target_dir="/home/elnix/StudioProjects/Dragon-launcher-Horizons/ui/main/src/main/kotlin/org/elnix/dragonlauncher/ui/svg/vectors"
+target_dir="/home/elnix/StudioProjects/Aura/ui/main/src/main/kotlin/org/elnix/aura/ui/svg/vectors"
 
 # Check if target directory exists; if not, ask user
 if [ ! -d "$target_dir" ]; then

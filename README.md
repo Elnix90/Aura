@@ -29,8 +29,8 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25-green.svg?style=for-the-badge&logo=shield&logoColor=white)]()
 ---
 
-[//]: # ([<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">]&#40;https://f-droid.org/en/packages/org.elnix.dragonlauncher/&#41;)
-[//]: # ([<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">]&#40;https://apt.izzysoft.de/fdroid/index/apk/org.elnix.dragonlauncher&#41;)
+[//]: # ([<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">]&#40;https://f-droid.org/en/packages/org.elnix.aura/&#41;)
+[//]: # ([<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">]&#40;https://apt.izzysoft.de/fdroid/index/apk/org.elnix.aura&#41;)
 ---
 [<img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt='Get it on GitHub' height="80">](https://github.com/Elnix90/Aura/releases/latest)
 

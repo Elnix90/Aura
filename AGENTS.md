@@ -13,7 +13,7 @@ Material 3 Expressive styling, single-activity, edge-to-edge.
 - UI components shared across Elnix's apps live in
   https://github.com/Elnix90/Shared-library and are consumed from Maven Central as
   `io.github.elnix90.shared:shared-ui`.
-- Local clones used while developing: `~/Aura`, `~/Shared-library`, `~/Dragon-Launcher`.
+- Local clones used while developing: `~/Aura`, `~/Shared-library`.
 
 ## Module layout
 
@@ -72,10 +72,10 @@ mise exec -- ./gradlew <task>   # any other Gradle task
    `.github/scripts/read-changelog.sh` (latest numeric fastlane file) for the release body and creates
    the GitHub Release. Previous releases have both `vX.Y.Z` and `X.Y.Z` tags on the release commit
    because the release action uses the plain version name.
-5. Release workflow quirks: output files are still named `DragonLauncher-<version>.apk` and the release
-   body still warns about "Dragon" / Play Protect (legacy naming from a sister app). Leave those alone
-   unless asked. Signing is read from `.env` locally; in CI it comes from `KEYSTORE_FILE_B64`,
-   `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets. Never commit `.env`.
+5. Release assets are named `Aura-<version>.apk` and `Mappings-<version>.txt`; the release body includes
+   the Play Protect warning. Signing is read from `.env` locally; in CI it comes from
+   `KEYSTORE_FILE_B64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets. Never commit
+   `.env`.
 
 ### Validation before commit / PR
 

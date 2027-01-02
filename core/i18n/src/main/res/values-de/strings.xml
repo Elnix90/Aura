@@ -44,7 +44,7 @@
     <!--  ─────────────  Wellbeing: Reminder Mode  ─────────────  -->
     <!--  Popup Display Options  -->
     <!--  Popup Display Labels  -->
-    <!--  ─────────────  Wellbeing: Return to Launcher  ─────────────  -->
+    <!--  ─────────────  Wellbeing: Return to App  ─────────────  -->
     <!--  ─────────────  Appearance ?  ─────────────  -->
 
     <string name="dynamic_colors">Dynamische Farben</string>
@@ -56,7 +56,7 @@
     <string name="deselect_all">Alle abwählen</string>
     <!--  ─────────────  Shortcuts Settings  ─────────────  -->
     <!--  ─────────────  Lock Settings  ─────────────  -->
-    <string name="lock_settings_description">Schützen Sie Ihre Launcher-Einstellungen mit einer Sicherheitsmethode</string>
+    <string name="lock_settings_description">Schützen Sie Ihre Aura-Einstellungen mit einer Sicherheitsmethode</string>
     <string name="lock_method">Sperrmethode</string>
     <string name="lock_none">Keine</string>
     <string name="lock_pin">PIN-Code</string>
@@ -68,7 +68,7 @@
     <string name="pin_set_success">PIN erfolgreich gesetzt</string>
     <string name="wrong_pin">Falscher PIN</string>
     <string name="unlock_settings">Einstellungen entsperren</string>
-    <string name="biometric_prompt_title">Dragon-Einstellungen entsperren</string>
+    <string name="biometric_prompt_title">Aura-Einstellungen entsperren</string>
     <string name="biometric_prompt_subtitle">Authentifizieren Sie sich, um auf die Einstellungen zuzugreifen</string>
     <string name="device_credentials_not_available">Kein Sperrbildschirm eingerichtet</string>
     <string name="authentication_failed">Authentifizierung fehlgeschlagen</string>
@@ -76,7 +76,7 @@
     <!--  ─────────────  Drawer Workspace Selection  ─────────────  -->
     <!--  ─────────────  Pinned Shortcuts  ─────────────  -->
     <!--  ─────────────  Recently Used Apps  ─────────────  -->
-    <string name="keep_screen_on_desc">Schalten Sie den Bildschirm nicht aus und sperren Sie ihn nicht, sondern lassen Sie ihn immer eingeschaltet, wenn Dragon fokussiert ist</string>
+    <string name="keep_screen_on_desc">Schalten Sie den Bildschirm nicht aus und sperren Sie ihn nicht, sondern lassen Sie ihn immer eingeschaltet, wenn Aura fokussiert ist</string>
     <string name="logs">Protokolle</string>
     <string name="activate_debug_mode">Aktivieren Sie den Debug-Modus</string>
     <string name="activate_debug_mode_desc">Aktivieren Sie Debugfunktionen in der gesamten App</string>

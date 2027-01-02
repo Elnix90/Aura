@@ -1,11 +1,11 @@
-# How to Enable Debug Mode in Dragon Launcher
+# How to Enable Debug Mode in Aura
 
-Dragon Launcher includes a hidden **Debug Mode** for advanced users and testers.  
+Aura includes a hidden **Debug Mode** for advanced users and testers.
 Follow the steps below to enable it.
 
 ## Steps to Enable Debug Mode
 
-1. Open **Dragon Launcher**.
+1. Open **Aura**.
 2. Go to the **Settings** screen.
 3. Scroll down to the **About** section.
 4. Locate the **Version** label (the text showing the current app version, for example `2.5.3`).

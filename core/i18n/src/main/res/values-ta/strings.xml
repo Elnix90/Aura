@@ -46,7 +46,7 @@
 
     <string name="expanded_chevron_indicator">விரிவாக்கப்பட்ட செவ்ரான் காட்டி</string>
     <string name="deselect_all">அனைத்தையும் தேர்வுநீக்கவும்</string>
-    <string name="lock_settings_description">பாதுகாப்பு முறை மூலம் உங்கள் துவக்கி அமைப்புகளைப் பாதுகாக்கவும்</string>
+    <string name="lock_settings_description">பாதுகாப்பு முறை மூலம் உங்கள் Aura அமைப்புகளைப் பாதுகாக்கவும்</string>
     <string name="lock_method">பூட்டு முறை</string>
     <string name="lock_none">எதுவுமில்லை</string>
     <string name="lock_pin">பின் குறியீடு</string>
@@ -58,12 +58,12 @@
     <string name="pin_set_success">பின் வெற்றிகரமாக அமைக்கப்பட்டது</string>
     <string name="wrong_pin">தவறான பின்</string>
     <string name="unlock_settings">அமைப்புகளைத் திறக்கவும்</string>
-    <string name="biometric_prompt_title">டிராகன் அமைப்புகளைத் திறக்கவும்</string>
+    <string name="biometric_prompt_title">Aura அமைப்புகளைத் திறக்கவும்</string>
     <string name="biometric_prompt_subtitle">அணுகல் அமைப்புகளை அங்கீகரிக்கவும்</string>
     <string name="device_credentials_not_available">சாதன பூட்டுத் திரை அமைக்கப்படவில்லை</string>
     <string name="authentication_failed">ஏற்பு தோல்வியடைந்தது</string>
     <string name="authentication_error">அங்கீகார பிழை: %s</string>
-    <string name="keep_screen_on_desc">திரையை ஆஃப் செய்து பூட்ட வேண்டாம், டிராகன் கவனம் செய்யப்பட்டிருக்கும் போது அதை எப்போதும் இயக்கத்தில் வைத்திருங்கள்</string>
+    <string name="keep_screen_on_desc">திரையை ஆஃப் செய்து பூட்ட வேண்டாம், Aura கவனம் செய்யப்பட்டிருக்கும் போது அதை எப்போதும் இயக்கத்தில் வைத்திருங்கள்</string>
     <string name="logs">பதிவுகள்</string>
     <string name="activate_debug_mode">பிழைத்திருத்த பயன்முறையை இயக்கவும்</string>
     <string name="activate_debug_mode_desc">பயன்பாடு முழுவதும் பிழைத்திருத்த அம்சங்களை இயக்கவும்</string>
