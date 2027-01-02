@@ -4,32 +4,18 @@ import android.app.LocaleConfig
 import android.app.LocaleManager
 import android.os.Build
 import android.os.LocaleList
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.shapes
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import io.github.elnix90.shared.ui.base.components.Spacer
-import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
 import java.util.Locale
@@ -71,8 +57,7 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
                             )
                         )
                     }
-                }
-                    .sortedBy { it.name }
+                }.sortedBy { it.name }
             } else {
                 null
             }
@@ -81,80 +66,39 @@ fun LocalePickerSheet(onDismissRequest: () -> Unit) {
         }
     }
 
-    val supportedLocalesSize = supportedLocaleList?.size ?: 0
-
-    DragonModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        skipPartiallyExpanded = true
-    ) {
-        if (supportedLocaleList != null) {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-                contentPadding = PaddingValues(bottom = 60.dp),
-                modifier = Modifier.heightIn(max = 600.dp).clip(shapes.large),
-            ) {
-                item {
-                    SegmentedListItem(
-                        onClick = {
-                            scope
-                                .launch {
-                                    if (Build.VERSION.SDK_INT >= 33) {
-                                        ctx
-                                            .getSystemService(LocaleManager::class.java)
-                                            .applicationLocales = LocaleList()
-                                    }
-                                }
-                                .invokeOnCompletion { onDismissRequest() }
-                        },
-                        selected = currentLocales.isEmpty,
-                        colors = listItemColors(),
-                        shapes = segmentedListItemShapes(0, 1),
-                        content = { Text(stringResource(R.string.system_default)) },
-                        trailingContent = {
-                            if (currentLocales.isEmpty)
-                                Icon(
-                                    painter = painterResource(R.drawable.check_circle),
-                                    contentDescription = null,
-                                )
-                        },
-                    )
-                }
-
-                item { Spacer(12.dp) }
-
-                itemsIndexed(
-                    items = supportedLocaleList,
-                    key = { _: Int, it: AppLocale -> it.name },
-                ) { index, item ->
-                    val selected = !currentLocales.isEmpty && item.locale == currentLocales.get(0)
-
-                    SegmentedListItem(
-                        onClick = {
-                            scope
-                                .launch {
-                                    if (Build.VERSION.SDK_INT >= 33) {
-                                        ctx
-                                            .getSystemService(LocaleManager::class.java)
-                                            .applicationLocales = LocaleList(item.locale)
-                                    }
-                                }
-                                .invokeOnCompletion { onDismissRequest() }
-                        },
-                        selected = selected,
-                        content = { Text(item.name) },
-                        trailingContent = {
-                            if (selected)
-                                Icon(
-                                    painter = painterResource(R.drawable.check_circle),
-                                    contentDescription = null,
-                                )
-                        },
-                        shapes = segmentedListItemShapes(index, supportedLocalesSize),
-                        colors = listItemColors(),
-                    )
-                }
+    val systemDefaultLabel = stringResource(R.string.system_default)
+    val sections = remember(supportedLocaleList, currentLocales, systemDefaultLabel) {
+        if (supportedLocaleList == null) {
+            emptyList()
+        } else {
+            val defaultItem = PickerItem<Locale?>(
+                value = null,
+                label = systemDefaultLabel,
+                selected = currentLocales.isEmpty,
+                key = "default",
+            )
+            val localeItems = supportedLocaleList.map { item ->
+                PickerItem<Locale?>(
+                    value = item.locale,
+                    label = item.name,
+                    selected = !currentLocales.isEmpty && item.locale == currentLocales.get(0),
+                    key = item.locale.toLanguageTag(),
+                )
             }
+            listOf(listOf(defaultItem), localeItems)
         }
+    }
+
+    SegmentedPickerSheet(
+        sections = sections,
+        onDismissRequest = onDismissRequest,
+    ) { locale ->
+        scope.launch {
+            if (Build.VERSION.SDK_INT >= 33) {
+                ctx.getSystemService(LocaleManager::class.java).applicationLocales =
+                    if (locale == null) LocaleList() else LocaleList(locale)
+            }
+        }.invokeOnCompletion { onDismissRequest() }
     }
 }
 

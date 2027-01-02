@@ -20,6 +20,10 @@ val GoogleSansFlex = FontFamily(
     )
 )
 
+val JetBrainsMono = FontFamily(
+    Font(R.font.jetbrains_mono)
+)
+
 val Typography: Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = GoogleSansFlex,

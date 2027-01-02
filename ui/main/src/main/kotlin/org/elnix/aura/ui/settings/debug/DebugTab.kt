@@ -31,7 +31,7 @@ fun DebugTab() {
 
     SettingsScaffold(
         title = stringResource(R.string.debug),
-        helpText = "Advanced developer tools and system overrides.",
+        helpText = stringResource(R.string.debug_help),
         onReset = null,
         resetText = null
     ) {
@@ -45,7 +45,7 @@ fun DebugTab() {
             DragonButton(
                 onClick = { scope.launch { PrivateSettingsStore.lastSeenVersionCodeWhatsNew.reset() } },
             ) {
-                Text(text = "Show What's New sheet")
+                Text(text = stringResource(R.string.show_whats_new_sheet))
             }
 
             Setting(PrivateSettingsStore.hideBetaVersionWarning)
@@ -57,15 +57,15 @@ fun DebugTab() {
                     @Suppress("DIVISION_BY_ZERO")
                     5 / 0
                 },
-            ) { Text(text = "What is 5 / 0? \uD83E\uDD2F") }
+            ) { Text(stringResource(R.string.debug_divide_by_zero)) }
 
             DragonButton(
                 onClick = { LifecycleUtils.closeApp(ctx as ComponentActivity) },
-            ) { Text("Close app (gently)") }
+            ) { Text(stringResource(R.string.close_app_gently)) }
 
             DragonButton(
                 onClick = { kill(9, 9) },
-            ) { Text("☠\uFE0F Kill Process") }
+            ) { Text(stringResource(R.string.kill_process)) }
         }
 
         DragonSettingsGroup(R.string.dangerous_actions) {
@@ -77,7 +77,7 @@ fun DebugTab() {
                         onClick = { scope.launch { store.resetAll() } },
                         isCancel = true,
                     ) {
-                        Text("Reset ${store.name}")
+                        Text(stringResource(R.string.reset_store, store.name))
                     }
                 }
             }

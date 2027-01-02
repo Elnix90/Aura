@@ -1,6 +1,5 @@
 package org.elnix.aura.ui.components.identity.date
 
-import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +27,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,10 +39,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.animation.barsContentTransform
+import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
-import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -55,15 +53,16 @@ import kotlin.time.Duration.Companion.milliseconds
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BirthdateField(
+internal fun DragonGroupScope.BirthdateField(
     value: String,
     onValueChange: (String) -> Unit,
     onShuffle: () -> Unit,
 ) {
-    val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var showPicker by remember { mutableStateOf(false) }
     val description = stringResource(R.string.open)
+    val expandedLabel = stringResource(R.string.expanded)
+    val collapsedLabel = stringResource(R.string.collapsed)
 
     val rotation = remember { Animatable(0f) }
 
@@ -78,14 +77,9 @@ internal fun BirthdateField(
                 ) { value ->
 
                     val locale = LocalLocale.current.platformLocale
-                    val formattedDate = try {
-                        val date = SimpleDateFormat("yyyy-MM-dd", locale).parse(value)
-                        date?.let { DateFormat.getLongDateFormat(ctx).format(it) }
-                    } catch (_: Exception) {
-                        value
-                    }
+                    val formattedDate = formatBirthdate(value, locale)
 
-                    Text((formattedDate ?: "").ifEmpty { stringResource(R.string.pick_a_date) })
+                    Text((formattedDate ?: value).ifEmpty { stringResource(R.string.pick_a_date) })
                 }
             }
         },
@@ -123,7 +117,7 @@ internal fun BirthdateField(
                         }
                     },
                     modifier = Modifier.semantics {
-                        stateDescription = if (showPicker) "Expanded" else "Collapsed"
+                        stateDescription = if (showPicker) expandedLabel else collapsedLabel
                         contentDescription = description
                     }
                 ) {
@@ -141,7 +135,7 @@ internal fun BirthdateField(
             }
         },
         modifier = Modifier
-            .fillMaxWidth()
+            .dragonSettingGroup(padding = false)
             .padding(10.dp)
     )
 

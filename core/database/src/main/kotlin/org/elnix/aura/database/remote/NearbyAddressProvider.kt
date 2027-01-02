@@ -35,6 +35,8 @@ public sealed class NearbyAddressResult {
 
     public data object LocationUnavailable : NearbyAddressResult()
 
+    public data object LocationDisabled : NearbyAddressResult()
+
     public data object NoAddressFound : NearbyAddressResult()
 
     public data object ServiceUnreachable : NearbyAddressResult()
@@ -98,6 +100,12 @@ public class NearbyAddressProvider
 
         public suspend fun randomNearbyAddress(radiusMeters: Int): NearbyAddressResult =
             withContext(Dispatchers.IO) {
+                val locationManager = ctx.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+                    ?: return@withContext NearbyAddressResult.LocationUnavailable
+                if (!LocationManagerCompat.isLocationEnabled(locationManager)) {
+                    return@withContext NearbyAddressResult.LocationDisabled
+                }
+
                 val location = currentLocation()
                     ?: return@withContext NearbyAddressResult.LocationUnavailable
 

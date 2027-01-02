@@ -2,7 +2,9 @@ package org.elnix.aura.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -56,6 +58,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.components.BoxedIcon
@@ -87,6 +91,9 @@ import org.elnix.aura.ui.components.identity.address.RandomAddressSection
 import org.elnix.aura.ui.components.identity.common.IdentityTextField
 import org.elnix.aura.ui.components.identity.date.BirthdateField
 import org.elnix.aura.ui.components.identity.email.EmailField
+import org.elnix.aura.ui.components.identity.icon.IdentityIconSection
+import org.elnix.aura.ui.components.identity.icon.identityIconInitials
+import org.elnix.aura.ui.components.identity.icon.importCustomIcon
 import org.elnix.aura.ui.components.identity.note.NotesField
 import org.elnix.aura.ui.components.identity.phone.PhoneField
 import org.elnix.aura.ui.dialogs.ColorPickerDialog
@@ -190,16 +197,39 @@ fun IdentityEditorScreen(
     }
 
     var isLoadingNearby by remember { mutableStateOf(false) }
-    var shouldRequestPermission by remember { mutableStateOf(false) }
+    var addressErrorRes by remember { mutableStateOf<Int?>(null) }
+    var locationDisabled by remember { mutableStateOf(false) }
+
+    fun hasLocationPermission(): Boolean =
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    var locationPermissionGranted by remember { mutableStateOf(hasLocationPermission()) }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        locationPermissionGranted = hasLocationPermission()
+    }
+
     var showPrimaryColorPicker by remember { mutableStateOf(false) }
     var showSecondaryColorPicker by remember { mutableStateOf(false) }
     var showCardShapePicker by remember { mutableStateOf(false) }
     var showDecorShapePicker by remember { mutableStateOf(false) }
 
+    val pickCustomIcon = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            importCustomIcon(ctx, uri)?.let { encoded ->
+                applyEdit(editIdentity.copy(icon = encoded))
+            }
+        }
+    }
+
     @SuppressLint("LocalContextGetResourceValueCall")
     fun fetchNearbyAddress() {
         if (isLoadingNearby) return
         isLoadingNearby = true
+        addressErrorRes = null
+        locationDisabled = false
         identitiesViewModel.randomNearbyAddress { result ->
             isLoadingNearby = false
             when (result) {
@@ -215,51 +245,51 @@ fun IdentityEditorScreen(
                     )
 
                     applyEdit(editIdentity.copy(address = newAddress))
+                    addressErrorRes = null
+                    locationDisabled = false
                     ctx.showToast(ctx.getString(R.string.address_generated))
                 }
 
                 NearbyAddressResult.LocationUnavailable -> {
-                    ctx.showToast(ctx.getString(R.string.location_unavailable))
+                    addressErrorRes = R.string.location_unavailable
+                }
+
+                NearbyAddressResult.LocationDisabled -> {
+                    addressErrorRes = R.string.location_disabled
+                    locationDisabled = true
                 }
 
                 NearbyAddressResult.NoAddressFound -> {
-                    ctx.showToast(ctx.getString(R.string.no_address_found))
+                    addressErrorRes = R.string.no_address_found
                 }
 
                 NearbyAddressResult.ServiceUnreachable -> {
-                    ctx.showToast(ctx.getString(R.string.address_service_unreachable))
+                    addressErrorRes = R.string.address_service_unreachable
                 }
             }
         }
     }
 
     fun onRandomAddressClicked() {
-        val hasPermission =
-            ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        if (hasPermission) {
-            fetchNearbyAddress()
-        } else {
-            shouldRequestPermission = true
+        if (!hasLocationPermission()) {
+            locationPermissionGranted = false
+            addressErrorRes = R.string.location_permission_required
+            return
         }
+        locationPermissionGranted = true
+        fetchNearbyAddress()
     }
 
     val requestLocationPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
         if (grants.values.any { it }) {
+            locationPermissionGranted = true
+            addressErrorRes = null
             fetchNearbyAddress()
         } else {
-            ctx.showToast(ctx.getString(R.string.location_permission_required))
-        }
-    }
-
-    LaunchedEffect(shouldRequestPermission) {
-        if (shouldRequestPermission) {
-            requestLocationPermission.launch(
-                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-            )
-            shouldRequestPermission = false
+            locationPermissionGranted = false
+            addressErrorRes = R.string.location_permission_required
         }
     }
 
@@ -277,7 +307,7 @@ fun IdentityEditorScreen(
     }
 
     SettingsScaffold(
-        title = "",
+        title = stringResource(R.string.save),
         helpText = null,
         onReset = null,
         resetText = null,
@@ -285,7 +315,7 @@ fun IdentityEditorScreen(
         onBack = { leaveEditor() },
         specialSettingsTitle = {
             BaseSettingsTitle(
-                title = "",
+                title = stringResource(R.string.save),
                 onBack = { leaveEditor() },
                 moreOptions = { dismiss ->
                     listOf(
@@ -337,12 +367,12 @@ fun IdentityEditorScreen(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 2.dp)
+                    .padding(vertical = 2.dp)
                     .focusRequester(focusRequester)
             )
 
             DragonSettingsGroup(R.string.basic_infos) basicGroup@{
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     this@basicGroup.IdentityTextField(
                         value = editIdentity.name.orEmpty(),
                         onValueChange = { applyEdit(editIdentity.copy(name = it)) },
@@ -351,6 +381,7 @@ fun IdentityEditorScreen(
                         },
                         label = stringResource(R.string.identity_name),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
 
                     this@basicGroup.IdentityTextField(
@@ -361,6 +392,7 @@ fun IdentityEditorScreen(
                         },
                         label = stringResource(R.string.identity_surname),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
                 }
 
@@ -391,6 +423,17 @@ fun IdentityEditorScreen(
                 )
             }
 
+            IdentityIconSection(
+                selectedIcon = editIdentity.icon,
+                initials = identityIconInitials(
+                    editIdentity.name,
+                    editIdentity.surname,
+                    editIdentity.label,
+                ),
+                onSelect = { applyEdit(editIdentity.copy(icon = it)) },
+                onImport = { pickCustomIcon.launch("image/*") },
+            )
+
             NotesField(
                 value = editIdentity.customNoteDetail.orEmpty(),
                 onValueChange = { applyEdit(editIdentity.copy(customNoteDetail = it)) }
@@ -407,6 +450,22 @@ fun IdentityEditorScreen(
                 RandomAddressSection(
                     onGenerate = ::onRandomAddressClicked,
                     isLoading = isLoadingNearby,
+                    permissionGranted = locationPermissionGranted,
+                    message = addressErrorRes?.takeIf { locationPermissionGranted }?.let { stringResource(it) },
+                    canOpenLocationSettings = locationDisabled,
+                    onRequestPermission = {
+                        requestLocationPermission.launch(
+                            arrayOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION,
+                            )
+                        )
+                    },
+                    onOpenLocationSettings = {
+                        runCatching {
+                            ctx.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                        }
+                    },
                 )
 
                 IdentityTextField(
@@ -424,13 +483,14 @@ fun IdentityEditorScreen(
                     keyboardType = KeyboardType.Number,
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     this@addressGroup.IdentityTextField(
                         value = address?.postalCode.orEmpty(),
                         onValueChange = { editAddress { old -> old.copy(postalCode = it) } },
                         onShuffle = { editAddress { old -> old.copy(postalCode = randomIdentityProvider.randomPostalCode()) } },
                         label = stringResource(R.string.identity_address_postal_code),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
 
                     this@addressGroup.IdentityTextField(
@@ -439,16 +499,18 @@ fun IdentityEditorScreen(
                         onShuffle = { editAddress { old -> old.copy(city = randomIdentityProvider.randomCity()) } },
                         label = stringResource(R.string.identity_address_city),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     this@addressGroup.IdentityTextField(
                         value = address?.state.orEmpty(),
                         onValueChange = { editAddress { old -> old.copy(state = it) } },
                         onShuffle = { editAddress { old -> old.copy(state = randomIdentityProvider.randomState()) } },
                         label = stringResource(R.string.identity_address_state),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
 
                     this@addressGroup.IdentityTextField(
@@ -457,6 +519,7 @@ fun IdentityEditorScreen(
                         onShuffle = { editAddress { old -> old.copy(country = generatorPreferences.country.displayName) } },
                         label = stringResource(R.string.identity_address_country),
                         modifier = Modifier.weight(1f),
+                        horizontalPadding = 0.dp,
                     )
                 }
 

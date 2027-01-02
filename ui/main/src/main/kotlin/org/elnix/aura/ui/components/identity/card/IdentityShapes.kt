@@ -12,7 +12,7 @@ import org.elnix.aura.database.models.IdentityCardShape
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun IdentityCardShape.resolveShape(): Shape = when (this) {
-    IdentityCardShape.RoundedSquare -> RoundedCornerShape(25)
+    IdentityCardShape.RoundedSquare -> RoundedCornerShape(18)
     IdentityCardShape.Circle -> CircleShape
     IdentityCardShape.Pill -> MaterialShapes.Pill.toShape()
     IdentityCardShape.Oval -> MaterialShapes.Oval.toShape()

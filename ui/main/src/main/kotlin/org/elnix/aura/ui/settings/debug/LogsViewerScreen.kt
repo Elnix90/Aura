@@ -34,7 +34,12 @@ fun LogsViewerScreen(
     }
     val lines by remember(logs) { derivedStateOf { logs.lines() } }
 
-    val helpText = "Viewing logs from the log file: $filename\n - ${lines.size} total lines\n - ${logs.length} total chars"
+    val helpText = stringResource(
+        R.string.logs_viewer_help,
+        filename,
+        lines.size,
+        logs.length,
+    )
 
     SettingsScaffold(
         title = filename,
@@ -48,7 +53,7 @@ fun LogsViewerScreen(
                     text = { stringResource(R.string.copy) },
                     onClick = {
                         ctx.copyToClipboard(logs)
-                        ctx.showToast("Copied to clipboard")
+                        ctx.showToast(ctx.getString(R.string.copied_to_clipboard))
                         dismiss()
                     },
                     icon = R.drawable.copy,

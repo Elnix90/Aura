@@ -12,6 +12,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.animation.Icon
@@ -32,6 +33,7 @@ internal fun DragonGroupScope.IdentityTextField(
     capitalize: Boolean = true,
     readOnly: Boolean = false,
     onFocusChanged: ((Boolean) -> Unit)? = null,
+    horizontalPadding: Dp = 10.dp,
 ) {
     val focusModifier = if (onFocusChanged != null) {
         Modifier.onFocusChanged { onFocusChanged(it.isFocused) }
@@ -75,7 +77,7 @@ internal fun DragonGroupScope.IdentityTextField(
         modifier = modifier
             .fillMaxWidth()
             .dragonSettingGroup(padding = false)
-            .padding(horizontal = 10.dp, vertical = 2.dp)
+            .padding(horizontal = horizontalPadding, vertical = 2.dp)
             .then(focusModifier),
     )
 }

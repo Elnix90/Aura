@@ -26,9 +26,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.Spacer
+import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import org.elnix.aura.base.navigaton.NavigationRoute
-import org.elnix.aura.database.models.Identity
 import org.elnix.aura.i18n.R
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.ui.base.activityViewModel
@@ -54,7 +54,12 @@ fun MainScreen(
 
     val identities by identitiesViewModel.identities.collectAsState()
 
-    var identityToDelete by remember { mutableStateOf<Identity?>(null) }
+    var selectedIds by remember { mutableStateOf(setOf<Long>()) }
+    var showDeleteConfirmation by remember { mutableStateOf(false) }
+
+    fun toggleSelection(id: Long) {
+        selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id
+    }
 
     SettingsScaffold(
         title = stringResource(R.string.identities),
@@ -63,23 +68,38 @@ fun MainScreen(
         onReset = null,
         onBack = null,
         specialSettingsTitle = {
-            BaseSettingsTitle(
-                title = stringResource(R.string.identities),
-                onBack = null,
-                icon = R.mipmap.ic_launcher_foreground,
-                moreOptions = null
-            ) {
-                AnimatedFab(
-                    onClick = { navigator.navigate(NavigationRoute.Settings) },
-                    icon = R.drawable.settings
-                )
+            if (selectedIds.isNotEmpty()) {
+                BaseSettingsTitle(
+                    title = stringResource(R.string.selected_count, selectedIds.size),
+                    onBack = { selectedIds = emptySet() },
+                    moreOptions = null
+                ) {
+                    DragonIconButton(
+                        icon = R.drawable.delete_forever,
+                        contentDescription = R.string.delete_identity,
+                        isCancel = true,
+                        onClick = { showDeleteConfirmation = true },
+                    )
+                }
+            } else {
+                BaseSettingsTitle(
+                    title = stringResource(R.string.identities),
+                    onBack = null,
+                    icon = R.mipmap.ic_launcher_foreground,
+                    moreOptions = null
+                ) {
+                    AnimatedFab(
+                        onClick = { navigator.navigate(NavigationRoute.Settings) },
+                        icon = R.drawable.settings
+                    )
+                }
             }
         },
         scrollableContent = false,
         fab = {
             AnimatedFab(
                 icon = R.drawable.add,
-                minSize = 70.dp,
+                minSize = 88.dp,
                 containerColor = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.align(Alignment.BottomEnd)
             ) {
@@ -97,15 +117,18 @@ fun MainScreen(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(identities, key = { it.entity.id }) { identity ->
+                        val id = identity.entity.id
                         IdentityCard(
                             identity = identity,
+                            selected = id in selectedIds,
                             onClick = {
-                                navigator.navigate(NavigationRoute.EditIdentity(identity.entity.id))
+                                if (selectedIds.isNotEmpty()) {
+                                    toggleSelection(id)
+                                } else {
+                                    navigator.navigate(NavigationRoute.EditIdentity(id))
+                                }
                             },
-                            onLongClick = {
-                                navigator.navigate(NavigationRoute.EditIdentity(identity.entity.id))
-                            },
-                            onDelete = { identityToDelete = identity },
+                            onLongClick = { toggleSelection(id) },
                         )
                     }
                 }
@@ -113,16 +136,17 @@ fun MainScreen(
         }
     }
 
-    identityToDelete?.let { identity ->
+    if (showDeleteConfirmation) {
         UserValidation(
-            title = stringResource(R.string.identity_delete_title),
-            message = stringResource(R.string.identity_delete_message),
+            title = stringResource(R.string.identities_delete_title),
+            message = stringResource(R.string.identities_delete_message),
             validateText = stringResource(R.string.identity_delete),
             cancelText = stringResource(R.string.cancel),
-            onDismiss = { identityToDelete = null },
+            onDismiss = { showDeleteConfirmation = false },
         ) {
-            identityToDelete = null
-            identitiesViewModel.deleteIdentity(identity.entity.id)
+            showDeleteConfirmation = false
+            selectedIds.forEach { identitiesViewModel.deleteIdentity(it) }
+            selectedIds = emptySet()
         }
     }
 }

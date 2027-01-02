@@ -7,7 +7,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -45,9 +44,9 @@ fun ShapePickerSheet(
     ) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
-            verticalArrangement = Arrangement.Center,
-            horizontalArrangement = Arrangement.Center,
-            contentPadding = PaddingValues(top = 10.dp, bottom = 50.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 50.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
             items(shapes) { shape ->
@@ -82,7 +81,6 @@ fun ShapePreview(
 
     Box(
         modifier = modifier
-            .aspectRatio(1f, true)
             .size(size)
             .conditional(onClick != null) {
                 clip(resolvedShape)

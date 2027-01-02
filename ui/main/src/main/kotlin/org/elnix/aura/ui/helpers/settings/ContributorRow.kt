@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
@@ -46,7 +47,7 @@ fun DragonGroupScope.ContributorItem(
     ) {
         Image(
             painter = painterResource(id = imageRes),
-            contentDescription = "$name profile picture",
+            contentDescription = stringResource(R.string.profile_picture, name),
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape),
