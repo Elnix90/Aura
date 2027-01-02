@@ -48,6 +48,35 @@ class RandomIdentityProviderTest {
     }
 
     @Test
+    fun `french names are rich enough and every country has several names`() {
+        val french = countryNames(Country.France)
+        assertTrue(french.maleFirstNames.size >= 200)
+        assertTrue(french.femaleFirstNames.size >= 200)
+        assertTrue(french.surnames.size >= 100)
+        Country.entries.forEach { country ->
+            val names = countryNames(country)
+            assertTrue(country.name, names.maleFirstNames.size >= 5)
+            assertTrue(country.name, names.femaleFirstNames.size >= 5)
+            assertTrue(country.name, names.surnames.size >= 5)
+        }
+    }
+
+    @Test
+    fun `email domains are common providers plus country specific ones`() {
+        Country.entries.forEach { country ->
+            val domains = emailDomainsFor(country)
+            assertTrue(country.name, domains.containsAll(listOf("gmail.com", "outlook.com", "proton.me")))
+            assertTrue(country.name, domains.size in 5..6)
+            assertEquals(country.name, domains.size, domains.toSet().size)
+        }
+        assertTrue("orange.fr" in emailDomainsFor(Country.France))
+        repeat(50) {
+            val email = provider.randomEmail(GeneratorPreferences(country = Country.France))
+            assertTrue(email.substringAfter('@') in emailDomainsFor(Country.France))
+        }
+    }
+
+    @Test
     fun `card shape defaults and decor shape fallback are stable`() {
         assertEquals(IdentityCardShape.RoundedSquare, IdentityCardShape.cardShape(null))
         assertEquals(IdentityCardShape.Heart, IdentityCardShape.cardShape("Heart"))

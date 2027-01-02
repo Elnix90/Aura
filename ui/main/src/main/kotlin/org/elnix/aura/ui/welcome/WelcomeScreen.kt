@@ -27,19 +27,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
-import kotlinx.coroutines.launch
 import org.elnix.aura.enumsui.onboarding.AgeRange
 import org.elnix.aura.enumsui.onboarding.Country
 import org.elnix.aura.enumsui.onboarding.Gender
@@ -53,10 +50,9 @@ private const val PAGE_COUNT = 3
  * each, then stores them to feed the random identity generator.
  */
 @Composable
-fun WelcomeScreen() {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-
+fun WelcomeScreen(
+    onFinish: (Gender, AgeRange, Country) -> Unit,
+) {
     val savedGender by OnboardingSettingsStore.gender.asState()
     val savedAgeRange by OnboardingSettingsStore.ageRange.asState()
     val savedCountry by OnboardingSettingsStore.country.asState()
@@ -182,12 +178,7 @@ fun WelcomeScreen() {
                         if (page < PAGE_COUNT - 1) {
                             page++
                         } else {
-                            scope.launch {
-                                OnboardingSettingsStore.gender.set(gender)
-                                OnboardingSettingsStore.ageRange.set(ageRange)
-                                OnboardingSettingsStore.country.set(country)
-                                OnboardingSettingsStore.completed.set(true)
-                            }
+                            onFinish(gender, ageRange, country)
                         }
                     },
                     modifier = Modifier.weight(1f),

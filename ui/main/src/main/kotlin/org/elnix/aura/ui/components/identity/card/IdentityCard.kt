@@ -31,7 +31,6 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.retain.retain
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -53,9 +52,9 @@ import io.github.elnix90.shared.ui.base.components.Spacer
 import org.elnix.aura.database.entities.AddressEntity
 import org.elnix.aura.database.models.Identity
 import org.elnix.aura.database.models.IdentityCardShape
+import org.elnix.aura.database.random.formatPhoneValue
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.toColor
-import org.elnix.aura.ui.base.compositionlocals.LocalCardColorLerpAmount
 import org.elnix.aura.ui.components.identity.date.formatBirthdate
 import org.elnix.aura.ui.components.identity.icon.IdentityIcon
 import org.elnix.aura.ui.components.identity.icon.identityIconInitials
@@ -114,8 +113,6 @@ fun IdentityCard(
     onLongClick: (() -> Unit)? = null
 ) {
     val locale = LocalLocale.current.platformLocale
-    val linearInterpolationForCardsColor = LocalCardColorLerpAmount.current
-    val defaultContainerColor = CardDefaults.cardColors().containerColor
     val colorScheme = MaterialTheme.colorScheme
 
     fun parseColor(value: String?): Color? = try {
@@ -124,15 +121,11 @@ fun IdentityCard(
         null
     }
 
-    val backgroundColor = retain(identity.entity.color, linearInterpolationForCardsColor) {
-        parseColor(identity.entity.color)?.let {
-            lerp(it, defaultContainerColor, linearInterpolationForCardsColor)
-        }
+    val backgroundColor = remember(identity.entity.color) {
+        parseColor(identity.entity.color)
     }
-    val secondaryColor = retain(identity.entity.colorSecondary, linearInterpolationForCardsColor) {
-        parseColor(identity.entity.colorSecondary)?.let {
-            lerp(it, defaultContainerColor, linearInterpolationForCardsColor)
-        }
+    val secondaryColor = remember(identity.entity.colorSecondary) {
+        parseColor(identity.entity.colorSecondary)
     }
 
     val baseContainerColor = backgroundColor ?: colorScheme.surfaceContainerHigh
@@ -252,11 +245,6 @@ fun IdentityCard(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(56.dp)
-                            .graphicsLayer {
-                                rotationZ = drift * 0.25f
-                                scaleX = pulse
-                                scaleY = pulse
-                            }
                             .background(colorScheme.primaryContainer, decorShape)
                     ) {
                         IdentityIcon(
@@ -309,10 +297,11 @@ fun IdentityCard(
                 }
 
                 identity.phone?.phone?.let { phone ->
+                    val formattedPhone = remember(phone) { phone.formatPhoneValue() }
                     Spacer(8.dp)
                     IdentityCardLine(
                         icon = R.drawable.android_cell_5,
-                        text = phone,
+                        text = formattedPhone,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
                         pillShape = labelShape

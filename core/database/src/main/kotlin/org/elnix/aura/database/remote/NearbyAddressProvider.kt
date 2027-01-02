@@ -30,7 +30,8 @@ import kotlin.coroutines.resume
  */
 public sealed class NearbyAddressResult {
     public data class Success(
-        val address: AddressData
+        val address: AddressData,
+        val distanceMeters: Double,
     ) : NearbyAddressResult()
 
     public data object LocationUnavailable : NearbyAddressResult()
@@ -115,7 +116,14 @@ public class NearbyAddressProvider
                 val address = reverseGeocode(point)
                     ?: return@withContext NearbyAddressResult.ServiceUnreachable
 
-                NearbyAddressResult.Success(address)
+                val streetLocation = Location("").apply {
+                    latitude = point.lat
+                    longitude = point.lon
+                }
+                NearbyAddressResult.Success(
+                    address = address,
+                    distanceMeters = location.distanceTo(streetLocation).toDouble(),
+                )
             }
 
         /**

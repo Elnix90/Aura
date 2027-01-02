@@ -1,0 +1,16 @@
+1.1.2
+2027-01-02
+[NEW]
+* Identity cards can now use a built-in brand icon or a custom imported image
+* 56 searchable brand icons with French names and tags
+* Long-press identity cards to select and delete multiple identities
+[IMPROVED]
+* Birthdates are displayed in the device language
+* Language, country, age and gender pickers share a unified segmented style
+* Nearby random address shows inline permission and location errors
+* Settings include a new app info card with version details
+* Complete French translation
+* Editor fields are better aligned, shape pickers no longer stretch, and the create button is bigger
+[FIXED]
+* Disabled location is detected with a clear message and settings shortcut
+* Identity data is preserved when upgrading the database to v4

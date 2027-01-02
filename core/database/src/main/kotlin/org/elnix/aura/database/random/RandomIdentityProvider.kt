@@ -36,9 +36,9 @@ public class RandomIdentityProvider
             countryNames(preferences.country).surnames.random()
 
         public fun randomEmail(preferences: GeneratorPreferences = GeneratorPreferences()): String =
-            buildEmail(randomName(preferences), randomSurname(preferences))
+            buildEmail(randomName(preferences), randomSurname(preferences), preferences.country)
 
-        private fun buildEmail(firstName: String, surname: String): String {
+        private fun buildEmail(firstName: String, surname: String, country: Country): String {
             val localPart = buildString {
                 append(firstName.lowercase())
                 if (Random.nextBoolean()) {
@@ -48,7 +48,7 @@ public class RandomIdentityProvider
                     append(Random.nextInt(10, 999))
                 }
             }.sanitizeEmailLocalPart()
-            return "$localPart@${RandomData.emailDomains.random()}"
+            return "$localPart@${emailDomainsFor(country).random()}"
         }
 
         public fun randomBirthdate(preferences: GeneratorPreferences = GeneratorPreferences()): String {
@@ -112,7 +112,7 @@ public class RandomIdentityProvider
                 colorSecondary = randomColorHex(),
                 cardShape = IdentityCardShape.defaultCardShape.name,
                 decorShape = IdentityCardShape.decorShapes.random().name,
-                email = buildEmail(firstName, surname),
+                email = buildEmail(firstName, surname, preferences.country),
                 name = firstName,
                 surname = surname,
                 birthdate = randomBirthdate(preferences),

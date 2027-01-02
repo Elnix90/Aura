@@ -123,13 +123,6 @@ public object RandomData {
         "Guatemala", "Costa Rica", "Panama", "Cuba", "Dominican Republic", "Jamaica",
     )
 
-    public val emailDomains: List<String> = listOf(
-        "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "proton.me", "protonmail.com",
-        "icloud.com", "aol.com", "mail.com", "gmx.com", "zoho.com", "yandex.com", "fastmail.com",
-        "hey.com", "tutanota.com", "disroot.org", "posteo.de", "mailfence.com", "inbox.com",
-        "lycos.com", "seznam.cz", "wp.pl", "libero.it", "laposte.net", "rambler.ru", "t-online.de",
-    )
-
     public val states: List<String> = listOf(
         "California", "Texas", "New York", "Florida", "Illinois", "Washington", "Massachusetts", "Colorado",
         "Ontario", "Quebec", "British Columbia", "Île-de-France", "Auvergne-Rhône-Alpes",

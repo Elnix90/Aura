@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -19,6 +20,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import io.github.elnix90.runtime.asState
+import kotlinx.coroutines.launch
 import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.models.IdentitiesViewModel
@@ -46,8 +48,16 @@ fun MainAppUi(
     identitiesViewModel: IdentitiesViewModel = activityViewModel()
 ) {
     val onboardingCompleted by OnboardingSettingsStore.completed.asState()
+    val onboardingScope = rememberCoroutineScope()
     if (!onboardingCompleted) {
-        WelcomeScreen()
+        WelcomeScreen { gender, ageRange, country ->
+            onboardingScope.launch {
+                OnboardingSettingsStore.gender.set(gender)
+                OnboardingSettingsStore.ageRange.set(ageRange)
+                OnboardingSettingsStore.country.set(country)
+                OnboardingSettingsStore.completed.set(true)
+            }
+        }
         return
     }
 

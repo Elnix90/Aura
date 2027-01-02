@@ -7,13 +7,6 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,14 +15,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -50,9 +41,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -62,7 +51,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
-import io.github.elnix90.shared.ui.base.components.BoxedIcon
 import io.github.elnix90.shared.ui.base.modifiers.conditional
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
@@ -72,7 +60,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.elnix.aura.database.entities.AddressEntity
+import org.elnix.aura.database.entities.BirthdateEntity
+import org.elnix.aura.database.entities.CustomNoteDetailEntity
+import org.elnix.aura.database.entities.EmailEntity
+import org.elnix.aura.database.entities.IdentityEntity
+import org.elnix.aura.database.entities.NameEntity
+import org.elnix.aura.database.entities.PhoneEntity
+import org.elnix.aura.database.entities.SurnameEntity
 import org.elnix.aura.database.models.AddressData
+import org.elnix.aura.database.models.Identity
 import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.database.random.GeneratorPreferences
@@ -88,6 +85,8 @@ import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.components.burger.MoreOptions
 import org.elnix.aura.ui.components.identity.address.RandomAddressSection
+import org.elnix.aura.ui.components.identity.address.formatNearbyDistance
+import org.elnix.aura.ui.components.identity.card.IdentityCard
 import org.elnix.aura.ui.components.identity.common.IdentityTextField
 import org.elnix.aura.ui.components.identity.date.BirthdateField
 import org.elnix.aura.ui.components.identity.email.EmailField
@@ -247,7 +246,12 @@ fun IdentityEditorScreen(
                     applyEdit(editIdentity.copy(address = newAddress))
                     addressErrorRes = null
                     locationDisabled = false
-                    ctx.showToast(ctx.getString(R.string.address_generated))
+                    ctx.showToast(
+                        ctx.getString(
+                            R.string.address_generated,
+                            formatNearbyDistance(result.distanceMeters),
+                        )
+                    )
                 }
 
                 NearbyAddressResult.LocationUnavailable -> {
@@ -299,7 +303,7 @@ fun IdentityEditorScreen(
         }
     }
 
-    val screenTitle = stringResource(if (isCreatingNew) R.string.create_new_identity else R.string.edit_identity)
+    val screenTitle = stringResource(if (isCreatingNew) R.string.create_identity else R.string.edit_identity)
     val focusLossModifier = Modifier.onFocusChanged { focusState ->
         if (!focusState.hasFocus && dirty) {
             scope.launch { persistIdentity() }
@@ -307,7 +311,7 @@ fun IdentityEditorScreen(
     }
 
     SettingsScaffold(
-        title = stringResource(R.string.save),
+        title = screenTitle,
         helpText = null,
         onReset = null,
         resetText = null,
@@ -315,7 +319,7 @@ fun IdentityEditorScreen(
         onBack = { leaveEditor() },
         specialSettingsTitle = {
             BaseSettingsTitle(
-                title = stringResource(R.string.save),
+                title = screenTitle,
                 onBack = { leaveEditor() },
                 moreOptions = { dismiss ->
                     listOf(
@@ -336,7 +340,13 @@ fun IdentityEditorScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            EditorHero(title = screenTitle, dirty = dirty)
+            val previewIdentity = remember(editIdentity, identityId) {
+                editIdentity.toPreviewIdentity(identityId ?: 0L)
+            }
+            IdentityCard(
+                identity = previewIdentity,
+                onClick = {},
+            )
 
             val focusRequester = remember { FocusRequester() }
 
@@ -622,13 +632,6 @@ private fun DragonGroupScope.AppearanceColorRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        BoxedIcon(R.drawable.colorize_filled)
-        TextWithDescription(
-            text = title,
-            description = color?.toHexWithAlpha,
-            modifier = Modifier.weight(1f),
-        )
-        ResetIcon(onReset = onReset)
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -654,6 +657,12 @@ private fun DragonGroupScope.AppearanceColorRow(
                 .border(2.dp, Color.White, CircleShape)
                 .clickable(onClick = onRandom)
         )
+        TextWithDescription(
+            text = title,
+            description = color?.toHexWithAlpha,
+            modifier = Modifier.weight(1f),
+        )
+        ResetIcon(onReset = onReset)
     }
 }
 
@@ -672,129 +681,41 @@ private fun DragonGroupScope.AppearanceShapeRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        BoxedIcon(R.drawable.shapes)
+        ShapePreview(shape = shape, size = 48.dp)
         TextWithDescription(
             text = title,
             description = null,
             modifier = Modifier.weight(1f),
         )
         ResetIcon(enabled = resetEnabled, onReset = onReset)
-        ShapePreview(shape = shape, size = 40.dp)
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun EditorHero(
-    title: String,
-    dirty: Boolean,
-) {
-    val colorScheme = MaterialTheme.colorScheme
-    val motion = rememberInfiniteTransition(label = "editorHeroMotion")
-    val rotation by motion.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(22000, easing = LinearEasing)),
-        label = "editorHeroRotation"
-    )
-    val pulse by motion.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2400, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "editorHeroPulse"
-    )
-    val drift by motion.animateFloat(
-        initialValue = -8f,
-        targetValue = 8f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(3200, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "editorHeroDrift"
-    )
-
-    val heroShape = MaterialTheme.shapes.extraLarge
-    val blobShape = MaterialTheme.shapes.large
-    val badgeShape = MaterialTheme.shapes.large
-
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(heroShape)
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(
-                        colorScheme.primaryContainer,
-                        colorScheme.tertiaryContainer,
-                        colorScheme.secondaryContainer
-                    )
-                )
-            )
-    ) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 32.dp, y = (-28).dp)
-                .size(130.dp)
-                .graphicsLayer {
-                    rotationZ = rotation
-                    scaleX = pulse
-                    scaleY = pulse
-                    translationY = drift
-                }
-                .background(colorScheme.primary.copy(alpha = 0.24f), blobShape)
+private fun IdentityValues.toPreviewIdentity(id: Long): Identity = Identity(
+    entity = IdentityEntity(
+        id = id,
+        label = label,
+        color = color,
+        colorSecondary = colorSecondary,
+        cardShape = cardShape,
+        decorShape = decorShape,
+        icon = icon,
+    ),
+    email = email?.takeIf { it.isNotBlank() }?.let(::EmailEntity),
+    name = name?.takeIf { it.isNotBlank() }?.let(::NameEntity),
+    surname = surname?.takeIf { it.isNotBlank() }?.let(::SurnameEntity),
+    birthdate = birthdate?.takeIf { it.isNotBlank() }?.let(::BirthdateEntity),
+    address = address?.let {
+        AddressEntity(
+            street = it.street,
+            houseNumber = it.houseNumber,
+            city = it.city,
+            postalCode = it.postalCode,
+            state = it.state,
+            country = it.country,
+            additionalInfo = it.additionalInfo,
         )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .offset(x = (-26).dp, y = 26.dp)
-                .size(100.dp)
-                .graphicsLayer {
-                    rotationZ = -rotation * 0.8f
-                    scaleX = pulse
-                    scaleY = pulse
-                }
-                .background(colorScheme.tertiary.copy(alpha = 0.24f), blobShape)
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(54.dp)
-                        .graphicsLayer {
-                            rotationZ = drift * 0.3f
-                            scaleX = pulse
-                            scaleY = pulse
-                        }
-                        .background(colorScheme.primary, badgeShape)
-                ) {
-                    Icon(
-                        painter = painterResource(if (dirty) R.drawable.save else R.drawable.check_circle),
-                        contentDescription = null,
-                        tint = colorScheme.onPrimary,
-                        modifier = Modifier.size(26.dp)
-                    )
-                }
-
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMediumEmphasized,
-                    color = colorScheme.onSurface
-                )
-            }
-        }
-    }
-}
+    },
+    phone = phone?.takeIf { it.isNotBlank() }?.let(::PhoneEntity),
+    customNoteDetail = customNoteDetail?.takeIf { it.isNotBlank() }?.let(::CustomNoteDetailEntity),
+)
