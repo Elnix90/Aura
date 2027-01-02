@@ -107,29 +107,32 @@ fun MainScreen(
             }
         }
     ) {
-        AnimatedContent(identities.isEmpty()) { isEmpty ->
-            if (isEmpty) {
-                NoIdentitiesPlaceholder()
-            } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(identities, key = { it.entity.id }) { identity ->
-                        val id = identity.entity.id
-                        IdentityCard(
-                            identity = identity,
-                            selected = id in selectedIds,
-                            onClick = {
-                                if (selectedIds.isNotEmpty()) {
-                                    toggleSelection(id)
-                                } else {
-                                    navigator.navigate(NavigationRoute.EditIdentity(id))
-                                }
-                            },
-                            onLongClick = { toggleSelection(id) },
-                        )
+        // Wait for the first database emission so the empty state does not flash on cold start.
+        identities?.let { loadedIdentities ->
+            AnimatedContent(loadedIdentities.isEmpty()) { isEmpty ->
+                if (isEmpty) {
+                    NoIdentitiesPlaceholder()
+                } else {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(loadedIdentities, key = { it.entity.id }) { identity ->
+                            val id = identity.entity.id
+                            IdentityCard(
+                                identity = identity,
+                                selected = id in selectedIds,
+                                onClick = {
+                                    if (selectedIds.isNotEmpty()) {
+                                        toggleSelection(id)
+                                    } else {
+                                        navigator.navigate(NavigationRoute.EditIdentity(id))
+                                    }
+                                },
+                                onLongClick = { toggleSelection(id) },
+                            )
+                        }
                     }
                 }
             }

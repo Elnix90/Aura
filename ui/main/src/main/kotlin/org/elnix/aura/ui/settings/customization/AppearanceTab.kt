@@ -150,9 +150,9 @@ fun AppearanceTab(
         }
 
         DragonSettingsGroup(R.string.main_screen) {
-            if (identities.isNotEmpty()) {
+            identities?.firstOrNull()?.let { identity ->
                 IdentityCard(
-                    identities.first(),
+                    identity,
                     onClick = {},
                     modifier = Modifier.padding(10.dp)
                 )

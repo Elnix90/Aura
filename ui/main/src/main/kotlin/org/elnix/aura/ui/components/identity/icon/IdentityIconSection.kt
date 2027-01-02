@@ -40,7 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -73,8 +76,10 @@ private val nonSpikyShapes: List<RoundedPolygon> = listOf(
 
 private val iconCardPolygon: RoundedPolygon = MaterialShapes.Cookie4Sided
 
-private fun Morph.toShape(progress: Float): Shape = GenericShape { _, _ ->
+private fun Morph.toShape(progress: Float): Shape = GenericShape { size, _ ->
     this@toShape.toPath(progress, this)
+    transform(Matrix().apply { scale(size.width, size.height) })
+    translate(size.center - getBounds().center)
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)

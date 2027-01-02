@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -94,9 +95,10 @@ private fun identityCardTextStyle(
 /**
  * A single identity preview shown in the identities list.
  *
- * The card title resolves to the full name when available, and falls back to
- * the identity label. The primary info row (name, label) is always shown,
- * while email, phone, birthdate and the address are rendered as secondary lines.
+ * The card title shows the identity label first, falling back to the full name
+ * and finally to the generic label string so the title is never blank. The full
+ * name is shown in the label chip when present, while email, phone, birthdate
+ * and the address are rendered as secondary lines.
  *
  * @param identity The identity to display.
  * @param onClick Invoked when the card is tapped (typically opens the editor).
@@ -177,10 +179,17 @@ fun IdentityCard(
     val cardShape = IdentityCardShape.cardShape(identity.entity.cardShape).resolveShape()
     val decorShape = IdentityCardShape.decorShape(identity.entity.decorShape, identity.entity.id).resolveShape()
     val labelShape = MaterialTheme.shapes.small
+    val fullName = remember(identity.name?.name, identity.surname?.surname) {
+        listOfNotNull(identity.name?.name, identity.surname?.surname)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .joinToString(separator = " ")
+    }
 
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .clip(cardShape)
             .then(
                 if (selected) {
                     Modifier.border(3.dp, colorScheme.primary, cardShape)
@@ -262,9 +271,9 @@ fun IdentityCard(
                     }
 
                     Column(modifier = Modifier.weight(1f)) {
-                        IdentityCardTitle(identity, contentColor)
+                        IdentityCardTitle(identity, fullName, contentColor)
 
-                        identity.entity.label?.let { label ->
+                        if (fullName.isNotBlank()) {
                             Spacer(6.dp)
                             Surface(
                                 shape = labelShape,
@@ -272,7 +281,7 @@ fun IdentityCard(
                                 contentColor = colorScheme.onPrimary
                             ) {
                                 Text(
-                                    text = label,
+                                    text = fullName,
                                     style = identityCardTextStyle(
                                         base = MaterialTheme.typography.labelLargeEmphasized,
                                         fontSize = 14,
@@ -302,7 +311,7 @@ fun IdentityCard(
                     val formattedPhone = remember(phone) { phone.formatPhoneValue() }
                     Spacer(8.dp)
                     IdentityCardLine(
-                        icon = R.drawable.android_cell_5,
+                        icon = R.drawable.call,
                         text = formattedPhone,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
@@ -341,12 +350,13 @@ fun IdentityCard(
 }
 
 @Composable
-private fun IdentityCardTitle(identity: Identity, contentColor: Color) {
-    val fullName = listOfNotNull(identity.name?.name, identity.surname?.surname)
-        .joinToString(separator = " ")
+private fun IdentityCardTitle(identity: Identity, fullName: String, contentColor: Color) {
+    val title = identity.entity.label?.trim().orEmpty()
+        .ifBlank { fullName }
+        .ifBlank { stringResource(R.string.identity_label) }
 
     Text(
-        text = fullName.ifBlank { identity.entity.label ?: stringResource(R.string.identity_label) },
+        text = title,
         style = identityCardTextStyle(
             base = MaterialTheme.typography.headlineMediumEmphasized,
             fontSize = 30,

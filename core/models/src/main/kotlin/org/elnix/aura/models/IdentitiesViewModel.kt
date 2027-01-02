@@ -37,8 +37,8 @@ public class IdentitiesViewModel
         private val nearbyAddressProvider: NearbyAddressProvider,
     ) : AndroidViewModel(application) {
 
-        public val identities: StateFlow<List<Identity>> = repository.observeAllIdentities()
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        public val identities: StateFlow<List<Identity>?> = repository.observeAllIdentities()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
         public val identitiesCount: StateFlow<Int> = repository.observeIdentitiesCount()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)

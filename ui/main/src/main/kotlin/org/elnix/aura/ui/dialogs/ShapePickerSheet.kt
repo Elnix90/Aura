@@ -53,7 +53,7 @@ fun ShapePickerSheet(
             items(shapes) { shape ->
                 ShapePreview(
                     shape = shape,
-                    size = 70.dp,
+                    size = 40.dp,
                     selected = shape == selected,
                 ) {
                     onPicked(shape)
