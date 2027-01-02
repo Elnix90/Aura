@@ -155,13 +155,17 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   `colorize_filled` icon; `AppearanceShapeRow` shows `ShapePreview(size = 48.dp)` first and has no boxed
   `shapes` icon. `ShapePreview` uses `aspectRatio(1f, true)` so shapes never stretch, including in the
   `ShapePickerSheet` grid (keep its spacing/content padding as-is).
-- Icon picker (`IdentityIconSection` / `IdentityIcon`): built-in `BrandIcon` entries carry an approximate
-  brand `Color`; unselected icons sit in a 56dp rounded rectangle with `accent.copy(alpha = 0.16f)` and
-  are tinted `accent` (default option uses `colorScheme.primary`, custom option uses
-  `colorScheme.secondary`, brands use their brand colour). Selected options keep the existing random
-  Material shape and secondary/tertiary background. Search field trailing `IconButton` clears the query
-  and is only enabled when non-empty; it uses the `close` drawable and `clear_search` content
-  description.
+- Icon picker (`IdentityIconSection` / `IdentityIcon`): built-in `BrandIcon` entries carry a brand
+  seed `Color` (monochrome vector drawables have no colour of their own); custom images get a seed from
+  `androidx.palette` (`Palette.from(bitmap)`), and default/custom fall back to `colorScheme.primary` /
+  `secondary`. `iconTonalColors()` harmonizes the seed with the theme primary and uses Material Color
+  Utilities (`MaterialColors.getColorRoles(seed, isLight)`) to compute `container` and `content`
+  colors (like wallpaper dynamic theming); the same helper drives the identity card icon background
+  via `rememberIdentityIconColors()`. Selection only morphs the 56dp rounded-square
+  `MaterialShapes.Cookie4Sided` into a random non-spiky Material shape using `Morph` +
+  `animateFloatAsState`; it does not change the option colors. Search field trailing `IconButton`
+  clears the query and is only enabled when non-empty; it uses the `close` drawable and `clear_search`
+  content description.
 
 ### Random data and nearby addresses
 

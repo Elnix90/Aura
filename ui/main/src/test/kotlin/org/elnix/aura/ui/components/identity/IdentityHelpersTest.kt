@@ -1,9 +1,12 @@
 package org.elnix.aura.ui.components.identity
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import org.elnix.aura.ui.components.identity.address.formatNearbyDistance
 import org.elnix.aura.ui.components.identity.date.formatBirthdate
 import org.elnix.aura.ui.components.identity.icon.brandIconFor
 import org.elnix.aura.ui.components.identity.icon.brandIcons
+import org.elnix.aura.ui.components.identity.icon.iconTonalColors
 import org.elnix.aura.ui.components.identity.icon.identityIconInitials
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -32,6 +35,17 @@ class IdentityHelpersTest {
         assertEquals("AL", identityIconInitials("Ada", "Lovelace", "ignored"))
         assertEquals("AM", identityIconInitials(null, null, "Amazon"))
         assertEquals("?", identityIconInitials(" ", null, null))
+    }
+
+    @Test
+    fun iconTonalColorsAreDerivedFromSeedAndThemeMode() {
+        val seed = Color(0xFFE50914)
+        val themePrimary = Color(0xFF6750A4)
+        val light = iconTonalColors(seed, themePrimary, isLight = true)
+        val dark = iconTonalColors(seed, themePrimary, isLight = false)
+        assertTrue(light.container.luminance() > light.content.luminance())
+        assertTrue(dark.container.luminance() < dark.content.luminance())
+        assertTrue(light.container != dark.container)
     }
 
     @Test

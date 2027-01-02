@@ -58,6 +58,7 @@ import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ui.components.identity.date.formatBirthdate
 import org.elnix.aura.ui.components.identity.icon.IdentityIcon
 import org.elnix.aura.ui.components.identity.icon.identityIconInitials
+import org.elnix.aura.ui.components.identity.icon.rememberIdentityIconColors
 
 /**
  * Display family using every variable axis of Google Sans Flex
@@ -114,6 +115,7 @@ fun IdentityCard(
 ) {
     val locale = LocalLocale.current.platformLocale
     val colorScheme = MaterialTheme.colorScheme
+    val iconColors = rememberIdentityIconColors(identity.entity.icon)
 
     fun parseColor(value: String?): Color? = try {
         value?.toColor()
@@ -245,7 +247,7 @@ fun IdentityCard(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(56.dp)
-                            .background(colorScheme.primaryContainer, decorShape)
+                            .background(iconColors.container, decorShape)
                     ) {
                         IdentityIcon(
                             icon = identity.entity.icon,
@@ -254,7 +256,7 @@ fun IdentityCard(
                                 identity.surname?.surname,
                                 identity.entity.label,
                             ),
-                            contentColor = colorScheme.onPrimaryContainer,
+                            contentColor = iconColors.content,
                             modifier = Modifier.size(34.dp),
                         )
                     }
