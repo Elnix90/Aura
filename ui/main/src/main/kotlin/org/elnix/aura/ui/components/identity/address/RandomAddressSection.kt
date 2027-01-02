@@ -1,6 +1,7 @@
 package org.elnix.aura.ui.components.identity.address
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,24 +16,58 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
-import io.github.elnix90.ui.Setting
 import org.elnix.aura.i18n.R
-import org.elnix.aura.settings.stores.map.UiSettingsStore
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DragonGroupScope.RandomAddressSection(
     onGenerate: () -> Unit,
     isLoading: Boolean,
+    permissionGranted: Boolean,
+    message: String?,
+    canOpenLocationSettings: Boolean,
+    onRequestPermission: () -> Unit,
+    onOpenLocationSettings: () -> Unit,
 ) {
-    this@RandomAddressSection.Setting(UiSettingsStore.radiusKm)
-
     DragonButton(
         onClick = onGenerate,
-        enabled = !isLoading,
+        enabled = permissionGranted && !isLoading,
     ) {
         Text(stringResource(R.string.random_address_nearby))
     }
+
+    if (!permissionGranted) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.location_permission_required),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+            this@RandomAddressSection.DragonButton(onClick = onRequestPermission) {
+                Text(stringResource(R.string.grant_location_permission))
+            }
+        }
+    } else if (message != null) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+            )
+            if (canOpenLocationSettings) {
+                this@RandomAddressSection.DragonButton(onClick = onOpenLocationSettings) {
+                    Text(stringResource(R.string.open_location_settings))
+                }
+            }
+        }
+    }
+
     if (isLoading) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

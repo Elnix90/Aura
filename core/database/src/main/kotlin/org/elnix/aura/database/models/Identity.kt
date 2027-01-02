@@ -27,6 +27,7 @@ public data class Identity(
         colorSecondary = entity.colorSecondary,
         cardShape = entity.cardShape,
         decorShape = entity.decorShape,
+        icon = entity.icon,
         email = email?.email,
         name = name?.name,
         surname = surname?.surname,

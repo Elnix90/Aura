@@ -157,7 +157,6 @@ fun AppearanceTab(
             if (identities.isNotEmpty()) {
                 IdentityCard(
                     identities.first(),
-                    onDelete = { },
                     onClick = {},
                     modifier = Modifier.padding(10.dp)
                 )

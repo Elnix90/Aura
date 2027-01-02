@@ -6,6 +6,7 @@ public data class IdentityValues(
     public val colorSecondary: String? = null,
     public val cardShape: String? = null,
     public val decorShape: String? = null,
+    public val icon: String? = null,
     public val email: String? = null,
     public val name: String? = null,
     public val surname: String? = null,

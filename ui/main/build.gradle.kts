@@ -74,4 +74,6 @@ dependencies {
     api(project(":core:enumsui"))
     api(project(":core:settings"))
     implementation(project(":core:ktx"))
+
+    testImplementation(libs.bundles.test)
 }

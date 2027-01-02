@@ -120,8 +120,8 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
     }
 
     SettingsScaffold(
-        title = "Logs",
-        helpText = "Logs, need more info?",
+        title = stringResource(R.string.logs),
+        helpText = stringResource(R.string.logs_help),
         onReset = null,
         resetText = null,
         moreOptions = { dismiss ->
@@ -130,7 +130,7 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
                     text = { stringResource(R.string.refresh) },
                     onClick = {
                         refreshTrigger++
-                        ctx.showToast("Refreshing...")
+                        ctx.showToast(ctx.getString(R.string.refreshing))
                         dismiss()
                     },
                     icon = R.drawable.refresh,
@@ -148,14 +148,14 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Device Information",
+                                text = stringResource(R.string.device_information),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             DragonIconButton(
                                 onClick = {
                                     ctx.copyToClipboard(deviceDetails)
-                                    ctx.showToast("Device info copied")
+                                    ctx.showToast(ctx.getString(R.string.device_info_copied))
                                 },
                                 icon = R.drawable.copy,
                                 contentDescription = R.string.copy
@@ -227,14 +227,14 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
                     },
                     modifier = Modifier.padding(16.dp),
                     needConfirm = true,
-                    confirmText = "Are you sure you want to delete all logs files?"
+                    confirmText = stringResource(R.string.delete_all_logs_confirm)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.delete_forever),
-                        contentDescription = "Delete"
+                        contentDescription = stringResource(R.string.delete)
                     )
                     Spacer(8.dp)
-                    Text("Clear All Logs")
+                    Text(stringResource(R.string.clear_all_logs))
                 }
 
                 HorizontalDivider()
@@ -306,8 +306,8 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
         val fileToDelete = showDeleteDialog!!
 
         UserValidation(
-            title = "Delete file ${fileToDelete.name}",
-            message = "THis can't be undone",
+            title = stringResource(R.string.delete_file_title, fileToDelete.name),
+            message = stringResource(R.string.cannot_be_undone),
             onDismiss = { showDeleteDialog = null }
         ) {
             dragonLogViewModel.deleteLogFile(fileToDelete)
@@ -327,9 +327,9 @@ private fun exportLogFile(
 
         ctx.shareContent(
             uri = uri,
-            text = "Dragon Launcher logs",
-            subject = "Dragon Logs - ${shareFile.name}",
-            chooserTitle = "Share ${shareFile.name}"
+            text = ctx.getString(R.string.logs_share_text),
+            subject = ctx.getString(R.string.logs_share_subject, shareFile.name),
+            chooserTitle = ctx.getString(R.string.share_file, shareFile.name)
         )
 
         logD(LOGS_TAG) { "Share opened: ${shareFile.name}" }
@@ -341,8 +341,8 @@ private fun exportLogFile(
 
         ctx.shareContent(
             text = content,
-            subject = "Dragon Logs - ${file.name}",
-            chooserTitle = "Share logs (text)"
+            subject = ctx.getString(R.string.logs_share_subject, file.name),
+            chooserTitle = ctx.getString(R.string.share_logs_text)
         )
     } catch (e: Exception) {
         logE(LOGS_TAG, e) { "Failed to share log file" }

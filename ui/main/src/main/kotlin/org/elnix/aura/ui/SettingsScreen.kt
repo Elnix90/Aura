@@ -5,11 +5,17 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,9 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonGroupScope
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.core.util.clearAllData
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import kotlinx.coroutines.launch
 import org.elnix.aura.base.Constants.URLs.DISCORD_INVITE_LINK
@@ -56,14 +67,16 @@ import org.elnix.aura.base.utils.VersionsUtils.getVersionCode
 import org.elnix.aura.base.utils.VersionsUtils.getVersionName
 import org.elnix.aura.base.utils.VersionsUtils.isBetaVersion
 import org.elnix.aura.i18n.R
-import org.elnix.aura.ktx.alphaMultiplier
-import org.elnix.aura.ktx.showToast
 import org.elnix.aura.models.SecurityViewModel
 import org.elnix.aura.settings.stores.map.DebugSettingsStore
 import org.elnix.aura.settings.stores.map.PrivateSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.asState
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
+import org.elnix.aura.ui.components.BuildTypeChip
+import org.elnix.aura.ui.components.CodeNameChip
+import org.elnix.aura.ui.components.VersionCodeChip
+import org.elnix.aura.ui.components.VersionNumberChip
 import org.elnix.aura.ui.dialogs.LocalePickerSheet
 import org.elnix.aura.ui.helpers.settings.ContributorItem
 import org.elnix.aura.ui.helpers.settings.RouteItem
@@ -73,6 +86,7 @@ import org.elnix.aura.ui.warning.BetaVersionType
 import org.elnix.aura.ui.warning.BetaVersionWarning
 
 @SuppressLint("LocalContextGetResourceValueCall")
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsScreen(
     securityViewModel: SecurityViewModel = activityViewModel(),
@@ -240,73 +254,139 @@ fun SettingsScreen(
             }
         }
 
-        // Version name (clickable to access debug / copy)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            val infoStyle = MaterialTheme.typography.labelSmall
-            val infoColor = MaterialTheme.colorScheme.onBackground.alphaMultiplier(0.7f)
-
-            val debugModeAlreadyEnabledText =
-                stringResource(R.string.debug_mode_already_enabled)
-            val versionNameCopiedToClipboard =
-                stringResource(R.string.version_copied_to_clipboard)
-
-            Text(
-                text = "${stringResource(R.string.app_name)} $versionName ($versionCode)",
-                style = infoStyle,
-                textAlign = TextAlign.Center,
-                color = infoColor,
+        Card(shape = MaterialTheme.shapes.extraLarge) {
+            Column(
                 modifier = Modifier
-                    .padding(top = 16.dp, bottom = 16.dp)
-                    .clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() }
+                    .padding(16.dp)
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(1f)
+                            .size(140.dp)
+                            .background(MaterialTheme.colorScheme.background, MaterialShapes.Cookie9Sided.toShape())
+                            .padding(20.dp)
                     ) {
-                        toast?.cancel()
-
-                        when {
-
-                            timesClickedOnVersion == 0 -> {
-                                ctx.copyToClipboard(versionName)
-                                ctx.showToast(versionNameCopiedToClipboard)
-                                timesClickedOnVersion += 1
-                            }
-
-                            isDebugModeEnabled -> {
-                                toast = Toast.makeText(
-                                    ctx,
-                                    debugModeAlreadyEnabledText,
-                                    Toast.LENGTH_SHORT
-                                )
-                                toast?.show()
-                            }
-
-                            timesClickedOnVersion < 6 -> {
-                                timesClickedOnVersion++
-                                if (timesClickedOnVersion > 2) {
-                                    toast = Toast.makeText(
-                                        ctx,
-                                        "${7 - timesClickedOnVersion} more times to enable Debug Mode",
-                                        Toast.LENGTH_SHORT
-                                    )
-                                }
-                                toast?.show()
-                            }
-
-                            else -> {
-                                scope.launch { DebugSettingsStore.debugEnabled.set(true) }
-                            }
-                        }
+                        Image(
+                            painter = painterResource(R.mipmap.ic_launcher_foreground),
+                            contentDescription = stringResource(R.string.app_name),
+                            modifier = Modifier.fillMaxSize()
+                        )
                     }
-            )
+                    Spacer(16.dp)
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val debugModeAlreadyEnabledText =
+                            stringResource(R.string.debug_mode_already_enabled)
+                        val versionNameCopiedToClipboard =
+                            stringResource(R.string.version_copied_to_clipboard)
+
+                        TextRow(stringResource(R.string.version), {
+                            VersionNumberChip(
+                                modifier = Modifier.clickable(
+                                    indication = null,
+                                    interactionSource = remember { MutableInteractionSource() }
+                                ) {
+                                    toast?.cancel()
+
+                                    when {
+                                        timesClickedOnVersion == 0 -> {
+                                            timesClickedOnVersion += 1
+                                            ctx.copyToClipboard(versionName)
+                                            toast = Toast.makeText(
+                                                ctx,
+                                                versionNameCopiedToClipboard,
+                                                Toast.LENGTH_SHORT
+                                            )
+                                            toast?.show()
+                                        }
+
+                                        isDebugModeEnabled -> {
+                                            toast = Toast.makeText(
+                                                ctx,
+                                                debugModeAlreadyEnabledText,
+                                                Toast.LENGTH_SHORT
+                                            )
+                                            toast?.show()
+                                        }
+
+                                        timesClickedOnVersion < 6 -> {
+                                            timesClickedOnVersion++
+                                            if (timesClickedOnVersion > 2) {
+                                                toast = Toast.makeText(
+                                                    ctx,
+                                                    ctx.getString(
+                                                        R.string.debug_enable_countdown,
+                                                        7 - timesClickedOnVersion,
+                                                    ),
+                                                    Toast.LENGTH_SHORT
+                                                )
+                                            }
+                                            toast?.show()
+                                        }
+
+                                        else -> {
+                                            scope.launch { DebugSettingsStore.debugEnabled.set(true) }
+                                        }
+                                    }
+                                }
+                            )
+                        })
+
+                        TextRow(stringResource(R.string.code_name_string), { CodeNameChip() })
+                        TextRow(stringResource(R.string.version_code), { VersionCodeChip() })
+                        TextRow(stringResource(R.string.build_type), { BuildTypeChip() })
+                    }
+                }
+
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleLargeEmphasized,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = stringResource(R.string.app_tagline),
+                    style = MaterialTheme.typography.bodyLargeEmphasized,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
+
+        Spacer(24.dp)
     }
 
     if (showLanguageSheet) {
         LocalePickerSheet { showLanguageSheet = false }
+    }
+}
+
+@Composable
+private fun TextRow(
+    text: String,
+    tag: @Composable RowScope.() -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Text(
+            text = "$text:",
+            style = MaterialTheme.typography.bodySmallEmphasized
+        )
+        tag()
     }
 }

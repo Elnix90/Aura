@@ -12,10 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.base.components.Spacer
 import org.elnix.aura.base.model.Update
+import org.elnix.aura.i18n.R
 import java.text.SimpleDateFormat
 
 @Composable
@@ -47,7 +49,7 @@ fun UpdateCard(
             Spacer(4.dp)
 
             Text(
-                text = "Version ${update.versionName} (${update.versionCode})",
+                text = stringResource(R.string.version_with_code, update.versionName, update.versionCode),
                 style = MaterialTheme.typography.headlineSmallEmphasized
             )
 
@@ -55,35 +57,35 @@ fun UpdateCard(
 
             update.note?.takeIf { it.isNotEmpty() }?.let {
                 UpdateSection(
-                    title = "Note",
+                    title = stringResource(R.string.update_note),
                     items = it
                 )
             }
 
             update.whatsNew?.takeIf { it.isNotEmpty() }?.let {
                 UpdateSection(
-                    title = "What’s new",
+                    title = stringResource(R.string.update_whats_new),
                     items = it
                 )
             }
 
             update.improved?.takeIf { it.isNotEmpty() }?.let {
                 UpdateSection(
-                    title = "Improvements",
+                    title = stringResource(R.string.update_improvements),
                     items = it
                 )
             }
 
             update.fixed?.takeIf { it.isNotEmpty() }?.let {
                 UpdateSection(
-                    title = "Fixes",
+                    title = stringResource(R.string.update_fixes),
                     items = it
                 )
             }
 
             update.knownIssues?.takeIf { it.isNotEmpty() }?.let {
                 UpdateSection(
-                    title = "Known issues",
+                    title = stringResource(R.string.update_known_issues),
                     items = it
                 )
             }

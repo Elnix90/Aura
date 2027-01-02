@@ -116,16 +116,16 @@ public object CopyPasteUtils {
 
             val (_, uri) = createShareableTextFile(text, "clipboard_${System.currentTimeMillis()}.txt")
                 ?: run {
-                    showToast("Failed to save text to file")
+                    showToast(getString(R.string.failed_save_text_file))
                     return
                 }
 
             shareContent(
                 uri = uri,
-                subject = "Clipboard Content",
-                chooserTitle = "Share Text"
+                subject = getString(R.string.clipboard_content),
+                chooserTitle = getString(R.string.share_text)
             )
-            showToast("Text too large, opening share intent")
+            showToast(getString(R.string.text_too_large_share))
             return
         }
 
@@ -133,10 +133,10 @@ public object CopyPasteUtils {
             val clipData = ClipData.newPlainText(getString(R.string.app_name), text)
             clipboardManager.setPrimaryClip(clipData)
             logD(CONTEXT_TAG) { "Copied to clipboard" }
-            showToast("Copied to clipboard!")
+            showToast(getString(R.string.copied_to_clipboard))
         } catch (e: Exception) {
             logE(CONTEXT_TAG, e) { "Failed to copy to clipboard" }
-            showToast("Failed to copy to clipboard")
+            showToast(getString(R.string.failed_copy_clipboard))
         }
     }
 

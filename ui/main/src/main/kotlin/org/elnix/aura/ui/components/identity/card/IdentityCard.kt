@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +38,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -47,13 +50,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.elnix90.shared.ui.base.components.Spacer
-import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import org.elnix.aura.database.entities.AddressEntity
 import org.elnix.aura.database.models.Identity
 import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ui.base.compositionlocals.LocalCardColorLerpAmount
+import org.elnix.aura.ui.components.identity.date.formatBirthdate
+import org.elnix.aura.ui.components.identity.icon.IdentityIcon
+import org.elnix.aura.ui.components.identity.icon.identityIconInitials
 
 /**
  * Display family using every variable axis of Google Sans Flex
@@ -95,18 +100,20 @@ private fun identityCardTextStyle(
  *
  * @param identity The identity to display.
  * @param onClick Invoked when the card is tapped (typically opens the editor).
- * @param onLongClick Invoked when the card is long-pressed (typically opens the delete confirmation).
+ * @param selected Whether this card is part of the current multi-selection.
+ * @param onLongClick Invoked when the card is long-pressed (typically starts selection).
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun IdentityCard(
     identity: Identity,
-    onDelete: () -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    selected: Boolean = false,
     onLongClick: (() -> Unit)? = null
 ) {
+    val locale = LocalLocale.current.platformLocale
     val linearInterpolationForCardsColor = LocalCardColorLerpAmount.current
     val defaultContainerColor = CardDefaults.cardColors().containerColor
     val colorScheme = MaterialTheme.colorScheme
@@ -179,6 +186,13 @@ fun IdentityCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .then(
+                if (selected) {
+                    Modifier.border(3.dp, colorScheme.primary, cardShape)
+                } else {
+                    Modifier
+                }
+            )
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
@@ -245,14 +259,15 @@ fun IdentityCard(
                             }
                             .background(colorScheme.primaryContainer, decorShape)
                     ) {
-                        Text(
-                            text = identityInitials(identity),
-                            style = identityCardTextStyle(
-                                base = MaterialTheme.typography.titleLargeEmphasized,
-                                fontSize = 22,
-                                lineHeight = 26
+                        IdentityIcon(
+                            icon = identity.entity.icon,
+                            initials = identityIconInitials(
+                                identity.name?.name,
+                                identity.surname?.surname,
+                                identity.entity.label,
                             ),
-                            color = colorScheme.onPrimaryContainer
+                            contentColor = colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(34.dp),
                         )
                     }
 
@@ -305,10 +320,11 @@ fun IdentityCard(
                 }
 
                 identity.birthdate?.birthdate?.let { birthdate ->
+                    val formatted = remember(birthdate, locale) { formatBirthdate(birthdate, locale) } ?: birthdate
                     Spacer(8.dp)
                     IdentityCardLine(
                         icon = R.drawable.cake,
-                        text = birthdate,
+                        text = formatted,
                         contentColor = contentColor,
                         iconBackground = colorScheme.surface.copy(alpha = 0.55f),
                         pillShape = labelShape
@@ -327,20 +343,6 @@ fun IdentityCard(
                             pillShape = labelShape
                         )
                     }
-                }
-
-                Spacer(8.dp)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.End,
-                ) {
-                    DragonIconButton(
-                        icon = R.drawable.delete_forever,
-                        contentDescription = R.string.delete_identity,
-                        isCancel = true,
-                        onClick = onDelete
-                    )
                 }
             }
         }
@@ -402,17 +404,6 @@ private fun IdentityCardLine(
             overflow = TextOverflow.Ellipsis,
         )
     }
-}
-
-private fun identityInitials(identity: Identity): String {
-    val parts = listOfNotNull(identity.name?.name, identity.surname?.surname)
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
-    if (parts.isNotEmpty()) {
-        return parts.take(2).map { it.first().uppercaseChar() }.joinToString("")
-    }
-    val fallback = identity.entity.label?.trim().orEmpty()
-    return if (fallback.isNotEmpty()) fallback.take(2).uppercase() else "?"
 }
 
 /**

@@ -67,6 +67,7 @@ public data class IdentityEntity(
     public val colorSecondary: String? = null,
     public val cardShape: String? = null,
     public val decorShape: String? = null,
+    public val icon: String? = null,
     public val emailId: Long? = null,
     public val nameId: Long? = null,
     public val surnameId: Long? = null,

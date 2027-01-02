@@ -37,7 +37,7 @@ import org.elnix.aura.database.entities.SurnameEntity
         IdentityEntity::class,
         SettingEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 public abstract class AppDatabase : RoomDatabase() {
@@ -71,11 +71,17 @@ public abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE identities ADD COLUMN icon TEXT")
+            }
+        }
+
         public fun getInstance(context: Context): AppDatabase {
             val instance = sharedInstance
                 ?: Room
                     .databaseBuilder(context.applicationContext, AppDatabase::class.java, "room")
-                    .addMigrations(MIGRATION_2_3)
+                    .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
                     .fallbackToDestructiveMigration(true)
                     .build()
             if (sharedInstance == null) sharedInstance = instance

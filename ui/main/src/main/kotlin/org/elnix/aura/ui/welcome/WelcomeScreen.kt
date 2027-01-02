@@ -39,17 +39,14 @@ import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
-import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
-import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.aura.enumsui.onboarding.AgeRange
 import org.elnix.aura.enumsui.onboarding.Country
 import org.elnix.aura.enumsui.onboarding.Gender
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
-import org.elnix.aura.settings.stores.map.UiSettingsStore
 
-private const val PAGE_COUNT = 4
+private const val PAGE_COUNT = 3
 
 /**
  * First launch welcome flow: collects gender, age range and country, one page
@@ -111,14 +108,12 @@ fun WelcomeScreen() {
             val titleRes = when (page) {
                 0 -> R.string.welcome_gender_title
                 1 -> R.string.welcome_age_title
-                2 -> R.string.welcome_country_title
-                else -> R.string.welcome_radius_title
+                else -> R.string.welcome_country_title
             }
             val descriptionRes = when (page) {
                 0 -> R.string.welcome_gender_description
                 1 -> R.string.welcome_age_description
-                2 -> R.string.welcome_country_description
-                else -> R.string.welcome_radius_description
+                else -> R.string.welcome_country_description
             }
             Text(
                 text = stringResource(titleRes),
@@ -157,16 +152,12 @@ fun WelcomeScreen() {
                         label = { stringResource(it.labelRes) },
                     )
 
-                    2 -> SelectionList(
+                    else -> SelectionList(
                         entries = Country.entries,
                         selected = country,
                         onSelect = { country = it },
                         label = { "${it.emoji}  ${it.displayName}  (+${it.dialingCode})" },
                     )
-
-                    else -> DragonSettingsGroup {
-                        Setting(UiSettingsStore.radiusKm)
-                    }
                 }
             }
 
