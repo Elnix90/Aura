@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import io.github.elnix90.core.settings.SettingDao
 import io.github.elnix90.core.settings.SettingEntity
 import org.elnix.aura.database.daos.AddressDao
@@ -61,10 +63,19 @@ public abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var sharedInstance: AppDatabase? = null
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE identities ADD COLUMN colorSecondary TEXT")
+                db.execSQL("ALTER TABLE identities ADD COLUMN cardShape TEXT")
+                db.execSQL("ALTER TABLE identities ADD COLUMN decorShape TEXT")
+            }
+        }
+
         public fun getInstance(context: Context): AppDatabase {
             val instance = sharedInstance
                 ?: Room
                     .databaseBuilder(context.applicationContext, AppDatabase::class.java, "room")
+                    .addMigrations(MIGRATION_2_3)
                     .fallbackToDestructiveMigration(true)
                     .build()
             if (sharedInstance == null) sharedInstance = instance
