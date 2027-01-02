@@ -1,0 +1,7 @@
+1.1.4
+2027-01-02
+[NEW]
+* Icon backgrounds and glyphs now derive their colors from the icon or custom image and adapt to the current theme
+[IMPROVED]
+* Selecting an icon smoothly morphs its shape without changing its colors
+* Identity card icons use the same derived colors as the picker
