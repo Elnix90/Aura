@@ -9,8 +9,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -69,7 +67,7 @@ internal fun DragonGroupScope.RandomAddressSection(
     AnimatedVisibility(visible = !permissionGranted) {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.dragonSettingGroup(),
         ) {
             Text(
                 text = stringResource(R.string.location_permission_required),
@@ -85,7 +83,7 @@ internal fun DragonGroupScope.RandomAddressSection(
     AnimatedVisibility(visible = permissionGranted && message != null) {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.dragonSettingGroup(),
         ) {
             Text(
                 text = message.orEmpty(),
@@ -104,9 +102,7 @@ internal fun DragonGroupScope.RandomAddressSection(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.dragonSettingGroup(),
         ) {
             LoadingIndicator(modifier = Modifier.size(20.dp))
             Text(

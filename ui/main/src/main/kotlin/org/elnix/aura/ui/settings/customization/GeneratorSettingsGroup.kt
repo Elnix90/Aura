@@ -78,6 +78,7 @@ fun GeneratorSettingsGroup() {
             onClick = { showCountrySheet = true },
         )
 
+        Setting(UiSettingsStore.autoNearbyAddress)
         Setting(UiSettingsStore.radiusKm)
     }
 
