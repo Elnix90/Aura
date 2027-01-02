@@ -148,10 +148,12 @@
     <string name="phone_number">Numéro</string>
     <string name="country_france">France</string>
     <string name="random_address_nearby">Adresse aléatoire à proximité</string>
+    <string name="auto_nearby_address">Adresse à proximité à la création</string>
+    <string name="auto_nearby_address_desc">Trouver automatiquement une vraie adresse près de vous lors de la création d’une nouvelle identité</string>
     <string name="address_radius">Rayon (km)</string>
     <string name="location_permission_required">Autorisation de localisation requise</string>
     <string name="generating_address">Recherche d’une adresse aléatoire à proximité…</string>
-    <string name="no_address_found">Aucune rue trouvée à proximité. Essayez un rayon plus grand.</string>
+    <string name="no_address_found">Aucun bâtiment avec numéro trouvé à proximité. Essayez un rayon plus grand.</string>
     <string name="location_unavailable">Impossible de déterminer votre position actuelle.</string>
     <string name="address_service_unreachable">Impossible de joindre le service d’adresses. Vérifiez votre connexion.</string>
     <string name="address_generated">Adresse remplie depuis la carte · à %1$s</string>
@@ -179,6 +181,10 @@
     <string name="welcome_age_description">Les dates de naissance générées seront comprises dans cette tranche.</string>
     <string name="welcome_country_title">Choisir un pays</string>
     <string name="welcome_country_description">Les numéros de téléphone et adresses générés utiliseront ce pays.</string>
+    <string name="welcome_nearby_title">Utiliser une adresse à proximité ?</string>
+    <string name="welcome_nearby_description">Lors de la création d’une identité, Aura peut choisir automatiquement une vraie adresse près de vous au lieu d’une adresse aléatoire dans le monde.</string>
+    <string name="welcome_nearby_enable">Oui, trouver une adresse près de moi</string>
+    <string name="welcome_nearby_disable">Non, générer une adresse aléatoire</string>
     <string name="welcome_radius_title">Choisir un rayon de recherche</string>
     <string name="welcome_radius_description">Distance autour de votre position à explorer lors de la génération d’une adresse à proximité.</string>
     <string name="welcome_back">Retour</string>
@@ -201,6 +207,7 @@
     <string name="identities_delete_title">Supprimer les identités</string>
     <string name="identities_delete_message">Voulez-vous vraiment supprimer les identités sélectionnées ? Les valeurs qui ne sont pas réutilisées par d’autres identités seront également supprimées.</string>
     <string name="location_disabled">La localisation est désactivée. Activez-la pour trouver une adresse à proximité.</string>
+    <string name="location_disabled_title">Localisation désactivée</string>
     <string name="grant_location_permission">Autoriser l’accès à la position</string>
     <string name="open_location_settings">Ouvrir les paramètres de localisation</string>
     <string name="version">Version</string>

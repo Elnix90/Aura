@@ -42,25 +42,29 @@ import org.elnix.aura.enumsui.onboarding.Country
 import org.elnix.aura.enumsui.onboarding.Gender
 import org.elnix.aura.i18n.R
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
+import org.elnix.aura.settings.stores.map.UiSettingsStore
 
-private const val PAGE_COUNT = 3
+private const val PAGE_COUNT = 4
 
 /**
- * First launch welcome flow: collects gender, age range and country, one page
- * each, then stores them to feed the random identity generator.
+ * First launch welcome flow: collects gender, age range, country and whether
+ * nearby address auto-find is enabled, one page each, then stores them to feed
+ * the random identity generator and the address lookup.
  */
 @Composable
 fun WelcomeScreen(
-    onFinish: (Gender, AgeRange, Country) -> Unit,
+    onFinish: (Gender, AgeRange, Country, Boolean) -> Unit,
 ) {
     val savedGender by OnboardingSettingsStore.gender.asState()
     val savedAgeRange by OnboardingSettingsStore.ageRange.asState()
     val savedCountry by OnboardingSettingsStore.country.asState()
+    val savedAutoNearby by UiSettingsStore.autoNearbyAddress.asState()
 
     var page by remember { mutableIntStateOf(0) }
     var gender by remember { mutableStateOf(savedGender) }
     var ageRange by remember { mutableStateOf(savedAgeRange) }
     var country by remember { mutableStateOf(savedCountry) }
+    var autoNearby by remember { mutableStateOf(savedAutoNearby) }
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(
@@ -104,12 +108,14 @@ fun WelcomeScreen(
             val titleRes = when (page) {
                 0 -> R.string.welcome_gender_title
                 1 -> R.string.welcome_age_title
-                else -> R.string.welcome_country_title
+                2 -> R.string.welcome_country_title
+                else -> R.string.welcome_nearby_title
             }
             val descriptionRes = when (page) {
                 0 -> R.string.welcome_gender_description
                 1 -> R.string.welcome_age_description
-                else -> R.string.welcome_country_description
+                2 -> R.string.welcome_country_description
+                else -> R.string.welcome_nearby_description
             }
             Text(
                 text = stringResource(titleRes),
@@ -148,11 +154,22 @@ fun WelcomeScreen(
                         label = { stringResource(it.labelRes) },
                     )
 
-                    else -> SelectionList(
+                    2 -> SelectionList(
                         entries = Country.entries,
                         selected = country,
                         onSelect = { country = it },
                         label = { "${it.emoji}  ${it.displayName}  (+${it.dialingCode})" },
+                    )
+
+                    else -> SelectionList(
+                        entries = listOf(true, false),
+                        selected = autoNearby,
+                        onSelect = { autoNearby = it },
+                        label = {
+                            stringResource(
+                                if (it) R.string.welcome_nearby_enable else R.string.welcome_nearby_disable
+                            )
+                        },
                     )
                 }
             }
@@ -178,7 +195,7 @@ fun WelcomeScreen(
                         if (page < PAGE_COUNT - 1) {
                             page++
                         } else {
-                            onFinish(gender, ageRange, country)
+                            onFinish(gender, ageRange, country, autoNearby)
                         }
                     },
                     modifier = Modifier.weight(1f),

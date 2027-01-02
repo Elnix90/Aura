@@ -152,10 +152,12 @@
     <string name="phone_number">Number</string>
     <string name="country_france">France</string>
     <string name="random_address_nearby">Random address nearby</string>
+    <string name="auto_nearby_address">Nearby address on creation</string>
+    <string name="auto_nearby_address_desc">Automatically find a real address near you when creating a new identity</string>
     <string name="address_radius">Radius (km)</string>
     <string name="location_permission_required">Location permission required</string>
     <string name="generating_address">Finding a random address nearby…</string>
-    <string name="no_address_found">No street found nearby. Try a larger radius.</string>
+    <string name="no_address_found">No addressed building found nearby. Try a larger radius.</string>
     <string name="location_unavailable">Could not determine your current location.</string>
     <string name="address_service_unreachable">Could not reach the address service. Check your connection.</string>
     <string name="address_generated">Address filled from the map · %1$s away</string>
@@ -184,6 +186,10 @@
     <string name="welcome_age_description">Generated birthdates will fall inside this range.</string>
     <string name="welcome_country_title">Choose a country</string>
     <string name="welcome_country_description">Generated phone numbers and addresses will use this country.</string>
+    <string name="welcome_nearby_title">Use nearby addresses?</string>
+    <string name="welcome_nearby_description">When creating an identity, Aura can automatically pick a real address near you instead of a random worldwide one.</string>
+    <string name="welcome_nearby_enable">Yes, find an address near me</string>
+    <string name="welcome_nearby_disable">No, generate a random address</string>
     <string name="welcome_radius_title">Choose a search radius</string>
     <string name="welcome_radius_description">How far around your location to look when generating a nearby address.</string>
     <string name="welcome_back">Back</string>
@@ -207,6 +213,7 @@
     <string name="identities_delete_title">Delete identities</string>
     <string name="identities_delete_message">Are you sure you want to delete the selected identities? Values that are not reused by other identities will also be removed.</string>
     <string name="location_disabled">Location is disabled. Enable location to find a nearby address.</string>
+    <string name="location_disabled_title">Location disabled</string>
     <string name="grant_location_permission">Grant location permission</string>
     <string name="open_location_settings">Open location settings</string>
     <string name="version">Version</string>

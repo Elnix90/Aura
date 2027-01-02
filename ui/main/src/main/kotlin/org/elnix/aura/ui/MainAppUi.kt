@@ -25,6 +25,7 @@ import org.elnix.aura.base.navigaton.NavigationRoute
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
+import org.elnix.aura.settings.stores.map.UiSettingsStore
 import org.elnix.aura.ui.base.Navigator
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.animation.horizontalMetadata
@@ -50,11 +51,12 @@ fun MainAppUi(
     val onboardingCompleted by OnboardingSettingsStore.completed.asState()
     val onboardingScope = rememberCoroutineScope()
     if (!onboardingCompleted) {
-        WelcomeScreen { gender, ageRange, country ->
+        WelcomeScreen { gender, ageRange, country, autoNearby ->
             onboardingScope.launch {
                 OnboardingSettingsStore.gender.set(gender)
                 OnboardingSettingsStore.ageRange.set(ageRange)
                 OnboardingSettingsStore.country.set(country)
+                UiSettingsStore.autoNearbyAddress.set(autoNearby)
                 OnboardingSettingsStore.completed.set(true)
             }
         }

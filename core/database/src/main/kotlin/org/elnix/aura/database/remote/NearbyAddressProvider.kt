@@ -50,9 +50,16 @@ internal data class OverpassResponse(
 
 @Serializable
 internal data class OverpassElement(
+    val lat: Double? = null,
+    val lon: Double? = null,
     val center: OverpassCenter? = null,
     val tags: Map<String, String> = emptyMap(),
-)
+) {
+    fun point(): OverpassCenter? {
+        val resolved = center ?: if (lat != null && lon != null) OverpassCenter(lat, lon) else null
+        return resolved?.takeIf { it.lat != 0.0 && it.lon != 0.0 }
+    }
+}
 
 @Serializable
 internal data class OverpassCenter(
@@ -81,12 +88,13 @@ internal data class NominatimAddress(
 )
 
 /**
- * Finds a random street around the device location using the free
- * OpenStreetMap services.
+ * Finds a random addressed building or house around the device location using
+ * the free OpenStreetMap services.
  *
- * A street is picked from the Overpass API inside the requested radius, then
- * its center point is reversed geocoded with Nominatim to get full address
- * components. Every call happens on [Dispatchers.IO].
+ * An OpenStreetMap element carrying both `addr:housenumber` and `addr:street`
+ * is picked from the Overpass API inside the requested radius, then its point
+ * is reverse geocoded with Nominatim to fill any missing address components.
+ * Every call happens on [Dispatchers.IO].
  */
 @Singleton
 public class NearbyAddressProvider
@@ -110,19 +118,21 @@ public class NearbyAddressProvider
                 val location = currentLocation()
                     ?: return@withContext NearbyAddressResult.LocationUnavailable
 
-                val point = randomStreetCenter(location, radiusMeters)
+                val element = randomAddressedElement(location, radiusMeters)
+                    ?: return@withContext NearbyAddressResult.NoAddressFound
+                val point = element.point()
+                    ?: return@withContext NearbyAddressResult.NoAddressFound
+                val fallback = reverseGeocode(point)
+                val address = buildOsmAddress(element.tags, fallback)
                     ?: return@withContext NearbyAddressResult.NoAddressFound
 
-                val address = reverseGeocode(point)
-                    ?: return@withContext NearbyAddressResult.ServiceUnreachable
-
-                val streetLocation = Location("").apply {
+                val placeLocation = Location("").apply {
                     latitude = point.lat
                     longitude = point.lon
                 }
                 NearbyAddressResult.Success(
                     address = address,
-                    distanceMeters = location.distanceTo(streetLocation).toDouble(),
+                    distanceMeters = location.distanceTo(placeLocation).toDouble(),
                 )
             }
 
@@ -183,11 +193,11 @@ public class NearbyAddressProvider
             return best
         }
 
-        private fun randomStreetCenter(location: Location, radiusMeters: Int): OverpassCenter? {
+        private fun randomAddressedElement(location: Location, radiusMeters: Int): OverpassElement? {
             val query =
                 """
                 [out:json];
-                way["highway"~"^(primary|secondary|tertiary|residential|unclassified)$"]["name"]
+                nwr["addr:housenumber"]["addr:street"]
                   (around:$radiusMeters,${location.latitude},${location.longitude});
                 out center 300;
                 """.trimIndent()
@@ -197,12 +207,13 @@ public class NearbyAddressProvider
             val response = runCatching { json.decodeFromString<OverpassResponse>(body) }.getOrNull()
                 ?: return null
 
-            val candidates = response.elements
-                .filter { it.center != null && it.tags["name"].isNullOrBlank().not() }
-                .mapNotNull { it.center }
-                .filter { it.lat != 0.0 && it.lon != 0.0 }
-
-            return candidates.randomOrNull()
+            return response.elements
+                .filter {
+                    !it.tags["addr:housenumber"].isNullOrBlank() &&
+                        !it.tags["addr:street"].isNullOrBlank() &&
+                        it.point() != null
+                }
+                .randomOrNull()
         }
 
         private fun reverseGeocode(point: OverpassCenter): AddressData? {
@@ -245,3 +256,19 @@ public class NearbyAddressProvider
             }
         }.getOrNull()
     }
+
+internal fun buildOsmAddress(tags: Map<String, String>, reverse: AddressData?): AddressData? {
+    val houseNumber = tags["addr:housenumber"]?.trim().orEmpty()
+    if (houseNumber.isEmpty()) return null
+
+    fun tag(key: String): String? = tags[key]?.trim()?.takeIf { it.isNotEmpty() }
+    return AddressData(
+        street = tag("addr:street") ?: reverse?.street,
+        houseNumber = houseNumber,
+        city = tag("addr:city") ?: reverse?.city,
+        postalCode = tag("addr:postcode") ?: reverse?.postalCode,
+        state = tag("addr:state") ?: reverse?.state,
+        country = tag("addr:country") ?: reverse?.country,
+        additionalInfo = reverse?.additionalInfo,
+    )
+}

@@ -17,6 +17,13 @@ object UiSettingsStore : MapSettingsStore() {
     )
 
     @SettingKey
+    val autoNearbyAddress = boolean(
+        title = R.string.auto_nearby_address,
+        description = R.string.auto_nearby_address_desc,
+        default = false
+    )
+
+    @SettingKey
     val radiusKm = int(
         title = R.string.address_radius,
         description = R.string.address_radius_desc,

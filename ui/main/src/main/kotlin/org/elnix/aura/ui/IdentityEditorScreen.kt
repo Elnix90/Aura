@@ -55,6 +55,7 @@ import io.github.elnix90.shared.ui.base.modifiers.conditional
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
+import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -81,6 +82,7 @@ import org.elnix.aura.ktx.toColor
 import org.elnix.aura.ktx.toHexWithAlpha
 import org.elnix.aura.models.IdentitiesViewModel
 import org.elnix.aura.settings.stores.map.OnboardingSettingsStore
+import org.elnix.aura.settings.stores.map.UiSettingsStore
 import org.elnix.aura.ui.base.activityViewModel
 import org.elnix.aura.ui.base.compositionlocals.LocalNavigator
 import org.elnix.aura.ui.components.burger.MoreOptions
@@ -119,6 +121,7 @@ fun IdentityEditorScreen(
     val gender by OnboardingSettingsStore.gender.asState()
     val ageRange by OnboardingSettingsStore.ageRange.asState()
     val country by OnboardingSettingsStore.country.asState()
+    val autoNearby by UiSettingsStore.autoNearbyAddress.asState()
     val generatorPreferences = remember(gender, ageRange, country) {
         GeneratorPreferences(gender = gender, ageRange = ageRange, country = country)
     }
@@ -199,6 +202,7 @@ fun IdentityEditorScreen(
     var isLoadingNearby by remember { mutableStateOf(false) }
     var addressErrorRes by remember { mutableStateOf<Int?>(null) }
     var locationDisabled by remember { mutableStateOf(false) }
+    var showLocationDisabledDialog by remember { mutableStateOf(false) }
 
     fun hasLocationPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -234,7 +238,8 @@ fun IdentityEditorScreen(
             isLoadingNearby = false
             when (result) {
                 is NearbyAddressResult.Success -> {
-                    val newAddress = (editIdentity.address ?: AddressData()).copy(
+                    val current = latestValues
+                    val newAddress = (current.address ?: AddressData()).copy(
                         street = result.address.street,
                         houseNumber = result.address.houseNumber,
                         city = result.address.city,
@@ -244,7 +249,7 @@ fun IdentityEditorScreen(
                         additionalInfo = result.address.additionalInfo
                     )
 
-                    applyEdit(editIdentity.copy(address = newAddress))
+                    applyEdit(current.copy(address = newAddress))
                     addressErrorRes = null
                     locationDisabled = false
                     ctx.showToast(
@@ -262,6 +267,7 @@ fun IdentityEditorScreen(
                 NearbyAddressResult.LocationDisabled -> {
                     addressErrorRes = R.string.location_disabled
                     locationDisabled = true
+                    showLocationDisabledDialog = true
                 }
 
                 NearbyAddressResult.NoAddressFound -> {
@@ -295,6 +301,29 @@ fun IdentityEditorScreen(
         } else {
             locationPermissionGranted = false
             addressErrorRes = R.string.location_permission_required
+        }
+    }
+
+    var autoNearbyTriggered by remember(identityId) { mutableStateOf(false) }
+
+    LaunchedEffect(isCreatingNew, autoNearby) {
+        if (!isCreatingNew || !autoNearby || autoNearbyTriggered) return@LaunchedEffect
+        autoNearbyTriggered = true
+        // New identities should get their address from the nearby lookup, not a random worldwide one.
+        if (editIdentity.address != null) {
+            editIdentity = editIdentity.copy(address = null)
+        }
+        if (hasLocationPermission()) {
+            locationPermissionGranted = true
+            fetchNearbyAddress()
+        } else {
+            locationPermissionGranted = false
+            requestLocationPermission.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                )
+            )
         }
     }
 
@@ -615,6 +644,21 @@ fun IdentityEditorScreen(
             onDismissRequest = { showDecorShapePicker = false },
             onPicked = { applyEdit(editIdentity.copy(decorShape = it.name)) },
         )
+    }
+
+    if (showLocationDisabledDialog) {
+        UserValidation(
+            title = stringResource(R.string.location_disabled_title),
+            message = stringResource(R.string.location_disabled),
+            validateText = stringResource(R.string.open_location_settings),
+            cancelText = stringResource(R.string.cancel),
+            onDismiss = { showLocationDisabledDialog = false },
+        ) {
+            showLocationDisabledDialog = false
+            runCatching {
+                ctx.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            }
+        }
     }
 }
 
