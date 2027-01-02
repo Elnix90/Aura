@@ -25,6 +25,7 @@ dependencies {
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+    implementation(libs.androidx.palette)
     implementation(libs.reorderable)
     implementation(libs.shapeindicators)
     implementation(libs.shizuku.api)

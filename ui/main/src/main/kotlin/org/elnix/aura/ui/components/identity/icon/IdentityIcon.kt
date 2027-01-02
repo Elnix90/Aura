@@ -18,10 +18,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.palette.graphics.Palette
+import com.google.android.material.color.MaterialColors
 import org.elnix.aura.i18n.R
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
@@ -111,6 +116,31 @@ internal fun brandIconFor(value: String?): BrandIcon? {
     return brandIcons.firstOrNull { it.id == id }
 }
 
+internal data class IconTonalColors(
+    val container: Color,
+    val content: Color,
+)
+
+internal fun iconTonalColors(seed: Color, themePrimary: Color, isLight: Boolean): IconTonalColors {
+    val harmonized = MaterialColors.harmonize(seed.toArgb(), themePrimary.toArgb())
+    val roles = MaterialColors.getColorRoles(harmonized, isLight)
+
+    fun argbColor(argb: Int): Color = Color(argb.toLong() and 0xFFFFFFFFL)
+    return IconTonalColors(
+        container = argbColor(roles.accentContainer),
+        content = argbColor(roles.accent),
+    )
+}
+
+@Composable
+internal fun rememberIconTonalColors(seed: Color): IconTonalColors {
+    val colorScheme = MaterialTheme.colorScheme
+    val isLight = colorScheme.surface.luminance() >= 0.5f
+    return remember(seed, colorScheme.primary, isLight) {
+        iconTonalColors(seed, colorScheme.primary, isLight)
+    }
+}
+
 internal fun identityIconInitials(name: String?, surname: String?, label: String?): String {
     val parts = listOfNotNull(name, surname)
         .map { it.trim() }
@@ -129,6 +159,34 @@ internal fun rememberCustomIcon(icon: String?): ImageBitmap? = remember(icon) {
         val bytes = Base64.decode(icon.removePrefix(ICON_CUSTOM_PREFIX), Base64.DEFAULT)
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
     }.getOrNull()
+}
+
+private fun extractIconSeedColor(bitmap: Bitmap): Color? {
+    val palette = runCatching { Palette.from(bitmap).generate() }.getOrNull() ?: return null
+    val swatch = palette.vibrantSwatch
+        ?: palette.mutedSwatch
+        ?: palette.dominantSwatch
+        ?: palette.swatches.firstOrNull()
+        ?: return null
+    return Color(swatch.rgb.toLong() and 0xFFFFFFFFL)
+}
+
+@Composable
+internal fun rememberCustomIconSeedColor(icon: String?): Color? {
+    val custom = rememberCustomIcon(icon)
+    return remember(custom) {
+        custom?.asAndroidBitmap()?.let(::extractIconSeedColor)
+    }
+}
+
+@Composable
+internal fun rememberIdentityIconColors(icon: String?): IconTonalColors {
+    val colorScheme = MaterialTheme.colorScheme
+    val brand = brandIconFor(icon)
+    val customSeed = rememberCustomIconSeedColor(icon)
+    val custom = icon?.startsWith(ICON_CUSTOM_PREFIX) == true
+    val fallbackSeed = if (custom) colorScheme.secondary else colorScheme.primary
+    return rememberIconTonalColors(brand?.color ?: customSeed ?: fallbackSeed)
 }
 
 @Composable

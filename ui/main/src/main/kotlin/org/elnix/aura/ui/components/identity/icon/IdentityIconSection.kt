@@ -5,7 +5,9 @@
 
 package org.elnix.aura.ui.components.identity.icon
 
-import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -28,8 +30,7 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.toShape
+import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -46,13 +47,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import org.elnix.aura.i18n.R
 
 private val nonSpikyShapes: List<RoundedPolygon> = listOf(
-    MaterialShapes.Cookie4Sided,
     MaterialShapes.Cookie6Sided,
     MaterialShapes.Cookie7Sided,
     MaterialShapes.Cookie9Sided,
@@ -70,7 +71,11 @@ private val nonSpikyShapes: List<RoundedPolygon> = listOf(
     MaterialShapes.PixelCircle,
 )
 
-private val iconCardShape = RoundedCornerShape(16.dp)
+private val iconCardPolygon: RoundedPolygon = MaterialShapes.Cookie4Sided
+
+private fun Morph.toShape(progress: Float): Shape = GenericShape { _, _ ->
+    this@toShape.toPath(progress, this)
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -83,6 +88,7 @@ internal fun IdentityIconSection(
     var query by remember { mutableStateOf("") }
     val filtered = remember(query) { brandIcons.filter { it.matches(query) } }
     val customSelected = selectedIcon?.startsWith(ICON_CUSTOM_PREFIX) == true
+    val customSeed = rememberCustomIconSeedColor(selectedIcon)
     val defaultLabel = stringResource(R.string.icon_default)
     val customLabel = stringResource(R.string.icon_custom)
 
@@ -126,7 +132,7 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = selectedIcon.isNullOrBlank(),
                     label = defaultLabel,
-                    accent = MaterialTheme.colorScheme.primary,
+                    seedColor = MaterialTheme.colorScheme.primary,
                     onClick = { onSelect(null) },
                 ) {
                     Text(
@@ -140,7 +146,7 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = customSelected,
                     label = customLabel,
-                    accent = MaterialTheme.colorScheme.secondary,
+                    seedColor = customSeed ?: MaterialTheme.colorScheme.secondary,
                     onClick = onImport,
                 ) {
                     if (customSelected) {
@@ -165,7 +171,7 @@ internal fun IdentityIconSection(
                 IconOption(
                     selected = selected,
                     label = brand.name,
-                    accent = brand.color,
+                    seedColor = brand.color,
                     onClick = { onSelect(brand.value) },
                 ) {
                     Icon(
@@ -184,22 +190,22 @@ internal fun IdentityIconSection(
 private fun IconOption(
     selected: Boolean,
     label: String,
-    accent: Color,
+    seedColor: Color,
     onClick: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = MaterialTheme.colorScheme
-    val selectedPolygon = remember(selected) {
-        if (selected) nonSpikyShapes.random() else null
-    }
-    val shape: Shape = selectedPolygon?.toShape() ?: iconCardShape
-    val selectedColor = remember(selected) {
-        if (selected) listOf(colorScheme.secondary, colorScheme.tertiary).random() else Color.Transparent
-    }
-    val background by animateColorAsState(
-        if (selected) selectedColor else accent.copy(alpha = 0.16f)
+    val colors = rememberIconTonalColors(seedColor)
+    val animatedPolygon = remember { nonSpikyShapes.random() }
+    val morph = remember(animatedPolygon) { Morph(iconCardPolygon, animatedPolygon) }
+    val morphProgress by animateFloatAsState(
+        targetValue = if (selected) 1f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "iconShapeMorph",
     )
-    val contentColor = if (selected) contentColorFor(selectedColor) else accent
+    val shape = remember(morph, morphProgress) { morph.toShape(morphProgress) }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -211,10 +217,10 @@ private fun IconOption(
             modifier = Modifier
                 .size(56.dp)
                 .clip(shape)
-                .background(background)
+                .background(colors.container)
                 .clickable(onClick = onClick),
         ) {
-            CompositionLocalProvider(LocalContentColor provides contentColor) {
+            CompositionLocalProvider(LocalContentColor provides colors.content) {
                 content()
             }
         }
