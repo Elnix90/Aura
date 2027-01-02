@@ -1,0 +1,18 @@
+1.1.5
+2027-01-02
+[NEW]
+* Onboarding now asks whether new identities should automatically use a nearby address
+* Nearby address auto-find can be enabled or disabled in generator settings
+[IMPROVED]
+* Nearby addresses now pick a real building with a house number instead of a random street point
+* Phone numbers use realistic mobile prefixes per country (French numbers use 06/07)
+* Identity cards show the label as the title and the full name in the chip
+* Card phone line uses a rounded Google Fonts phone icon
+* Shape picker previews are a compact 40dp
+* Settings bottom bar no longer overlaps the 3-button navigation bar
+* Address finding status and loading messages use the standard settings group styling
+[FIXED]
+* Icons render and can be selected again in the icon picker
+* Identity card click ripple follows the rounded card shape
+* The empty notes screen no longer flashes while the app loads
+* A popup explains when location is disabled during nearby address lookup
