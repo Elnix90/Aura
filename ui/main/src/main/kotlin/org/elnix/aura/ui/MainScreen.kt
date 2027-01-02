@@ -99,7 +99,7 @@ fun MainScreen(
         fab = {
             AnimatedFab(
                 icon = R.drawable.add,
-                minSize = 88.dp,
+                minSize = 70.dp,
                 containerColor = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.align(Alignment.BottomEnd)
             ) {
