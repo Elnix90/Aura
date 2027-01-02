@@ -61,8 +61,13 @@ public class RandomIdentityProvider
         public fun randomPhoneCountry(preferences: GeneratorPreferences = GeneratorPreferences()): Country =
             preferences.country
 
-        public fun randomPhoneNumber(country: Country): String =
-            (1..country.numberLength).map { Random.nextInt(10) }.joinToString(separator = "")
+        public fun randomPhoneNumber(country: Country): String {
+            val prefix = country.mobilePrefixes.randomOrNull().orEmpty()
+                .take(country.numberLength)
+            val suffixLength = (country.numberLength - prefix.length).coerceAtLeast(0)
+            val suffix = (1..suffixLength).map { Random.nextInt(10) }.joinToString(separator = "")
+            return prefix + suffix
+        }
 
         public fun randomPhone(preferences: GeneratorPreferences = GeneratorPreferences()): String {
             val country = randomPhoneCountry(preferences)
