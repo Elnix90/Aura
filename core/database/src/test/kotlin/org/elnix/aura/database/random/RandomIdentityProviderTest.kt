@@ -132,6 +132,33 @@ class RandomIdentityProviderTest {
     }
 
     @Test
+    fun `french mobile numbers use 06 or 07 without 04`() {
+        val preferences = GeneratorPreferences(country = Country.France)
+        repeat(100) {
+            val phone = provider.randomPhone(preferences)
+            assertTrue(phone.startsWith("+33"))
+            val national = phone.removePrefix("+33")
+            assertEquals(Country.France.numberLength, national.length)
+            assertTrue(national.first() in setOf('6', '7'))
+            assertTrue(!national.startsWith("4"))
+        }
+    }
+
+    @Test
+    fun `every country generates a mobile prefix matching its length`() {
+        Country.entries.forEach { country ->
+            assertTrue(country.name, country.mobilePrefixes.isNotEmpty())
+            assertTrue(country.name, country.mobilePrefixes.all { it.length in 1..country.numberLength })
+            repeat(30) {
+                val national = provider.randomPhoneNumber(country)
+                assertEquals(country.name, country.numberLength, national.length)
+                assertTrue(country.name, national.all { it.isDigit() })
+                assertTrue(country.name, country.mobilePrefixes.any { national.startsWith(it) })
+            }
+        }
+    }
+
+    @Test
     fun `parsePhoneCountry matches the longest dialing code prefix`() {
         val fr = "+33612345678".parsePhoneCountry()
         assertEquals(Country.France, fr?.first)
