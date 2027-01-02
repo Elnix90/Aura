@@ -21,8 +21,8 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "org.elnix.aura"
-        versionName = "1.1.0"
-        versionCode = 2
+        versionName = "1.1.1"
+        versionCode = 3
     }
 
     val hasSigningConfig = env("KEYSTORE_FILE") != null &&
