@@ -2,15 +2,11 @@ package org.elnix.aura.ui.settings.debug
 
 import android.system.Os.kill
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
@@ -48,17 +44,11 @@ fun DebugTab() {
         DragonSettingsGroup(R.string.ui_flow_and_debug) {
             DragonButton(
                 onClick = { scope.launch { PrivateSettingsStore.lastSeenVersionCodeWhatsNew.reset() } },
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth()
             ) {
                 Text(text = "Show What's New sheet")
             }
 
-            Setting(DebugSettingsStore.forceAppLanguageSelector)
             Setting(PrivateSettingsStore.hideBetaVersionWarning)
-            Setting(DebugSettingsStore.showFps)
-            Setting(DebugSettingsStore.showKillLauncherActionInActionPicker)
         }
 
         DragonSettingsGroup(R.string.risky) {
@@ -67,23 +57,14 @@ fun DebugTab() {
                     @Suppress("DIVISION_BY_ZERO")
                     5 / 0
                 },
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth()
             ) { Text(text = "What is 5 / 0? \uD83E\uDD2F") }
 
             DragonButton(
-                modifier = Modifier
-                    .padding(horizontal = 10.dp)
-                    .fillMaxWidth(),
-                onClick = { LifecycleUtils.closeApp(ctx as ComponentActivity) }
+                onClick = { LifecycleUtils.closeApp(ctx as ComponentActivity) },
             ) { Text("Close app (gently)") }
 
             DragonButton(
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth(),
-                onClick = { kill(9, 9) }
+                onClick = { kill(9, 9) },
             ) { Text("☠\uFE0F Kill Process") }
         }
 
@@ -95,9 +76,6 @@ fun DebugTab() {
                     DragonButton(
                         onClick = { scope.launch { store.resetAll() } },
                         isCancel = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
                     ) {
                         Text("Reset ${store.name}")
                     }

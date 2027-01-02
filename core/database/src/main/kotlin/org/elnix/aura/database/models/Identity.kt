@@ -24,6 +24,9 @@ public data class Identity(
     public fun toValues(): IdentityValues = IdentityValues(
         label = entity.label,
         color = entity.color,
+        colorSecondary = entity.colorSecondary,
+        cardShape = entity.cardShape,
+        decorShape = entity.decorShape,
         email = email?.email,
         name = name?.name,
         surname = surname?.surname,

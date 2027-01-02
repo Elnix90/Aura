@@ -20,13 +20,6 @@ object DebugSettingsStore : MapSettingsStore() {
     )
 
     @SettingKey
-    val forceAppLanguageSelector = boolean(
-        title = R.string.force_app_language_selector,
-        description = R.string.force_app_language_selector_desc,
-        default = false
-    )
-
-    @SettingKey
     val enableLogging = boolean(
         title = R.string.enable_logging,
         description = R.string.enable_logging_desc,
@@ -60,19 +53,5 @@ object DebugSettingsStore : MapSettingsStore() {
     val filterTag = string(
         title = R.string.filter_tag,
         default = ""
-    )
-
-    @SettingKey
-    val showFps = boolean(
-        title = R.string.show_fps,
-        description = R.string.show_fps_desc,
-        default = false
-    )
-
-    @SettingKey
-    val showKillLauncherActionInActionPicker = boolean(
-        title = R.string.show_kill_launcher_action,
-        description = R.string.show_kill_launcher_action_desc,
-        default = false
     )
 }

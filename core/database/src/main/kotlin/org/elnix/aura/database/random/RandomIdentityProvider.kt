@@ -1,6 +1,7 @@
 package org.elnix.aura.database.random
 
 import org.elnix.aura.database.models.AddressData
+import org.elnix.aura.database.models.IdentityCardShape
 import org.elnix.aura.database.models.IdentityValues
 import org.elnix.aura.enumsui.onboarding.AgeRange
 import org.elnix.aura.enumsui.onboarding.Country
@@ -22,17 +23,20 @@ import kotlin.random.Random
 public class RandomIdentityProvider
     @Inject
     constructor() {
-        public fun randomName(preferences: GeneratorPreferences = GeneratorPreferences()): String =
-            when (preferences.gender) {
-                Gender.Male -> RandomData.maleFirstNames.random()
-                Gender.Female -> RandomData.femaleFirstNames.random()
-                Gender.Any -> RandomData.firstNames.random()
+        public fun randomName(preferences: GeneratorPreferences = GeneratorPreferences()): String {
+            val names = countryNames(preferences.country)
+            return when (preferences.gender) {
+                Gender.Male -> names.maleFirstNames.random()
+                Gender.Female -> names.femaleFirstNames.random()
+                Gender.Any -> names.firstNames.random()
             }
+        }
 
-        public fun randomSurname(): String = RandomData.surnames.random()
+        public fun randomSurname(preferences: GeneratorPreferences = GeneratorPreferences()): String =
+            countryNames(preferences.country).surnames.random()
 
         public fun randomEmail(preferences: GeneratorPreferences = GeneratorPreferences()): String =
-            buildEmail(randomName(preferences), randomSurname())
+            buildEmail(randomName(preferences), randomSurname(preferences))
 
         private fun buildEmail(firstName: String, surname: String): String {
             val localPart = buildString {
@@ -102,9 +106,12 @@ public class RandomIdentityProvider
 
         public fun IdentityValues?.randomizeAll(preferences: GeneratorPreferences = GeneratorPreferences()): IdentityValues {
             val firstName = randomName(preferences)
-            val surname = randomSurname()
+            val surname = randomSurname(preferences)
             return (this ?: IdentityValues()).copy(
                 color = randomColorHex(),
+                colorSecondary = randomColorHex(),
+                cardShape = IdentityCardShape.defaultCardShape.name,
+                decorShape = IdentityCardShape.decorShapes.random().name,
                 email = buildEmail(firstName, surname),
                 name = firstName,
                 surname = surname,

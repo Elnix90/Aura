@@ -1,15 +1,9 @@
 package org.elnix.aura.ui
 
 import android.annotation.SuppressLint
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.annotation.DrawableRes
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -125,26 +119,17 @@ fun SettingsScreen(
             BetaVersionWarning(BetaVersionType.Custom(R.string.signature_not_matched))
         }
 
-        DragonSettingsGroup(R.string.common_settings) {
+        DragonSettingsGroup {
             RouteItem(NavigationRoute.Appearance)
             RouteItem(NavigationRoute.Behavior)
 
-            val forceAppLanguageSelector by DebugSettingsStore.forceAppLanguageSelector.asState()
             SettingsItem(
                 title = stringResource(R.string.language),
                 icon = R.drawable.web,
-                onClick = {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !forceAppLanguageSelector) {
-                        openSystemLanguageSettings(ctx)
-                    } else {
-                        showLanguageSheet = true
-                    }
-                }
+                onClick = { showLanguageSheet = true }
             )
-        }
 
-        AnimatedVisibility(isDebugModeEnabled) {
-            DragonSettingsGroup(R.string.advanced) {
+            if (isDebugModeEnabled) {
                 RouteItem(NavigationRoute.Debug)
             }
         }
@@ -324,12 +309,4 @@ fun SettingsScreen(
     if (showLanguageSheet) {
         LocalePickerSheet { showLanguageSheet = false }
     }
-}
-
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun openSystemLanguageSettings(ctx: Context) {
-    val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS).apply {
-        data = Uri.fromParts("package", ctx.packageName, null)
-    }
-    ctx.startActivity(intent)
 }

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -29,17 +28,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.github.skydoves.colorpicker.compose.HsvColorPicker
-import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 import io.github.elnix90.shared.ui.base.animation.Icon
 import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
+import io.github.elnix90.shared.ui.dragon.colors.GradientColorPicker
 import kotlinx.coroutines.launch
 import org.elnix.aura.i18n.R
 import org.elnix.aura.ktx.randomColor
 import org.elnix.aura.ktx.toColor
+import org.elnix.aura.ktx.toHexWithAlpha
 
 @Composable
 fun ColorPickerDialog(
@@ -50,8 +48,8 @@ fun ColorPickerDialog(
     val clipboardManager = LocalClipboard.current
     val scope = rememberCoroutineScope()
 
-    val controller = rememberColorPickerController()
-    var hexCode by remember { mutableStateOf("") }
+    var color by remember { mutableStateOf(initialColor ?: randomColor()) }
+    val hexCode = color.toHexWithAlpha.removePrefix("#")
 
     val pastingIconStatus = rememberAnimatedIcon()
     val copyIconStatus = rememberAnimatedIcon()
@@ -61,7 +59,7 @@ fun ColorPickerDialog(
         onDismissRequest = onDismissRequest,
         icon = {
             Icon(
-                painter = painterResource(R.drawable.colorize_filled),
+                painter = androidx.compose.ui.res.painterResource(R.drawable.colorize_filled),
                 contentDescription = null
             )
         },
@@ -69,7 +67,7 @@ fun ColorPickerDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onAddNewColor(controller.selectedColor.value)
+                    onAddNewColor(color)
                     onDismissRequest()
                 }
             ) {
@@ -109,13 +107,9 @@ fun ColorPickerDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-                HsvColorPicker(
-                    modifier = Modifier.height(250.dp),
-                    controller = controller,
-                    onColorChanged = {
-                        hexCode = it.hexCode
-                    },
-                    initialColor = initialColor
+                GradientColorPicker(
+                    actualColor = color,
+                    onColorSelected = { color = it }
                 )
 
                 Row(
@@ -132,7 +126,7 @@ fun ColorPickerDialog(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(MaterialTheme.shapes.large)
-                            .background(controller.selectedColor.value)
+                            .background(color)
                     )
                     Text("#$hexCode")
                 }
@@ -155,10 +149,9 @@ fun ColorPickerDialog(
 
                             clip.getItemAt(0).coerceToText(context)?.toString()?.let { pasted ->
                                 try {
-                                    controller.selectByColor(color = pasted.toColor(), fromUser = true)
+                                    color = pasted.trim().toColor()
                                     pastingIconStatus.setSuccess()
                                 } catch (_: Exception) {
-                                    // Decrypt failed from clipboard, no need to log that
                                     pastingIconStatus.setError()
                                 }
                             }
@@ -166,8 +159,7 @@ fun ColorPickerDialog(
                     }
 
                     randomColorStatus.Icon(R.drawable.shuffle) {
-                        val randomColor = randomColor(minLuminance = 1f)
-                        controller.selectByColor(randomColor, true)
+                        color = randomColor(minLuminance = 1f)
                         randomColorStatus.setSuccess()
                     }
                 }
