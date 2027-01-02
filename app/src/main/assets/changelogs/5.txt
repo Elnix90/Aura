@@ -1,0 +1,15 @@
+1.1.3
+2027-01-02
+[NEW]
+* Identity editor now shows a live preview of the current card at the top
+* Icon picker uses brand colours and the search field has a clear button
+* Nearby random address shows a loading indicator and announces the distance in the confirmation toast
+* French name lists expanded with 200+ male and female first names and 100 surnames
+* Email suggestions now include common providers plus domains from the selected country
+[IMPROVED]
+* Shape and colour rows in the editor show their previews first
+* Phone numbers on identity cards are formatted for the detected country
+* Welcome onboarding now only appears on first launch
+[FIXED]
+* Removed the linear card colour interpolation setting
+* Release changelogs are now bundled with the app

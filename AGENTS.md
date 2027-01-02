@@ -56,6 +56,39 @@ mise exec -- ./gradlew <task>   # any other Gradle task
 - `.editorconfig` is the single source of truth for ktlint / IDE formatting; `ktlint` 1.8.0 is pinned in
   `mise.toml`. `ktlint` must report zero errors before committing.
 
+### Release process
+
+1. Bump `versionName` and increment `versionCode` by 1 in `app/build.gradle.kts` (e.g. 1.1.2 / 4 ->
+   1.1.3 / 5).
+2. Add the next numeric changelog file in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`
+   using `changelog_template.txt`: version line, date line, `[NEW]` / `[IMPROVED]` / `[FIXED]` /
+   `[ISSUES]` section markers, then `* ` bullets. Installers pick the highest numbered file.
+3. Mirror the same file to `app/src/main/assets/changelogs/<versionCode>.txt`. The
+   `copyChangelogsToAssets` Gradle task (wired to `preBuild` in `app/build.gradle.kts`) copies the
+   fastlane folder into assets so the in-app changelog works; keep the generated asset tracked in git so
+   the working tree stays clean after builds.
+4. Open a PR titled `chore(release): X.Y.Z`, wait for all CI checks to pass, merge to `main`, then
+   push tag `vX.Y.Z`. `.github/workflows/release.yml` triggers on `v*` tags, reads
+   `.github/scripts/read-changelog.sh` (latest numeric fastlane file) for the release body and creates
+   the GitHub Release. Previous releases have both `vX.Y.Z` and `X.Y.Z` tags on the release commit
+   because the release action uses the plain version name.
+5. Release workflow quirks: output files are still named `DragonLauncher-<version>.apk` and the release
+   body still warns about "Dragon" / Play Protect (legacy naming from a sister app). Leave those alone
+   unless asked. Signing is read from `.env` locally; in CI it comes from `KEYSTORE_FILE_B64`,
+   `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` secrets. Never commit `.env`.
+
+### Validation before commit / PR
+
+- Run `mise exec -- ktlint` (must be zero errors) and
+  `mise exec -- ./gradlew :app:assembleDebug testDebugUnitTest lint --console=plain -q`.
+- Locally the build prints `No signing config found, APK will be unsigned`; that is expected without
+  `.env` signing values.
+- Useful tests: `core/database/src/test/.../random/RandomIdentityProviderTest.kt` covers names, emails,
+  phones, addresses and country preferences; `ui/main/src/test/.../IdentityHelpersTest.kt` covers
+  initials, birthdate/phone formatting and nearby distance formatting.
+- GitHub PR checks can be watched with `gh pr checks <number> --watch --interval 10`; PRs are merged
+  on GitHub (`gh pr merge`), then tag the merged commit on `main`.
+
 ## Conventions
 
 - Conventional Commits, enforced by pre-commit: `feat|fix|chore|refactor|perf|style|docs|test|ci|build`.
@@ -81,6 +114,75 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   `<module>/src/androidTest/kotlin`. Add a test for new generator/branch logic.
 - Design: Material 3 Expressive — bold shapes, tonal surfaces, bouncy specs from `shared-ui`. Keep
   accessibility (content descriptions, touch targets, scalable text) intact.
+
+## Domain notes and gotchas
+
+### Internationalization
+
+- Every user-visible string must have both an English entry in
+  `core/i18n/src/main/res/values/strings.xml` and a French entry in
+  `core/i18n/src/main/res/values-fr/strings.xml`. Keep keys identical and remove resources when their
+  feature/setting is removed.
+- Prefer vector drawables in `core/i18n/src/main/res/drawable` over deprecated Material icon
+  dependencies. New icons used in this batch: `location_on.xml`.
+- Format string arguments with positional placeholders (`%1$s`) and pass them from
+  `ctx.getString(R.string.x, arg)`.
+
+### Onboarding and settings persistence
+
+- `OnboardingSettingsStore.completed` defaults to `false`; `MainAppUi` shows `WelcomeScreen` only while
+  it is false.
+- Do not launch onboarding completion writes from a `rememberCoroutineScope` inside `WelcomeScreen`:
+  when `completed` flips, the welcome branch leaves composition and cancels that scope before all writes
+  finish, causing onboarding to reappear after updates. `WelcomeScreen` now takes an
+  `onFinish(Gender, AgeRange, Country)` callback and `MainAppUi` launches the writes in its own retained
+  `rememberCoroutineScope`.
+- Settings stores live in `core/settings/.../stores/map`, are registered through `AllStores` (Hilt/KSP
+  annotation processing in `:app`), and are read with `.asState()`. New settings need wiring through their
+  store, any composition-local, UI usage, and both EN/FR strings; deleting a setting means grepping for
+  all of those (the removed linear card colour interpolation touched `UiSettingsStore`,
+  `ProvideCompositionLocals`, `LocalCardColorLerpAmount`, `IdentityCard`, `AppearanceTab` and legacy
+  strings).
+
+### Identity editor and card
+
+- `IdentityEditorScreen` auto-saves edits (debounced `persistIdentity` + save on focus loss/back), shows
+  a live `IdentityCard` preview at the top built with `IdentityValues.toPreviewIdentity(id)` and uses
+  `create_identity` ("Create identity") for new identities vs `edit_identity` ("Edit identity").
+- `IdentityCard` keeps decorative background shapes animated, but the identity icon must not zoom or
+  rotate. Card phone values are rendered through the shared `formatPhoneValue()` helper.
+- Editor appearance rows: `AppearanceColorRow` shows the colour preview first (40dp) and has no boxed
+  `colorize_filled` icon; `AppearanceShapeRow` shows `ShapePreview(size = 48.dp)` first and has no boxed
+  `shapes` icon. `ShapePreview` uses `aspectRatio(1f, true)` so shapes never stretch, including in the
+  `ShapePickerSheet` grid (keep its spacing/content padding as-is).
+- Icon picker (`IdentityIconSection` / `IdentityIcon`): built-in `BrandIcon` entries carry an approximate
+  brand `Color`; unselected icons sit in a 56dp rounded rectangle with `accent.copy(alpha = 0.16f)` and
+  are tinted `accent` (default option uses `colorScheme.primary`, custom option uses
+  `colorScheme.secondary`, brands use their brand colour). Selected options keep the existing random
+  Material shape and secondary/tertiary background. Search field trailing `IconButton` clears the query
+  and is only enabled when non-empty; it uses the `close` drawable and `clear_search` content
+  description.
+
+### Random data and nearby addresses
+
+- `RandomIdentityProvider` is seeded from `GeneratorPreferences` (country, gender, age range). Country
+  name lists live in `core/database/.../random/CountryNames.kt`; `frenchNames` intentionally has 200
+  male first names, 200 female first names and 100 surnames, and tests require every `Country` to have at
+  least 5 entries in each list. Keep `countryNames(country)` exhaustive and covered by
+  `RandomIdentityProviderTest`.
+- Email suggestions are defined in `core/database/.../random/EmailDomains.kt`:
+  `globalEmailDomains` is `gmail.com`, `outlook.com`, `proton.me`, and `emailDomainsFor(country)` appends
+  3 country-specific providers so each country gets 6 unique domains. Any new `Country` enum entry must
+  be added to the exhaustive `when` in `emailDomainsFor`. `RandomIdentityProvider.randomEmail` uses the
+  preference country. Do not reintroduce the old generic 26-domain list in `RandomData`.
+- `NearbyAddressProvider` returns `distanceMeters` in its `Success` result. `IdentityEditorScreen` shows
+  success as a toast formatted by `formatNearbyDistance()` (`m` under 1 km, localized `km` above) and
+  shows permission/location/no-address errors inline in `RandomAddressSection`.
+- `RandomAddressSection` lives inside the existing `DragonSettingsGroup(R.string.identity_address)`
+  `DragonGroupScope`; do not stack another `.dragonSettingGroup()` wrapper or replace the group's
+  row/column scopes. Its button uses the `location_on` icon and swaps it for a `LoadingIndicator` via
+  `AnimatedContent` while loading. Status/permission/loading blocks should each be a single child inside
+  their own `AnimatedVisibility` so layout does not jump or stack siblings.
 
 ## Dependency notes
 
