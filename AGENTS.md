@@ -5,8 +5,10 @@ Context and rules for anyone (human or AI) working in this repository.
 ## Project
 
 Aura ("Lie a little") is an offline-first Android app that generates and manages fake identities
-(names, birthdates, addresses, emails, phones, notes) for privacy. Kotlin + Jetpack Compose,
-Material 3 Expressive styling, single-activity, edge-to-edge.
+(names, birthdates, addresses, emails, phones, notes) for privacy. Aura creates disposable identities
+and cards for places like grocery stores, shops, loyalty programs and sign-up forms (for example a
+loyalty card for a specific supermarket), so the data is intentionally fake and each card can be
+different. Kotlin + Jetpack Compose, Material 3 Expressive styling, single-activity, edge-to-edge.
 
 - Repository: https://github.com/Elnix90/Aura (default branch `main`)
 - License: GPL-3.0
@@ -84,8 +86,10 @@ mise exec -- ./gradlew <task>   # any other Gradle task
 - Locally the build prints `No signing config found, APK will be unsigned`; that is expected without
   `.env` signing values.
 - Useful tests: `core/database/src/test/.../random/RandomIdentityProviderTest.kt` covers names, emails,
-  phones, addresses and country preferences; `ui/main/src/test/.../IdentityHelpersTest.kt` covers
-  initials, birthdate/phone formatting and nearby distance formatting.
+  phones, mobile prefixes, addresses and country preferences;
+  `core/database/src/test/.../remote/NearbyAddressProviderTest.kt` covers OSM address tag merging and
+  element points; `ui/main/src/test/.../IdentityHelpersTest.kt` covers initials, birthdate/phone
+  formatting and nearby distance formatting.
 - GitHub PR checks can be watched with `gh pr checks <number> --watch --interval 10`; PRs are merged
   on GitHub (`gh pr merge`), then tag the merged commit on `main`.
 
@@ -124,7 +128,9 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   `core/i18n/src/main/res/values-fr/strings.xml`. Keep keys identical and remove resources when their
   feature/setting is removed.
 - Prefer vector drawables in `core/i18n/src/main/res/drawable` over deprecated Material icon
-  dependencies. New icons used in this batch: `location_on.xml`.
+  dependencies. The card phone line uses `call.xml`, exported from Google Fonts Material Symbols
+  Rounded `call/fill1` (960 viewport with `translateY="960"` so the `0 -960 960 960` SVG viewBox maps
+  into Android coordinates); `location_on.xml` is the location fallback icon in the address section.
 - Format string arguments with positional placeholders (`%1$s`) and pass them from
   `ctx.getString(R.string.x, arg)`.
 
@@ -134,9 +140,13 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   it is false.
 - Do not launch onboarding completion writes from a `rememberCoroutineScope` inside `WelcomeScreen`:
   when `completed` flips, the welcome branch leaves composition and cancels that scope before all writes
-  finish, causing onboarding to reappear after updates. `WelcomeScreen` now takes an
-  `onFinish(Gender, AgeRange, Country)` callback and `MainAppUi` launches the writes in its own retained
+  finish, causing onboarding to reappear after updates. `WelcomeScreen` takes an
+  `onFinish(Gender, AgeRange, Country, Boolean)` callback (the boolean is whether nearby address
+  auto-find is enabled) and `MainAppUi` launches the writes in its own retained
   `rememberCoroutineScope`.
+- `UiSettingsStore.autoNearbyAddress` defaults to `false`; the welcome flow has a fourth page asking
+  whether nearby address auto-find should be enabled for new identities, and the choice is stored in
+  `UiSettingsStore` (also editable in `GeneratorSettingsGroup` next to the radius setting).
 - Settings stores live in `core/settings/.../stores/map`, are registered through `AllStores` (Hilt/KSP
   annotation processing in `:app`), and are read with `.asState()`. New settings need wiring through their
   store, any composition-local, UI usage, and both EN/FR strings; deleting a setting means grepping for
@@ -149,8 +159,22 @@ mise exec -- ./gradlew <task>   # any other Gradle task
 - `IdentityEditorScreen` auto-saves edits (debounced `persistIdentity` + save on focus loss/back), shows
   a live `IdentityCard` preview at the top built with `IdentityValues.toPreviewIdentity(id)` and uses
   `create_identity` ("Create identity") for new identities vs `edit_identity` ("Edit identity").
+- When creating a new identity with `autoNearbyAddress` enabled, `IdentityEditorScreen` clears the
+  random worldwide address that `randomizeAll` would have generated and auto-triggers the nearby
+  address lookup once. It requests location permission if missing, shows the inline permission error
+  on denial, and opens a `UserValidation` popup ("Location disabled") with open-location-settings/cancel
+  when `NearbyAddressResult.LocationDisabled` is returned. Apply async lookup results with
+  `latestValues` so edits made while loading are not overwritten; without auto-find (or for existing
+  identities) the generator still fills a random address.
 - `IdentityCard` keeps decorative background shapes animated, but the identity icon must not zoom or
   rotate. Card phone values are rendered through the shared `formatPhoneValue()` helper.
+- `IdentityCard` text content is intentionally split: the big title is the mandatory non-blank label
+  (falling back to the full name and then `identity_label`), while the chip shows the full name when
+  present. Keep the existing title/chip styling unchanged when editing this content.
+- The card's click/ripple hitbox must follow the rounded card shape: keep `.clip(cardShape)` before
+  `.combinedClickable` (and before the selection border) so the touch zone is not rectangular.
+- `SettingsScaffold` applies `.navigationBarsPadding()` to its bottom bar column so the bottom bar
+  never overlaps Android's 3-button navigation bar; keep this when touching the scaffold.
 - Editor appearance rows: `AppearanceColorRow` shows the colour preview first (40dp) and has no boxed
   `colorize_filled` icon; `AppearanceShapeRow` shows `ShapePreview(size = 48.dp)` first and has no boxed
   `shapes` icon. `ShapePreview` uses `aspectRatio(1f, true)` so shapes never stretch, including in the
@@ -174,19 +198,32 @@ mise exec -- ./gradlew <task>   # any other Gradle task
   male first names, 200 female first names and 100 surnames, and tests require every `Country` to have at
   least 5 entries in each list. Keep `countryNames(country)` exhaustive and covered by
   `RandomIdentityProviderTest`.
+- `Country` defines `mobilePrefixes`; `RandomIdentityProvider.randomPhoneNumber` picks one prefix and
+  fills the rest with random digits up to `numberLength`. French national numbers start with `6` or `7`
+  after `+33` (national `06`/`07`, never `04`). Keep every country's prefixes non-empty and no longer
+  than `numberLength`, and update `RandomIdentityProviderTest` when changing prefixes or lengths.
 - Email suggestions are defined in `core/database/.../random/EmailDomains.kt`:
   `globalEmailDomains` is `gmail.com`, `outlook.com`, `proton.me`, and `emailDomainsFor(country)` appends
   3 country-specific providers so each country gets 6 unique domains. Any new `Country` enum entry must
   be added to the exhaustive `when` in `emailDomainsFor`. `RandomIdentityProvider.randomEmail` uses the
   preference country. Do not reintroduce the old generic 26-domain list in `RandomData`.
-- `NearbyAddressProvider` returns `distanceMeters` in its `Success` result. `IdentityEditorScreen` shows
-  success as a toast formatted by `formatNearbyDistance()` (`m` under 1 km, localized `km` above) and
-  shows permission/location/no-address errors inline in `RandomAddressSection`.
+- `NearbyAddressProvider` queries Overpass for OpenStreetMap elements with both `addr:housenumber` and
+  `addr:street` around the device (nodes use `lat`/`lon`, ways/relations use `center`), so the result is
+  an actual addressed building/house rather than a random street center. `buildOsmAddress` keeps the
+  OSM housenumber/street and merges missing city/postal/state/country fields from the Nominatim
+  reverse-geocode fallback; elements without a house number are rejected. It returns `distanceMeters`
+  in its `Success` result. `IdentityEditorScreen` shows success as a toast formatted by
+  `formatNearbyDistance()` (`m` under 1 km, localized `km` above) and shows permission/location/
+  no-address/service errors inline in `RandomAddressSection`.
 - `RandomAddressSection` lives inside the existing `DragonSettingsGroup(R.string.identity_address)`
-  `DragonGroupScope`; do not stack another `.dragonSettingGroup()` wrapper or replace the group's
-  row/column scopes. Its button uses the `location_on` icon and swaps it for a `LoadingIndicator` via
-  `AnimatedContent` while loading. Status/permission/loading blocks should each be a single child inside
-  their own `AnimatedVisibility` so layout does not jump or stack siblings.
+  `DragonGroupScope`; do not stack another `DragonSettingsGroup` wrapper or replace the group's
+  row/column scopes. Its button uses `location_on` and swaps it for a `LoadingIndicator` via
+  `AnimatedContent` while loading. Permission, error and loading blocks each use
+  `Modifier.dragonSettingGroup()` on their single child, and each stays a single child inside its own
+  `AnimatedVisibility` so layout does not jump or stack siblings.
+- `IdentitiesViewModel.identities` starts as `null` until the first database emission; `MainScreen`
+  renders nothing while null and only then shows `NoIdentitiesPlaceholder` or the list, preventing the
+  empty state from flashing on cold start. `AppearanceTab` handles the nullable flow as well.
 
 ## Dependency notes
 
