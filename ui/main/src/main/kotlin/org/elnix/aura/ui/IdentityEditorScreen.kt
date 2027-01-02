@@ -100,6 +100,7 @@ import org.elnix.aura.ui.dialogs.ShapePickerSheet
 import org.elnix.aura.ui.dialogs.ShapePreview
 import org.elnix.aura.ui.helpers.settings.BaseSettingsTitle
 import org.elnix.aura.ui.helpers.settings.SettingsScaffold
+import kotlin.time.Duration.Companion.milliseconds
 
 @SuppressLint("LocalContextGetResourceValueCall")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -176,7 +177,7 @@ fun IdentityEditorScreen(
 
     LaunchedEffect(editIdentity, dirty) {
         if (!dirty) return@LaunchedEffect
-        delay(350)
+        delay(350.milliseconds)
         persistIdentity()
     }
 
